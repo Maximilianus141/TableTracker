@@ -2,9 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M4 implemented (live & offline), awaiting acceptance.**
-> Realtime updates, polling, offline cache, persistent sync queue, tab swiping
-> and a German/English language switch are in place. Device interfaces follow.
+> **Status: M5 implemented (device interfaces), awaiting acceptance.**
+> Network, Preferences, low-HP notifications and a persisted dark/light theme
+> are in place. Camera/portraits and final theming/deployment remain.
 
 ## 1. What this project is
 
@@ -38,9 +38,11 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M4 — Live & Offline is implemented, awaiting acceptance.** M0–M3 are done.
-Do **not** implement M5's device interfaces until M4 is accepted. Open items:
-test the debug APK on a device and invite the lecturer.
+**M5 — Geräteschnittstellen is implemented, awaiting acceptance.** M0–M4 are
+done. Network, Preferences and Local Notifications count as the three required
+interfaces; the camera portrait remains optional/open. Do **not** start M6
+packaging until M5 is accepted. Open items: test notifications/permissions and
+the theme on a real Android device, and invite the lecturer.
 
 ## 4. Scope guardrails
 

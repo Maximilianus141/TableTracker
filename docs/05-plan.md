@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M4 umgesetzt; Swipe und Sprachumschaltung vorgezogen, Abnahme offen
-**Aktueller Meilenstein:** M4 — Live & Offline (Abnahme)
+**Status:** M5 umgesetzt; Gerätetest und Kamera offen
+**Aktueller Meilenstein:** M5 — Geräteschnittstellen (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -82,16 +82,22 @@ alle drei Änderungen auf dem Server bestätigt.
 
 ### M5 — Geräteschnittstellen
 
-- [ ] Network: Status + Sync-Trigger.
-- [ ] Preferences: Cache + Queue + Theme.
-- [ ] Local Notifications: Low-HP-Warnung.
+- [x] Network: Status + Sync-Trigger.
+- [x] Preferences: Cache + Queue + Theme.
+- [x] Local Notifications: Low-HP-Warnung.
 - [ ] Camera: Porträt (optional; Storage-Entscheidung).
 
 **Akzeptanz:** Mindestens drei Schnittstellen funktionieren auf Android.
 
+**Verifiziert:** Network, Preferences und Notification-Code sind integriert; der
+Theme-Toggle wurde im Browser getestet und bleibt nach Reload erhalten. Der
+Android-Build enthält `ACCESS_NETWORK_STATE` und `POST_NOTIFICATIONS`.
+**Offen:** Benachrichtigung + Berechtigungsdialog auf einem echten Gerät testen;
+Kamera ist noch nicht entschieden.
+
 ### M6 — Theming & Deployment
 
-- [ ] Dark/Light-Tokens, Toggle persistiert.
+- [x] Dark/Light-Tokens, Toggle persistiert (vorgezogen).
 - [x] Deutsch/Englisch zur Laufzeit umschaltbar, Auswahl persistiert (vorgezogen).
 - [ ] App-Name, Icon, Splashscreen.
 - [ ] PWA-Build.
@@ -113,6 +119,42 @@ funktioniert.
 
 **Akzeptanz:** Abgabe vollständig; frischer Klon ist gemäss README lauffähig.
 
+### M8 — Icon-Store & Zusatzinhalte (Could-have)
+
+**Ziel:** Icon-Bibliothek erweitern, ohne das App-Paket (APK/PWA) aufzublähen.
+Der aktuelle Icon-Satz bleibt als Basis-Pack offline in der App; alle weiteren
+Icons liegen in der Datenbank/Storage und werden nur bei Bedarf geladen und auf
+dem Gerät gecacht.
+
+- [ ] Supabase-Tabellen für den Icon-Katalog anlegen, z. B. `item_icon_packs`
+  (`id`, `label`, `version`, `sort_order`, `is_default`) und `item_icons`
+  (`id`, `pack_id`, `group`, `label`, `tags`, `storage_path`, `credit`,
+  `sort_order`); RLS: `select` für authentifizierte Nutzer, Schreiben nur
+  service_role/Admin.
+- [ ] Zusatz-Icons in einen Supabase-Storage-Bucket (`item-icons`, public read)
+  auslagern; Dateinamen/IDs kompatibel zu `item-icons.generated.ts` halten,
+  damit bestehende Items ihr Icon behalten.
+- [ ] Client-Sync: Pack-Metadaten (Version/`updated_at`) beim Öffnen des Pickers
+  abrufen und Bilder erst on demand laden.
+- [ ] Geräte-Cache: Bilder via Capacitor Filesystem (Cache/Data) speichern,
+  Pack-Versionen + letzter Sync in Preferences; Cache über Version
+  invalidieren und veraltete Dateien aufräumen.
+- [ ] Picker-UI: Button „Weitere Icons ansehen“ am Ende der Icon-Liste; öffnet
+  die Zusatz-Packs, zeigt Ladezustand und lädt fehlende Packs nach.
+- [ ] Erweiterter Filter im Picker: Suche über Label/Tags, Filter nach Pack und
+  Gruppe, optional „Nur heruntergeladene“; Kategorie-Vorschlag beibehalten.
+- [ ] Offline-Verhalten: gecachte Packs bleiben nutzbar; nicht gecachte Packs
+  sind ausgegraut mit Hinweis („Online verfügbar“), kein harter Fehler.
+- [ ] Doku/Testplan aktualisieren: Datenmodell, Credits/Lizenzen der Icon-Packs,
+  Bundle-Grösse vorher/nachher prüfen.
+
+**Akzeptanz:** Das App-Paket enthält nur das Basis-Pack; Zusatz-Icons kommen aus
+Supabase, werden beim ersten Öffnen geladen und auf dem Gerät gecacht;
+„Weitere Icons ansehen“ und der erweiterte Filter funktionieren online sowie
+offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
+
+**Hinweis:** Could-have — erst nach M5/M6 umsetzen, wenn Must-haves stehen.
+
 ## 2. Risiken
 
 | Risiko | Auswirkung | Gegenmassnahme |
@@ -123,6 +165,7 @@ funktioniert.
 | Zeitbudget | Features unfertig | MoSCoW; Must-haves zuerst; Could-haves streichen |
 | Plugin/Emulator | Features nicht testbar | früh auf Gerät testen; Fallbacks (Web APIs) |
 | Secrets im Repo | Sicherheitsproblem | `environment.ts` ignorieren; nur Beispiel committed |
+| Icon-Store bläht Bundle/Handy | lange Ladezeiten, Speicher voll | Basis-Pack bündeln; Rest aus Storage; Cache mit Version + Aufräumen |
 
 ## 3. Testplan
 
@@ -142,6 +185,8 @@ funktioniert.
 | T12 | Kamera | Porträt aufnehmen/anzeigen (falls umgesetzt) |
 | T13 | Theming | Dark/Light bleibt nach Neustart; Icon/Splash |
 | T14 | Würfel | `1d20+3` korrekt; Historie; ungültig → Fehler |
+| T15 | Icon-Store online | „Weitere Icons ansehen“ lädt Zusatz-Packs; Filter/Suche Grenzen ein |
+| T16 | Icon-Store offline | Gecachte Packs nutzbar; nicht gecachte Packs mit Hinweis, kein Crash |
 
 ## 4. Entscheidungen
 
@@ -155,6 +200,7 @@ funktioniert.
 | D06 | Eigene Items, Kategorie → Icon | Loot direkt erfassbar, kein Star-Schema |
 | D07 | Near-Black + Gold, Serif-Display | „Gilded Dark Fantasy“, siehe Mockups |
 | D08 | Secrets nur lokal/Beispiel committed | Keine echten Keys im Git |
+| D09 | Zusatz-Icons in Supabase, lokal gecacht | Kleines App-Paket, Icons trotzdem offline verfügbar |
 
 ## 5. Offene Fragen
 
@@ -163,6 +209,7 @@ funktioniert.
 - Supabase-Projekt: wer ist Owner, wer wird Developer?
 - Finales App-Icon / Splash-Asset.
 - Porträt: Supabase Storage oder lokal?
+- Icon-Store: Lizenzen/Credits der Zusatz-Packs und maximale Cache-Grösse pro Gerät.
 
 ## 6. Nächster Schritt
 

@@ -26,6 +26,10 @@ M4 — Live & Offline: Charaktere, Inventar und Würfe werden lokal gecacht.
 bei Verbindung automatisch nachgesendet. Sync-Status und letzter Sync-Zeitpunkt
 stehen in den Einstellungen; Reconnect und Offline-Neustart sind getestet.
 
+M5 — Geräteschnittstellen: Capacitor Network (Status + Sync-Trigger), Preferences
+(Cache, Queue, Theme), Local Notifications (Low-HP-Warnung) und ein manueller
+Dark/Light-Modus. Die Kamera für Charakterporträts ist noch offen.
+
 ## Stack
 
 - Ionic 9 + Angular 22 (Standalone Components, Signals)

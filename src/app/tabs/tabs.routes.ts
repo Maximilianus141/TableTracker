@@ -8,27 +8,31 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'party',
+        loadComponent: () => import('../features/party/party.page').then((m) => m.PartyPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'character',
+        loadComponent: () => import('../features/character/character.page').then((m) => m.CharacterPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'inventory',
+        loadComponent: () => import('../features/inventory/inventory.page').then((m) => m.InventoryPage),
+      },
+      {
+        path: 'dice',
+        loadComponent: () => import('../features/dice/dice.page').then((m) => m.DicePage),
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: 'party',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/party',
     pathMatch: 'full',
   },
 ];

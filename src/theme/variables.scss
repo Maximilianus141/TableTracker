@@ -1,2 +1,45 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// TableTrack design tokens and Ionic theme overrides.
+// Source: docs/04-screens-and-navigation.md, section 5.
+// Manual dark/light switching is added in M6; dark is the default for now.
+
+:root {
+  --tt-bg: #0a0c0f;
+  --tt-surface: #111419;
+  --tt-surface-2: #181c22;
+  --tt-ink: #e9e4d8;
+  --tt-muted: #8b877b;
+  --tt-line: #262a31;
+  --tt-gold: #c9a24a;
+  --tt-gold-bright: #e6c87a;
+  --tt-gold-dim: #6b5626;
+  --tt-hp: #b0453b;
+  --tt-good: #6fae83;
+
+  --tt-font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --tt-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --ion-background-color: var(--tt-bg);
+  --ion-background-color-rgb: 10, 12, 15;
+  --ion-text-color: var(--tt-ink);
+  --ion-text-color-rgb: 233, 228, 216;
+  --ion-font-family: var(--tt-font-ui);
+
+  --ion-toolbar-background: var(--tt-surface);
+  --ion-item-background: var(--tt-surface);
+  --ion-card-background: var(--tt-surface);
+  --ion-tab-bar-background: var(--tt-surface);
+
+  --ion-color-primary: #c9a24a;
+  --ion-color-primary-rgb: 201, 162, 74;
+  --ion-color-primary-contrast: #0a0c0f;
+  --ion-color-primary-contrast-rgb: 10, 12, 15;
+  --ion-color-primary-shade: #b18f41;
+  --ion-color-primary-tint: #ceac5c;
+
+  --ion-color-danger: #b0453b;
+  --ion-color-danger-rgb: 176, 69, 59;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9b3d34;
+  --ion-color-danger-tint: #b8584f;
+}

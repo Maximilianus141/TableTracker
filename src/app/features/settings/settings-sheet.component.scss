@@ -1,0 +1,60 @@
+.settings-sheet__section {
+  margin-bottom: 28px;
+}
+
+.settings-sheet__section h2 {
+  margin: 0 0 8px;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.settings-sheet__muted {
+  margin: 0 0 12px;
+  color: var(--tt-muted);
+  line-height: 1.5;
+}
+
+.settings-sheet__facts {
+  margin: 0 0 12px;
+}
+
+.settings-sheet__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.settings-sheet__facts dt {
+  color: var(--tt-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-sheet__facts dd {
+  margin: 0;
+  color: var(--tt-ink);
+}
+
+.settings-sheet__error {
+  margin: 0 0 12px;
+  color: var(--tt-hp);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+ion-button {
+  margin-top: 8px;
+}
+
+ion-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--tt-muted);
+  font-size: 0.75rem;
+}

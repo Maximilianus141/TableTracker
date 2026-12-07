@@ -25,13 +25,55 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Dark is the current default (manual dark/light switching lands in M6). */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+html,
+body {
+  background: var(--tt-bg);
+  color: var(--tt-ink);
+}
+
+body {
+  font-family: var(--tt-font-ui);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tt-font-display);
+}
+
+ion-toolbar {
+  --background: var(--tt-surface);
+  --border-color: var(--tt-line);
+  --color: var(--tt-ink);
+}
+
+ion-content {
+  --background: var(--tt-bg);
+  --color: var(--tt-ink);
+}
+
+ion-tab-bar {
+  --background: var(--tt-surface);
+  border-top: 1px solid var(--tt-line);
+}
+
+ion-tab-button {
+  --color: var(--tt-muted);
+  --color-selected: var(--tt-gold);
+}
+
+ion-button {
+  --border-radius: 3px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+ion-button[disabled] {
+  opacity: 0.45;
+}
+
+ion-note {
+  color: var(--tt-muted);
+}

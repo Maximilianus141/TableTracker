@@ -1,0 +1,22 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <span class="app-header__brand">TableTrack</span>
+      <span class="app-header__page">{{ heading() }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="open-settings" (click)="settings.open()" aria-label="Einstellungen öffnen">
+        <ion-icon slot="icon-only" name="settings-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar class="app-header__status-bar">
+    <ion-buttons slot="start">
+      <span class="app-header__status" [attr.data-status]="connection.status()">
+        <span class="app-header__dot" aria-hidden="true"></span>
+        {{ connection.label() }}
+      </span>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

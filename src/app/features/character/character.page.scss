@@ -1,1 +1,45 @@
-// Layout comes from the shared header and empty-state components.
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: var(--tt-muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+app-character-sheet {
+  display: block;
+  margin-bottom: 28px;
+}
+
+app-character-sheet:last-child {
+  margin-bottom: 0;
+}
+
+.empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.empty-actions ion-button {
+  margin: 0;
+}

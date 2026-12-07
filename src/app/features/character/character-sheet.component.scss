@@ -1,0 +1,152 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sheet__portrait {
+  display: grid;
+  flex: 0 0 64px;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--tt-gold);
+  border-radius: 50%;
+  background: var(--tt-surface-2);
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 2rem;
+}
+
+.sheet__head h1 {
+  margin: 0;
+  font-family: var(--tt-font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.sheet__subtitle {
+  margin: 4px 0 0;
+  color: var(--tt-muted);
+}
+
+.sheet__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.sheet__stats div {
+  padding: 10px 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: 3px;
+  background: var(--tt-surface);
+}
+
+.sheet__stats dt {
+  color: var(--tt-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sheet__stats dd {
+  margin: 2px 0 0;
+  font-family: var(--tt-font-display);
+  font-size: 1.3rem;
+}
+
+.hp-panel {
+  padding: 16px;
+  border: 1px solid var(--tt-gold-dim);
+  border-radius: 3px;
+  background: var(--tt-surface);
+}
+
+.hp-panel__numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hp-panel__current {
+  color: var(--tt-ink);
+  font-family: var(--tt-font-display);
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hp-panel__max {
+  color: var(--tt-muted);
+  font-family: var(--tt-font-display);
+  font-size: 1.1rem;
+}
+
+.hp-panel__bar {
+  overflow: hidden;
+  height: 11px;
+  margin-top: 10px;
+  border-radius: 1px;
+  background: var(--tt-line);
+}
+
+.hp-panel__fill {
+  height: 100%;
+  background: var(--tt-hp);
+}
+
+.hp-panel__temp {
+  margin: 8px 0 0;
+  color: var(--tt-gold);
+  font-size: 0.8rem;
+}
+
+.hp-panel__actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.hp-panel__actions ion-button {
+  margin: 0;
+}
+
+.sheet__error {
+  margin: 10px 0 0;
+  color: var(--tt-hp);
+  font-size: 0.85rem;
+}
+
+.sheet__notes h2 {
+  margin: 0 0 6px;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.sheet__notes p {
+  margin: 0;
+  color: var(--tt-muted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.sheet__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet__actions ion-button:first-child {
+  flex: 1;
+}

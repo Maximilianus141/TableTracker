@@ -1,0 +1,31 @@
+<ion-modal
+  [isOpen]="isOpen()"
+  (didDismiss)="close()"
+  [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [handle]="true"
+>
+  <ng-template>
+    @if (detail.character(); as character) {
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ character.name }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="close()" aria-label="Schließen">
+              <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <app-character-sheet
+          [character]="character"
+          [isSelf]="character.owner_id === party.currentUserId()"
+          (edit)="edit(character)"
+          (remove)="confirmDelete(character)"
+        />
+      </ion-content>
+    }
+  </ng-template>
+</ion-modal>

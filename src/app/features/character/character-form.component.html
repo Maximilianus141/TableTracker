@@ -1,0 +1,103 @@
+<ion-modal
+  [isOpen]="isOpen()"
+  (didDismiss)="onDismiss()"
+  [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [handle]="true"
+>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ title() }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="close()" aria-label="Schließen" [disabled]="busy()">
+            <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <ion-input
+        label="Name"
+        labelPlacement="stacked"
+        placeholder="Aria"
+        [value]="name()"
+        (ionInput)="name.set($event.detail.value ?? '')"
+      />
+
+      <ion-input
+        label="Klasse"
+        labelPlacement="stacked"
+        placeholder="Kriegerin"
+        [value]="characterClass()"
+        (ionInput)="characterClass.set($event.detail.value ?? '')"
+      />
+
+      <div class="form-row">
+        <ion-input
+          type="number"
+          inputmode="numeric"
+          label="Stufe"
+          labelPlacement="stacked"
+          [value]="level()"
+          (ionInput)="level.set($event.detail.value ?? '')"
+        />
+        <ion-input
+          type="number"
+          inputmode="numeric"
+          label="RK"
+          labelPlacement="stacked"
+          placeholder="optional"
+          [value]="armorClass()"
+          (ionInput)="armorClass.set($event.detail.value ?? '')"
+        />
+      </div>
+
+      <div class="form-row">
+        <ion-input
+          type="number"
+          inputmode="numeric"
+          label="Max-HP"
+          labelPlacement="stacked"
+          [value]="maxHp()"
+          (ionInput)="maxHp.set($event.detail.value ?? '')"
+        />
+        <ion-input
+          type="number"
+          inputmode="numeric"
+          label="Aktuelle HP"
+          labelPlacement="stacked"
+          [value]="currentHp()"
+          (ionInput)="currentHp.set($event.detail.value ?? '')"
+        />
+      </div>
+
+      <ion-input
+        type="number"
+        inputmode="numeric"
+        label="Temporäre HP"
+        labelPlacement="stacked"
+        [value]="tempHp()"
+        (ionInput)="tempHp.set($event.detail.value ?? '')"
+      />
+
+      <ion-textarea
+        label="Notizen"
+        labelPlacement="stacked"
+        placeholder="Ausrüstung, Hintergrund, offene Quests …"
+        autoGrow="true"
+        [value]="notes()"
+        (ionInput)="notes.set($event.detail.value ?? '')"
+      />
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <ion-button expand="block" [disabled]="busy()" (click)="submit()">
+        {{ busy() ? 'Bitte warten …' : isEdit() ? 'Speichern' : 'Charakter anlegen' }}
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

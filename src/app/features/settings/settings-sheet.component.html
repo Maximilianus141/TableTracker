@@ -20,10 +20,27 @@
     <ion-content class="ion-padding">
       <section class="settings-sheet__section">
         <h2>Gruppe</h2>
-        <p class="settings-sheet__muted">Du bist noch keiner Gruppe beigetreten.</p>
-        <ion-button expand="block" disabled>Gruppe erstellen</ion-button>
-        <ion-button expand="block" fill="outline" disabled>Gruppe beitreten</ion-button>
-        <ion-note>Party-Funktionen werden im nächsten Schritt aktiviert.</ion-note>
+
+        @if (party.party(); as currentParty) {
+          <p class="settings-sheet__party-name">{{ currentParty.name }}</p>
+          <button type="button" class="settings-sheet__code" (click)="copyCode()" aria-label="Einladungscode kopieren">
+            <span>{{ currentParty.invite_code }}</span>
+            <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <p class="settings-sheet__muted">
+            {{ party.memberCountLabel() }}
+            @if (party.isOwner()) {
+              · Du bist Owner
+            }
+          </p>
+          <ion-button expand="block" fill="outline" color="danger" (click)="confirmLeave()">
+            Gruppe verlassen
+          </ion-button>
+        } @else {
+          <p class="settings-sheet__muted">Du bist noch keiner Gruppe beigetreten.</p>
+          <ion-button expand="block" (click)="openCreate()">Gruppe erstellen</ion-button>
+          <ion-button expand="block" fill="outline" (click)="openJoin()"> Gruppe beitreten </ion-button>
+        }
       </section>
 
       <section class="settings-sheet__section">

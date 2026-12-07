@@ -1,1 +1,119 @@
-// Layout comes from the shared header and empty-state components.
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: var(--tt-muted);
+}
+
+.error-card {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid var(--tt-hp);
+  border-radius: 3px;
+  background: var(--tt-surface);
+}
+
+.error-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.error-card p {
+  margin: 0 0 12px;
+  color: var(--tt-muted);
+  line-height: 1.5;
+}
+
+.error-inline {
+  margin: 0 0 12px;
+  color: var(--tt-hp);
+  font-size: 0.85rem;
+}
+
+.party-card {
+  padding: 18px;
+  border: 1px solid var(--tt-gold-dim);
+  border-radius: 3px;
+  background: var(--tt-surface);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--tt-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.party-card h1 {
+  margin: 0;
+  font-family: var(--tt-font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.invite-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: 2px;
+  background: var(--tt-bg);
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.invite-code ion-icon {
+  font-size: 1rem;
+}
+
+.meta {
+  margin: 10px 0 0;
+  color: var(--tt-muted);
+  font-size: 0.78rem;
+}
+
+.characters {
+  margin-top: 20px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.character-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.empty-actions ion-button {
+  margin: 0;
+}

@@ -1,9 +1,48 @@
 <app-header heading="Charakter" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  @if (party.loading() && !party.party()) {
+  <div class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Charakter wird geladen …</p>
+  </div>
+  } @else if (!party.party()) {
+  <app-empty-state
+    icon="people-outline"
+    title="Noch keine Gruppe"
+    message="Tritt zuerst einer Gruppe bei, um deinen Charakter zu verwalten."
+  >
+    <div class="empty-actions">
+      <ion-button expand="block" (click)="setup.openCreate()">Gruppe erstellen</ion-button>
+      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> Gruppe beitreten </ion-button>
+    </div>
+  </app-empty-state>
+  } @else if (party.myCharacters().length === 0) {
   <app-empty-state
     icon="person-outline"
-    title="Kein Charakter ausgewählt"
-    message="Wähle einen Charakter aus deiner Gruppe, um Werte, HP und Notizen zu sehen."
+    title="Kein Charakter"
+    message="Lege deinen Charakter an, um HP, Werte und Notizen zu verwalten."
+  >
+    <ion-button expand="block" (click)="form.openCreate()">
+      <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+      Charakter anlegen
+    </ion-button>
+  </app-empty-state>
+  } @else {
+  <div class="section-head">
+    <h2>Meine Charaktere</h2>
+    <ion-button size="small" fill="clear" (click)="form.openCreate()">
+      <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+      Charakter
+    </ion-button>
+  </div>
+
+  @for (character of party.myCharacters(); track character.id) {
+  <app-character-sheet
+    [character]="character"
+    [isSelf]="true"
+    (edit)="form.openEdit(character)"
+    (remove)="confirmDelete(character)"
   />
+  } }
 </ion-content>

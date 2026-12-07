@@ -13,6 +13,7 @@ import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { AuthService } from './app/core/auth/auth.service';
 import { ConnectionService } from './app/core/network/connection.service';
+import { PartyService } from './app/features/party/party.service';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -24,6 +25,7 @@ bootstrapApplication(AppComponent, {
       // the connection/session state updates when the requests settle.
       void inject(ConnectionService).check();
       void inject(AuthService).initialize();
+      void inject(PartyService).load();
     }),
   ],
 });

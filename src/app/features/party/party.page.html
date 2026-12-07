@@ -1,9 +1,67 @@
 <app-header heading="Gruppe" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  @if (party.loading() && !party.party()) {
+  <div class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Gruppe wird geladen …</p>
+  </div>
+  } @else if (party.error() && !party.party()) {
+  <section class="error-card">
+    <h2>Daten konnten nicht geladen werden</h2>
+    <p>{{ party.error() }}</p>
+    <ion-button fill="outline" (click)="retry()">
+      <ion-icon slot="start" name="refresh-outline" aria-hidden="true"></ion-icon>
+      Erneut versuchen
+    </ion-button>
+  </section>
+  } @else if (party.party(); as currentParty) { @if (party.error()) {
+  <p class="error-inline">{{ party.error() }}</p>
+  }
+
+  <section class="party-card">
+    <p class="eyebrow">Aktive Gruppe</p>
+    <h1>{{ currentParty.name }}</h1>
+    <button type="button" class="invite-code" (click)="copyCode()" aria-label="Einladungscode kopieren">
+      <span>{{ currentParty.invite_code }}</span>
+      <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <p class="meta">{{ party.memberCountLabel() }} @if (party.isOwner()) { · Du bist Owner }</p>
+  </section>
+
+  <section class="characters">
+    <div class="section-head">
+      <h2>Charaktere</h2>
+      <ion-button size="small" fill="clear" (click)="form.openCreate()">
+        <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+        Charakter
+      </ion-button>
+    </div>
+
+    @if (party.characters().length === 0) {
+    <ion-note>Noch keine Charaktere – lege den ersten an.</ion-note>
+    } @else {
+    <div class="character-list">
+      @for (character of party.characters(); track character.id) {
+      <app-character-card
+        [character]="character"
+        [isSelf]="character.owner_id === party.currentUserId()"
+        (selected)="detail.open($event)"
+      />
+      }
+    </div>
+    }
+  </section>
+  } @else {
   <app-empty-state
     icon="people-outline"
     title="Noch keine Gruppe"
     message="Erstelle eine Gruppe oder tritt mit einem Einladungscode bei, um gemeinsam zu spielen."
-  />
+  >
+    <div class="empty-actions">
+      <ion-button expand="block" (click)="setup.openCreate()">Gruppe erstellen</ion-button>
+      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> Gruppe beitreten </ion-button>
+    </div>
+  </app-empty-state>
+  }
 </ion-content>

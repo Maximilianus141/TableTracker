@@ -1,0 +1,23 @@
+<button type="button" class="character-card" (click)="selected.emit(character().id)">
+  <span class="character-card__portrait" aria-hidden="true">{{ initial() }}</span>
+
+  <span class="character-card__body">
+    <span class="character-card__title">
+      <span class="character-card__name">{{ character().name }}</span>
+      @if (isSelf()) {
+        <span class="character-card__badge">Du</span>
+      }
+    </span>
+    <span class="character-card__subtitle">{{ subtitle() }}</span>
+    <span class="character-card__hp" aria-hidden="true">
+      <span class="character-card__hp-fill" [style.width.%]="hpPercent()"></span>
+    </span>
+    @if (character().temp_hp > 0) {
+      <span class="character-card__temp">+{{ character().temp_hp }} Temp</span>
+    }
+  </span>
+
+  <span class="character-card__hp-value">
+    {{ character().current_hp }}<span>/{{ character().max_hp }}</span>
+  </span>
+</button>

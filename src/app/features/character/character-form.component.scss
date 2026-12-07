@@ -1,0 +1,21 @@
+ion-input,
+ion-textarea {
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.error {
+  margin: 0 0 12px;
+  color: var(--tt-hp);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+ion-button {
+  margin-top: 8px;
+}

@@ -1,0 +1,69 @@
+<article class="sheet">
+  <header class="sheet__head">
+    <span class="sheet__portrait" aria-hidden="true">{{ initial() }}</span>
+    <div>
+      <h1>{{ character().name }}</h1>
+      <p class="sheet__subtitle">{{ character().class || 'Ohne Klasse' }} · Stufe {{ character().level }}</p>
+    </div>
+  </header>
+
+  <dl class="sheet__stats">
+    <div>
+      <dt>Rüstung</dt>
+      <dd>{{ character().armor_class ?? '–' }}</dd>
+    </div>
+    <div>
+      <dt>Temp-HP</dt>
+      <dd>{{ character().temp_hp }}</dd>
+    </div>
+  </dl>
+
+  <section class="hp-panel">
+    <div class="hp-panel__numbers">
+      <span class="hp-panel__current">{{ character().current_hp }}</span>
+      <span class="hp-panel__max">/ {{ character().max_hp }}</span>
+    </div>
+    <div class="hp-panel__bar" aria-hidden="true">
+      <div class="hp-panel__fill" [style.width.%]="hpPercent()"></div>
+    </div>
+    @if (character().temp_hp > 0) {
+      <p class="hp-panel__temp">+{{ character().temp_hp }} temporäre HP</p>
+    }
+
+    @if (isSelf()) {
+      <div class="hp-panel__actions">
+        <ion-button size="small" fill="outline" [disabled]="!canDecrease()" (click)="adjust(-5)" aria-label="5 Schaden">
+          −5
+        </ion-button>
+        <ion-button size="small" fill="outline" [disabled]="!canDecrease()" (click)="adjust(-1)" aria-label="1 Schaden">
+          −1
+        </ion-button>
+        <ion-button size="small" fill="outline" [disabled]="!canIncrease()" (click)="adjust(1)" aria-label="1 Heilung">
+          +1
+        </ion-button>
+        <ion-button size="small" fill="outline" [disabled]="!canIncrease()" (click)="adjust(5)" aria-label="5 Heilung">
+          +5
+        </ion-button>
+      </div>
+      <ion-button expand="block" fill="clear" [disabled]="!canHeal()" (click)="heal()"> Vollständig heilen </ion-button>
+
+      @if (error()) {
+        <p class="sheet__error">{{ error() }}</p>
+      }
+    }
+  </section>
+
+  @if (character().notes) {
+    <section class="sheet__notes">
+      <h2>Notizen</h2>
+      <p>{{ character().notes }}</p>
+    </section>
+  }
+
+  @if (isSelf()) {
+    <div class="sheet__actions">
+      <ion-button fill="outline" (click)="edit.emit()">Bearbeiten</ion-button>
+      <ion-button fill="clear" color="danger" (click)="remove.emit()">Löschen</ion-button>
+    </div>
+  }
+</article>

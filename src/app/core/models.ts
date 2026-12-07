@@ -63,6 +63,7 @@ export interface InventoryItem {
   character_id: string;
   name: string;
   category: InventoryCategory;
+  icon: string | null;
   quantity: number;
   description: string | null;
   equipped: boolean;
@@ -73,6 +74,7 @@ export interface InventoryItem {
 export interface InventoryInput {
   name: string;
   category: InventoryCategory;
+  icon: string | null;
   quantity: number;
   description: string | null;
   equipped: boolean;

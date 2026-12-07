@@ -1,5 +1,7 @@
-@if (icon().src) {
-  <ion-icon [src]="icon().src" aria-hidden="true"></ion-icon>
+@if (customIcon(); as custom) {
+  <img [src]="custom.src" alt="" />
+} @else if (categoryIcon().src) {
+  <ion-icon [src]="categoryIcon().src" aria-hidden="true"></ion-icon>
 } @else {
-  <ion-icon [name]="icon().name" aria-hidden="true"></ion-icon>
+  <ion-icon [name]="categoryIcon().name" aria-hidden="true"></ion-icon>
 }

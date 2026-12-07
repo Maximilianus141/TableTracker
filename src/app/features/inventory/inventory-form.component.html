@@ -40,6 +40,21 @@
         }
       </ion-select>
 
+      <div class="icon-field">
+        <div class="icon-field__info">
+          <span class="icon-field__label">{{ i18n.t('item.icon') }}</span>
+          <span class="icon-field__value">{{ iconLabel() }}</span>
+        </div>
+        <div class="icon-field__control">
+          <span class="icon-field__preview">
+            <app-item-icon [category]="category()" [icon]="icon()" />
+          </span>
+          <ion-button fill="outline" size="small" (click)="pickerOpen.set(true)">
+            {{ i18n.t('item.iconChoose') }}
+          </ion-button>
+        </div>
+      </div>
+
       <ion-input
         type="number"
         inputmode="numeric"
@@ -70,5 +85,54 @@
         {{ busy() ? i18n.t('item.wait') : i18n.t(isEdit() ? 'item.save' : 'item.create.action') }}
       </ion-button>
     </ion-content>
+
+    <ion-modal
+      [isOpen]="pickerOpen()"
+      (didDismiss)="pickerOpen.set(false)"
+      [initialBreakpoint]="0.85"
+      [breakpoints]="[0, 0.85, 1]"
+      [handle]="true"
+    >
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>{{ i18n.t('item.iconChooseTitle') }}</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="pickerOpen.set(false)" [attr.aria-label]="i18n.t('common.close')">
+                <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="ion-padding">
+          <button type="button" class="icon-default" [class.selected]="icon() === null" (click)="chooseIcon(null)">
+            <app-item-icon [category]="category()" />
+            <span>{{ i18n.t('item.iconDefault') }}</span>
+          </button>
+
+          @for (group of iconGroups; track group.id) {
+            <div class="icon-group">
+              <h3>{{ groupLabel(group.id) }}</h3>
+              <div class="icon-grid">
+                @for (option of group.icons; track option.id) {
+                  <button
+                    type="button"
+                    class="icon-option"
+                    [class.selected]="icon() === option.id"
+                    [attr.data-icon-id]="option.id"
+                    [attr.aria-label]="option.label"
+                    [title]="option.label"
+                    (click)="chooseIcon(option.id)"
+                  >
+                    <img [src]="option.src" alt="" loading="lazy" />
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </ion-content>
+      </ng-template>
+    </ion-modal>
   </ng-template>
 </ion-modal>

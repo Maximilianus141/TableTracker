@@ -5,6 +5,8 @@ import { fastFoodOutline, flaskOutline, linkOutline, shieldOutline } from 'ionic
 
 import type { InventoryCategory } from '../../core/models';
 
+import { findItemIcon } from './item-icons.generated';
+
 interface IconSource {
   name?: string;
   src?: string;
@@ -19,8 +21,11 @@ interface IconSource {
 })
 export class ItemIconComponent {
   readonly category = input.required<InventoryCategory>();
+  readonly icon = input<string | null>(null);
 
-  readonly icon = computed<IconSource>(() => {
+  readonly customIcon = computed(() => findItemIcon(this.icon()));
+
+  readonly categoryIcon = computed<IconSource>(() => {
     switch (this.category()) {
       case 'Waffe':
         return { src: 'assets/icons/sword.svg' };

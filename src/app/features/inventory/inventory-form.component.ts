@@ -25,6 +25,8 @@ import { ToastService } from '../../core/ui/toast.service';
 
 import { InventoryFormService } from './inventory-form.service';
 import { InventoryService } from './inventory.service';
+import { ItemIconComponent } from './item-icon.component';
+import { findItemIcon, ITEM_ICON_GROUPS } from './item-icons.generated';
 
 @Component({
   selector: 'app-inventory-form',
@@ -44,6 +46,7 @@ import { InventoryService } from './inventory.service';
     IonSelect,
     IonSelectOption,
     IonToggle,
+    ItemIconComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -54,12 +57,15 @@ export class InventoryFormComponent {
   readonly i18n = inject(I18nService);
 
   readonly categories = INVENTORY_CATEGORIES;
+  readonly iconGroups = ITEM_ICON_GROUPS;
   readonly isOpen = computed(() => this.form.mode() !== null);
   readonly isEdit = computed(() => this.form.mode() === 'edit');
   readonly title = computed(() => this.i18n.t(this.isEdit() ? 'item.edit.title' : 'item.create.title'));
 
   readonly name = signal('');
   readonly category = signal<InventoryCategory>('Sonstiges');
+  readonly icon = signal<string | null>(null);
+  readonly pickerOpen = signal(false);
   readonly quantity = signal('1');
   readonly description = signal('');
   readonly equipped = signal(false);
@@ -77,10 +83,12 @@ export class InventoryFormComponent {
 
       const item = this.form.item();
       this.error.set(null);
+      this.pickerOpen.set(false);
 
       if (mode === 'edit' && item) {
         this.name.set(item.name);
         this.category.set(item.category);
+        this.icon.set(item.icon);
         this.quantity.set(String(item.quantity));
         this.description.set(item.description ?? '');
         this.equipped.set(item.equipped);
@@ -89,6 +97,7 @@ export class InventoryFormComponent {
 
       this.name.set('');
       this.category.set('Sonstiges');
+      this.icon.set(null);
       this.quantity.set('1');
       this.description.set('');
       this.equipped.set(false);
@@ -97,6 +106,20 @@ export class InventoryFormComponent {
 
   categoryLabel(category: InventoryCategory): string {
     return this.i18n.t(`category.${category}` as TranslationKey);
+  }
+
+  groupLabel(group: string): string {
+    return this.i18n.t(`iconGroup.${group}` as TranslationKey);
+  }
+
+  iconLabel(): string {
+    const id = this.icon();
+    return id ? (findItemIcon(id)?.label ?? this.i18n.t('item.iconDefault')) : this.i18n.t('item.iconDefault');
+  }
+
+  chooseIcon(id: string | null): void {
+    this.icon.set(id);
+    this.pickerOpen.set(false);
   }
 
   setCategory(value: string): void {
@@ -164,6 +187,7 @@ export class InventoryFormComponent {
     return {
       name,
       category: this.category(),
+      icon: this.icon(),
       quantity,
       description: this.description().trim() || null,
       equipped: this.equipped(),

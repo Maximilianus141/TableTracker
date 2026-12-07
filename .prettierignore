@@ -3,3 +3,4 @@
 # Gradle's build output.
 android/
 ios/
+src/app/features/inventory/item-icons.generated.ts

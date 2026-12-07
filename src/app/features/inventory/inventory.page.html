@@ -100,7 +100,7 @@
       (click)="inventory.select(item.id)"
       [attr.aria-label]="item.name"
     >
-      <app-item-icon [category]="item.category" />
+      <app-item-icon [category]="item.category" [icon]="item.icon" />
       @if (item.quantity > 1) {
       <span class="slot__quantity">{{ item.quantity }}</span>
       } @if (item.equipped) {
@@ -123,7 +123,7 @@
   <section class="item-detail">
     <header class="item-detail__head">
       <span class="item-detail__icon">
-        <app-item-icon [category]="item.category" />
+        <app-item-icon [category]="item.category" [icon]="item.icon" />
       </span>
       <div class="item-detail__title">
         <h2>{{ item.name }}</h2>

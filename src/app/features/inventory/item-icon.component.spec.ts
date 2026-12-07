@@ -16,7 +16,13 @@ describe('ItemIconComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should map the category to an icon', () => {
-    expect(fixture.componentInstance.icon().name).toBe('flask-outline');
+  it('should map the category to a fallback icon', () => {
+    expect(fixture.componentInstance.categoryIcon().name).toBe('flask-outline');
+  });
+
+  it('should resolve a custom item icon', () => {
+    fixture.componentRef.setInput('icon', 'swords/sword_01');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.customIcon()?.src).toContain('assets/item-icons/swords/sword_01.png');
   });
 });

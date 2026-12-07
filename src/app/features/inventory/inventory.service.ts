@@ -77,6 +77,7 @@ export class InventoryService {
       character_id: this.characterId,
       name: input.name,
       category: input.category,
+      icon: input.icon,
       quantity: input.quantity,
       description: input.description,
       equipped: input.equipped,

@@ -15,7 +15,10 @@ synchron. Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
 
 M2 — Inventar: Gegenstände anlegen, bearbeiten, löschen und ausrüsten, mit
 Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel.
-Würfel und Offline-Sync folgen in M3–M4.
+
+M3 — Würfel: Schnellwürfel, eigener Ausdruck (`1d20+3`), Vorteil, Validierung
+und gemeinsame, live aktualisierte Wurf-Historie über Supabase.
+Offline-Sync folgt in M4.
 
 ## Stack
 

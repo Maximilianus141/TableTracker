@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M2 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
-**Aktueller Meilenstein:** M2 — Inventar (Abnahme)
+**Status:** M3 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
+**Aktueller Meilenstein:** M3 — Würfel (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -54,12 +54,15 @@ APK liegt unter `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ### M3 — Würfel
 
-- [ ] Parser für Ausdrücke wie `1d20+3`.
-- [ ] Schnellwürfel und Ergebnisanzeige.
-- [ ] Historie (lokal und/oder Supabase).
-- [ ] Validierung ungültiger Ausdrücke.
+- [x] Parser für Ausdrücke wie `1d20+3`.
+- [x] Schnellwürfel und Ergebnisanzeige.
+- [x] Historie (Supabase, live über Realtime).
+- [x] Validierung ungültiger Ausdrücke.
 
 **Akzeptanz:** US-06 erfüllt.
+
+**Verifiziert:** Parser-Unit-Tests, Schnellwürfel, eigener Ausdruck, Vorteil,
+Fehlerfall und gemeinsame Historie mit zwei Nutzern geprüft.
 
 ### M4 — Live & Offline
 
@@ -158,8 +161,8 @@ funktioniert.
 
 ## 6. Nächster Schritt
 
-**M2 abnehmen:** Inventar-Flow auf Gerät/Emulator prüfen. Danach mit M3
-(Würfelroller) starten; Offline-Sync bleibt für M4.
+**M3 abnehmen:** Würfel-Flow auf Gerät/Emulator prüfen. Danach M4
+(Offline-Cache, Sync-Queue und Reconnect) abschliessen.
 
 ## 7. Definition of Done (Projekt)
 

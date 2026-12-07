@@ -13,7 +13,10 @@ import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { AuthService } from './app/core/auth/auth.service';
 import { ConnectionService } from './app/core/network/connection.service';
+import { NetworkService } from './app/core/network/network.service';
+import { NotificationsService } from './app/core/notifications/notifications.service';
 import { SyncService } from './app/core/sync/sync.service';
+import { ThemeService } from './app/core/ui/theme.service';
 import { PartyService } from './app/features/party/party.service';
 
 bootstrapApplication(AppComponent, {
@@ -24,13 +27,19 @@ bootstrapApplication(AppComponent, {
     provideAppInitializer(() => {
       // Do not block the boot on the network: cached data is shown immediately
       // and the queue is flushed before the server snapshot is loaded.
-      void inject(ConnectionService).check();
-
+      const connection = inject(ConnectionService);
+      const network = inject(NetworkService);
+      const theme = inject(ThemeService);
+      const notifications = inject(NotificationsService);
       const auth = inject(AuthService);
       const sync = inject(SyncService);
       const party = inject(PartyService);
 
       void (async () => {
+        await network.initialize();
+        await theme.initialize();
+        void notifications.initialize();
+        void connection.check();
         await auth.initialize();
         await sync.initialize();
         await party.load();

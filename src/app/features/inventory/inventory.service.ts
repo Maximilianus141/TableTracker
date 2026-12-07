@@ -3,6 +3,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { errorMessage, isNetworkError } from '../../core/errors';
 import { I18nService } from '../../core/i18n/i18n.service';
 import type { InventoryInput, InventoryItem } from '../../core/models';
+import { NetworkService } from '../../core/network/network.service';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { OfflineCacheService } from '../../core/sync/offline-cache.service';
 import { SyncService } from '../../core/sync/sync.service';
@@ -17,6 +18,7 @@ export class InventoryService {
   private readonly i18n = inject(I18nService);
   private readonly cache = inject(OfflineCacheService);
   private readonly sync = inject(SyncService);
+  private readonly network = inject(NetworkService);
 
   private readonly itemsSignal = signal<InventoryItem[]>([]);
   private readonly loadingSignal = signal(false);
@@ -162,7 +164,7 @@ export class InventoryService {
         hasCache = true;
       }
 
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      if (!this.network.connected()) {
         if (!hasCache) {
           this.errorSignal.set(this.i18n.t('errors.offlineNoCache'));
         }

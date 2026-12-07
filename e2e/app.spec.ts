@@ -44,7 +44,7 @@ test('swipes between tabs', async ({ page }) => {
 test('swipes between tabs with touch', async ({ page, context }) => {
   await page.goto('/tabs/party');
   await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1000);
 
   const client = await context.newCDPSession(page);
   await client.send('Input.dispatchTouchEvent', {
@@ -66,6 +66,20 @@ test('swipes between tabs with touch', async ({ page, context }) => {
   });
 
   await expect(page).toHaveURL(/\/tabs\/character$/);
+});
+
+test('persists the light theme', async ({ page }) => {
+  await page.goto('/tabs/party');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  await page.locator('ion-button.open-settings:visible').click();
+  const settings = page.locator('ion-modal:visible').last();
+  await settings.locator('ion-toggle').first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  await settings.locator('ion-toolbar ion-button').click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
 test('switches tabs and opens the settings sheet', async ({ page }) => {

@@ -11,6 +11,7 @@ import {
   IonSegment,
   IonSegmentButton,
   IonTitle,
+  IonToggle,
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -21,8 +22,10 @@ import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage } from '../../core/errors';
 import { I18nService, type Language } from '../../core/i18n/i18n.service';
 import { ConnectionService } from '../../core/network/connection.service';
+import { NotificationsService } from '../../core/notifications/notifications.service';
 import { SyncService } from '../../core/sync/sync.service';
 import { SettingsService } from '../../core/ui/settings.service';
+import { ThemeService } from '../../core/ui/theme.service';
 import { ToastService } from '../../core/ui/toast.service';
 import { PartySetupService } from '../party/party-setup.service';
 import { PartyService } from '../party/party.service';
@@ -43,6 +46,7 @@ import { PartyService } from '../party/party.service';
     IonSegment,
     IonSegmentButton,
     IonLabel,
+    IonToggle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,6 +55,8 @@ export class SettingsSheetComponent {
   readonly connection = inject(ConnectionService);
   readonly party = inject(PartyService);
   readonly sync = inject(SyncService);
+  readonly theme = inject(ThemeService);
+  readonly notifications = inject(NotificationsService);
   readonly i18n = inject(I18nService);
   private readonly settings = inject(SettingsService);
   private readonly setup = inject(PartySetupService);
@@ -171,6 +177,25 @@ export class SettingsSheetComponent {
     await this.sync.flush();
     await this.party.load(true);
     await this.connection.check();
+  }
+
+  async setNotifications(enabled: boolean): Promise<void> {
+    const result = await this.notifications.setEnabled(enabled);
+    if (enabled && !result) {
+      await this.toast.show(this.i18n.t('settings.notifications.denied'), 'danger');
+    }
+  }
+
+  async testNotification(): Promise<void> {
+    if (!this.notifications.isSupported) {
+      await this.toast.show(this.i18n.t('settings.notifications.unsupported'));
+      return;
+    }
+
+    const result = await this.notifications.notifyTest();
+    if (!result) {
+      await this.toast.show(this.i18n.t('settings.notifications.denied'), 'danger');
+    }
   }
 
   private async leave(): Promise<void> {

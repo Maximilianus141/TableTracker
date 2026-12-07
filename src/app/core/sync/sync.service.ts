@@ -3,6 +3,7 @@ import { Preferences } from '@capacitor/preferences';
 
 import { AuthService } from '../auth/auth.service';
 import { errorMessage, isNetworkError } from '../errors';
+import { NetworkService } from '../network/network.service';
 import { SupabaseService } from '../supabase/supabase.service';
 
 import type { NewQueuedOperation, QueuedOperation } from './sync.models';
@@ -18,6 +19,7 @@ const LAST_SYNC_KEY = 'tabletrack.lastSync';
 export class SyncService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
+  private readonly network = inject(NetworkService);
 
   private readonly queueSignal = signal<QueuedOperation[]>([]);
   private readonly syncingSignal = signal(false);
@@ -65,7 +67,7 @@ export class SyncService {
       window.addEventListener('online', this.onlineHandler);
     }
 
-    if (typeof navigator === 'undefined' || navigator.onLine) {
+    if (this.network.connected()) {
       await this.flush();
     }
   }
@@ -80,7 +82,7 @@ export class SyncService {
     this.queueSignal.update((queue) => [...queue, item]);
     await this.persistQueue();
 
-    if (typeof navigator === 'undefined' || navigator.onLine) {
+    if (this.network.connected()) {
       void this.flush();
     }
   }
@@ -101,7 +103,7 @@ export class SyncService {
         this.queueSignal().length > 0 &&
         !this.errorSignal() &&
         this.auth.session() &&
-        (typeof navigator === 'undefined' || navigator.onLine)
+        this.network.connected()
       ) {
         void this.flush();
       }
@@ -111,7 +113,7 @@ export class SyncService {
   }
 
   private async flushInternal(): Promise<void> {
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    if (!this.network.connected()) {
       return;
     }
 

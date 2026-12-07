@@ -4,23 +4,24 @@ import { I18nService } from '../i18n/i18n.service';
 import type { TranslationKey } from '../i18n/translations';
 import { SupabaseService } from '../supabase/supabase.service';
 
+import { NetworkService } from './network.service';
+
 export type ConnectionStatus = 'checking' | 'online' | 'offline' | 'unreachable';
 
 /**
- * Tracks browser connectivity and whether the Supabase project is reachable.
- * The Capacitor Network plugin replaces the browser events in M5.
+ * Tracks device connectivity and whether the Supabase project is reachable.
  */
 @Injectable({ providedIn: 'root' })
 export class ConnectionService {
   private readonly supabase = inject(SupabaseService);
   private readonly i18n = inject(I18nService);
-  private readonly browserOnline = signal(typeof navigator === 'undefined' ? true : navigator.onLine);
+  private readonly network = inject(NetworkService);
   private readonly reachable = signal<boolean | null>(null);
   private readonly checking = signal(false);
 
-  readonly online = this.browserOnline.asReadonly();
+  readonly online = this.network.connected;
   readonly status = computed<ConnectionStatus>(() => {
-    if (!this.browserOnline()) {
+    if (!this.network.connected()) {
       return 'offline';
     }
     if (this.checking() || this.reachable() === null) {
@@ -31,22 +32,15 @@ export class ConnectionService {
   readonly label = computed(() => this.i18n.t(`connection.${this.status()}` as TranslationKey));
 
   constructor() {
-    if (typeof window === 'undefined') {
-      return;
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => {
+        void this.check();
+      });
     }
-
-    window.addEventListener('online', () => {
-      this.browserOnline.set(true);
-      void this.check();
-    });
-    window.addEventListener('offline', () => {
-      this.browserOnline.set(false);
-      this.reachable.set(false);
-    });
   }
 
   async check(): Promise<void> {
-    if (!this.browserOnline()) {
+    if (!this.network.connected()) {
       this.reachable.set(false);
       return;
     }

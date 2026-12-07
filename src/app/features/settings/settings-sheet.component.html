@@ -69,6 +69,23 @@
       </section>
 
       <section class="settings-sheet__section">
+        <h2>{{ i18n.t('settings.appearance') }}</h2>
+        <ion-toggle [checked]="theme.isDark()" (ionChange)="theme.setTheme($event.detail.checked ? 'dark' : 'light')">
+          {{ i18n.t('settings.darkMode') }}
+        </ion-toggle>
+      </section>
+
+      <section class="settings-sheet__section">
+        <h2>{{ i18n.t('settings.notifications') }}</h2>
+        <ion-toggle [checked]="notifications.enabled()" (ionChange)="setNotifications($event.detail.checked)">
+          {{ i18n.t('settings.notifications.hp') }}
+        </ion-toggle>
+        <ion-button expand="block" fill="outline" (click)="testNotification()">
+          {{ i18n.t('settings.notifications.test') }}
+        </ion-button>
+      </section>
+
+      <section class="settings-sheet__section">
         <h2>{{ i18n.t('settings.connection') }}</h2>
         <dl class="settings-sheet__facts">
           <div>

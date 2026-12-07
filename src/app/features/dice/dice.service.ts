@@ -4,6 +4,7 @@ import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/
 import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage, isNetworkError } from '../../core/errors';
 import type { DiceRoll } from '../../core/models';
+import { NetworkService } from '../../core/network/network.service';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { OfflineCacheService } from '../../core/sync/offline-cache.service';
 import { SyncService } from '../../core/sync/sync.service';
@@ -17,6 +18,7 @@ export class DiceService {
   private readonly auth = inject(AuthService);
   private readonly cache = inject(OfflineCacheService);
   private readonly sync = inject(SyncService);
+  private readonly network = inject(NetworkService);
 
   private readonly historySignal = signal<DiceRoll[]>([]);
   private readonly loadingSignal = signal(false);
@@ -94,7 +96,7 @@ export class DiceService {
         hasCache = true;
       }
 
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      if (!this.network.connected()) {
         return;
       }
 

@@ -5,6 +5,8 @@ import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage, isNetworkError } from '../../core/errors';
 import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character, Party, PartyMemberWithProfile, PartyRole } from '../../core/models';
+import { NetworkService } from '../../core/network/network.service';
+import { NotificationsService } from '../../core/notifications/notifications.service';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import type { PartySnapshot } from '../../core/sync/offline-cache.service';
 import { OfflineCacheService } from '../../core/sync/offline-cache.service';
@@ -30,6 +32,8 @@ export class PartyService {
   private readonly i18n = inject(I18nService);
   private readonly cache = inject(OfflineCacheService);
   private readonly sync = inject(SyncService);
+  private readonly notifications = inject(NotificationsService);
+  private readonly network = inject(NetworkService);
 
   private readonly partySignal = signal<Party | null>(null);
   private readonly membersSignal = signal<PartyMemberWithProfile[]>([]);
@@ -163,7 +167,7 @@ export class PartyService {
       return;
     }
 
-    if (typeof navigator !== 'undefined' && navigator.onLine) {
+    if (this.network.connected()) {
       await this.sync.flush();
     }
 
@@ -186,7 +190,12 @@ export class PartyService {
       throw error;
     }
 
-    this.charactersSignal.set(data ?? []);
+    const previous = this.charactersSignal();
+    const next = data ?? [];
+    this.charactersSignal.set(next);
+    for (const character of next) {
+      this.notifyHpChange(previous.find((item) => item.id === character.id) ?? null, character);
+    }
     void this.cacheCurrent();
   }
 
@@ -206,6 +215,8 @@ export class PartyService {
 
   upsertLocalCharacter(character: Character): void {
     this.markLocalCharacterWrite(character.id);
+    const previous = this.charactersSignal().find((item) => item.id === character.id) ?? null;
+
     this.charactersSignal.update((characters) => {
       const exists = characters.some((item) => item.id === character.id);
       const next = exists
@@ -214,6 +225,8 @@ export class PartyService {
 
       return next.sort((left, right) => left.name.localeCompare(right.name));
     });
+
+    this.notifyHpChange(previous, character);
   }
 
   removeLocalCharacter(id: string): void {
@@ -225,6 +238,14 @@ export class PartyService {
     const now = Date.now();
     this.lastLocalCharacterWriteAt = now;
     this.localCharacterWrites.set(id, now);
+  }
+
+  private notifyHpChange(previous: Character | null, current: Character): void {
+    if (current.owner_id !== this.currentUserId()) {
+      return;
+    }
+
+    void this.notifications.handleCharacterChange(previous, current);
   }
 
   private isLocalCharacterWriteRecent(id: string): boolean {
@@ -274,7 +295,7 @@ export class PartyService {
       await this.auth.initialize();
       hasCache = await this.loadCachedParty();
 
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      if (!this.network.connected()) {
         if (!hasCache) {
           this.errorSignal.set(this.i18n.t('errors.offlineNoCache'));
         }
@@ -348,7 +369,12 @@ export class PartyService {
 
       this.partySignal.set(party);
       this.membersSignal.set(members.data ?? []);
-      this.charactersSignal.set(characters.data ?? []);
+      const previous = this.charactersSignal();
+      const next = characters.data ?? [];
+      this.charactersSignal.set(next);
+      for (const character of next) {
+        this.notifyHpChange(previous.find((item) => item.id === character.id) ?? null, character);
+      }
       await this.cacheCurrent();
       this.startWatching(party.id);
     } catch (error) {
@@ -463,6 +489,8 @@ export class PartyService {
       return;
     }
 
+    const previous = this.charactersSignal().find((item) => item.id === character.id) ?? null;
+
     this.charactersSignal.update((characters) => {
       const exists = characters.some((item) => item.id === character.id);
       const next = exists
@@ -471,6 +499,7 @@ export class PartyService {
 
       return next.sort((a, b) => a.name.localeCompare(b.name));
     });
+    this.notifyHpChange(previous, character);
     void this.cacheCurrent();
   }
 
@@ -508,7 +537,7 @@ export class PartyService {
       return;
     }
 
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    if (!this.network.connected()) {
       return;
     }
 

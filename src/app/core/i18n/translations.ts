@@ -28,6 +28,13 @@ export const de = {
   'settings.connection': 'Verbindung',
   'settings.about': 'Über',
   'settings.language': 'Sprache',
+  'settings.appearance': 'Darstellung',
+  'settings.darkMode': 'Dunkles Design',
+  'settings.notifications': 'Benachrichtigungen',
+  'settings.notifications.hp': 'HP-Warnung',
+  'settings.notifications.test': 'Test-Benachrichtigung',
+  'settings.notifications.denied': 'Benachrichtigungen sind nicht erlaubt.',
+  'settings.notifications.unsupported': 'Benachrichtigungen gibt es nur in der Android-App.',
   'settings.version': 'Version {version}',
   'settings.party.none': 'Du bist noch keiner Gruppe beigetreten.',
   'settings.party.create': 'Gruppe erstellen',
@@ -236,6 +243,11 @@ export const de = {
   'dice.partyRoll': 'Party',
   'dice.error.invalid': 'Ungültiger Ausdruck. Beispiel: 1d20+3.',
   'dice.error.save': 'Wurf nicht im Verlauf gespeichert.',
+
+  'notifications.lowHp.title': 'Tiefe HP',
+  'notifications.lowHp.body': '{name} hat nur noch {hp} von {max} HP.',
+  'notifications.test.title': 'TableTrack',
+  'notifications.test.body': 'Benachrichtigungen funktionieren.',
 } as const;
 
 export type TranslationKey = keyof typeof de;
@@ -270,6 +282,13 @@ export const en: Record<TranslationKey, string> = {
   'settings.connection': 'Connection',
   'settings.about': 'About',
   'settings.language': 'Language',
+  'settings.appearance': 'Appearance',
+  'settings.darkMode': 'Dark mode',
+  'settings.notifications': 'Notifications',
+  'settings.notifications.hp': 'HP warning',
+  'settings.notifications.test': 'Test notification',
+  'settings.notifications.denied': 'Notifications are not allowed.',
+  'settings.notifications.unsupported': 'Notifications are only available in the Android app.',
   'settings.version': 'Version {version}',
   'settings.party.none': 'You have not joined a party yet.',
   'settings.party.create': 'Create party',
@@ -478,4 +497,9 @@ export const en: Record<TranslationKey, string> = {
   'dice.partyRoll': 'Party',
   'dice.error.invalid': 'Invalid expression. Example: 1d20+3.',
   'dice.error.save': 'Roll not saved to history.',
+
+  'notifications.lowHp.title': 'Low HP',
+  'notifications.lowHp.body': '{name} has only {hp} of {max} HP left.',
+  'notifications.test.title': 'TableTrack',
+  'notifications.test.body': 'Notifications are working.',
 };

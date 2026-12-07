@@ -2,10 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M1 implemented (party + characters), awaiting acceptance.**
+> **Status: M2 implemented (inventory), awaiting acceptance.**
 > Realtime updates, polling fallback, tab swiping and a German/English language
-> switch are already in place. Inventory, dice and offline sync are not started
-> yet.
+> switch are already in place. Dice and offline sync are not started yet.
 
 ## 1. What this project is
 
@@ -39,9 +38,9 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M1 — Party & Charaktere is implemented, awaiting acceptance.** M0 is done and
-the Realtime/polling parts of M4 were pulled forward. Do **not** implement M2+
-features until M1 is accepted. Open items: test the debug APK on a device and
+**M2 — Inventar is implemented, awaiting acceptance.** M0 and M1 are done and
+the Realtime/polling parts of M4 were pulled forward. Do **not** implement M3+
+features until M2 is accepted. Open items: test the debug APK on a device and
 invite the lecturer.
 
 ## 4. Scope guardrails

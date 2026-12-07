@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M1 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
-**Aktueller Meilenstein:** M1 — Party & Charaktere (Abnahme)
+**Status:** M2 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
+**Aktueller Meilenstein:** M2 — Inventar (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -41,13 +41,16 @@ APK liegt unter `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ### M2 — Inventar
 
-- [ ] Inventar-CRUD.
-- [ ] Slot-Grid + Detailpanel.
-- [ ] „Gegenstand“-Sheet mit Kategorie/Menge/Beschreibung.
-- [ ] Kategorie → Icon.
-- [ ] Leer- und Fehlerzustände.
+- [x] Inventar-CRUD.
+- [x] Slot-Grid + Detailpanel.
+- [x] „Gegenstand“-Sheet mit Kategorie/Menge/Beschreibung.
+- [x] Kategorie → Icon.
+- [x] Leer- und Fehlerzustände.
 
 **Akzeptanz:** US-04 und US-09 erfüllt.
+
+**Verifiziert:** CRUD, Filter, Grid, Detailpanel, Kategorie-Icons und RLS
+(Owner schreibt, Mitglied liest) mit zwei Nutzern geprüft.
 
 ### M3 — Würfel
 
@@ -155,8 +158,8 @@ funktioniert.
 
 ## 6. Nächster Schritt
 
-**M1 abnehmen:** Party- und Charakter-Flow auf zwei Geräten/Browsern prüfen
-(RLS-Isolation, HP-Steuerung). Danach mit M2 (Inventar) starten.
+**M2 abnehmen:** Inventar-Flow auf Gerät/Emulator prüfen. Danach mit M3
+(Würfelroller) starten; Offline-Sync bleibt für M4.
 
 ## 7. Definition of Done (Projekt)
 

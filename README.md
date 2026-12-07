@@ -12,7 +12,10 @@ bearbeiten und löschen, HP-Steuerung (±1/±5/Heilen), Temp-HP und RLS-Isolatio
 Neue Mitglieder und Charakteränderungen erscheinen live (Supabase Realtime, mit
 Polling-Fallback). Zwischen den vier Tabs lässt sich wischen; die Tab-Bar bleibt
 synchron. Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
-Inventar, Würfel und Offline-Sync folgen in M2–M4.
+
+M2 — Inventar: Gegenstände anlegen, bearbeiten, löschen und ausrüsten, mit
+Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel.
+Würfel und Offline-Sync folgen in M3–M4.
 
 ## Stack
 

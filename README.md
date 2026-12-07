@@ -57,6 +57,29 @@ npm run build      # Produktionsbuild in www/
 - Für die App muss **Anonymous Sign-ins** aktiviert sein:
   Dashboard → Authentication → Sign In / Providers → Anonymous sign-ins.
 
+## Android
+
+```bash
+npm run build
+npx cap sync android
+npx cap open android
+```
+
+Der Repository-Pfad enthält `ÜK335`; deshalb setzt `android/gradle.properties`
+`android.overridePathCheck=true`. Ohne diese Zeile verweigert das Android Gradle
+Plugin den Build unter Windows.
+
+Debug-APK nach dem Build:
+`android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Tests
+
+Beim ersten Mal muss Playwright seinen Browser herunterladen:
+
+```bash
+npx playwright install chromium
+```
+
 ## Skripte
 
 | Befehl | Zweck |

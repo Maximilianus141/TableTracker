@@ -1,0 +1,23 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#f0d99a"/>
+  <stop offset="0.45" stop-color="#c9a24a"/>
+  <stop offset="1" stop-color="#86651f"/>
+</linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#86651f"/>
+      <stop offset="1" stop-color="#e6c87a"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(45 512 512)">
+    <rect x="235" y="235" width="554" height="554" rx="20"
+      fill="none" stroke="url(#gold)" stroke-width="34"/>
+    <rect x="292" y="292" width="440" height="440" rx="12"
+      fill="none" stroke="url(#goldSoft)" stroke-opacity="0.55" stroke-width="9"/>
+  </g>
+  <text x="512" y="694" text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif" font-size="466" font-weight="700"
+    fill="url(#gold)">T</text>
+</svg>

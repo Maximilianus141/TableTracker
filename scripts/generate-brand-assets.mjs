@@ -1,17 +1,20 @@
 /**
  * Generates the TableTrack app icon, favicon, PWA icons and Android splash
- * screens from one SVG master. Run `npm run assets:generate` after changing
- * the design.
+ * screens from one SVG master. The splash pattern comes from
+ * `docs/assets/splash-concept.svg`. Run `npm run assets:generate` after
+ * changing the design.
  *
  * The script uses the Playwright Chromium install that is already part of the
  * dev dependencies, so no image tooling has to be installed.
  */
-import { mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const splashSource = resolve(root, 'docs/assets/splash-concept.svg');
+const splashBackground = await readFile(splashSource, 'utf8');
 
 const GOLD_STOPS = `
   <stop offset="0" stop-color="#f0d99a"/>
@@ -58,11 +61,16 @@ function splashPage() {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
-  body { display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 40%, #161c24 0%, #0a0c0f 58%, #06070a 100%);
-    font-family: Georgia, 'Times New Roman', serif; }
-  .splash { display: flex; flex-direction: column; align-items: center;
-    transform: translateY(-2vmin); }
+  body { position: relative; display: grid; place-items: center;
+    background: #06070a; font-family: Georgia, 'Times New Roman', serif; }
+  .background { position: absolute; inset: 0; }
+  .background svg { display: block; width: 100%; height: 100%; }
+  .scrim { position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 43%,
+      rgba(6, 7, 10, 0.74) 0%, rgba(6, 7, 10, 0.4) 27%,
+      rgba(6, 7, 10, 0) 56%); }
+  .splash { position: relative; z-index: 1; display: flex; flex-direction: column;
+    align-items: center; transform: translateY(-2vmin); }
   .emblem { width: 25vmin; height: 25vmin; }
   .wordmark { margin-top: 3.4vmin; padding-left: 0.32em; color: #d8b665;
     font-size: 4.4vmin; letter-spacing: 0.32em; text-transform: uppercase;
@@ -71,10 +79,14 @@ function splashPage() {
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 1.55vmin; font-weight: 600; letter-spacing: 0.24em;
     text-transform: uppercase; }
-</style></head><body><div class="splash">
-  <div class="emblem">${emblem}</div>
-  ${splashText}
-</div></body></html>`;
+</style></head><body>
+  <div class="background">${splashBackground}</div>
+  <div class="scrim"></div>
+  <div class="splash">
+    <div class="emblem">${emblem}</div>
+    ${splashText}
+  </div>
+</body></html>`;
 }
 
 async function render(page, html, width, height, path, { transparent = false } = {}) {
@@ -107,6 +119,12 @@ const splashSizes = {
   'drawable-land-xxxhdpi': [1920, 1280],
   drawable: [480, 320],
 };
+
+// Keep the runtime splash assets in sync with the design source.
+const brandingDir = resolve(root, 'src/assets/branding');
+await mkdir(brandingDir, { recursive: true });
+await copyFile(splashSource, resolve(brandingDir, 'splash-concept.svg'));
+await writeFile(resolve(brandingDir, 'monogram.svg'), `${emblem}\n`);
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 1 });

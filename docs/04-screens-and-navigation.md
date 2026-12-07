@@ -148,9 +148,12 @@ Jeder Screen braucht:
 
 - App-Name: **TableTrack**.
 - Icon: goldenes „T“-Monogramm im doppelten Diamond auf `#0a0c0f`.
-- Splash: dunkler Verlauf, Emblem, Wortmarke und Tagline.
+- Splash: `docs/assets/splash-concept.svg` (goldenes TTRPG-Linienmuster) als
+  Hintergrund, darüber Monogramm und Wortmarke. Web und Android zeigen ihn als
+  Start-Overlay; Android 12+ blendet davor den System-Splash mit Monogramm ein.
 - Master: `scripts/generate-brand-assets.mjs` erzeugt Android-Icons/Splashes,
-  Favicon und PWA-Icons; Android 12+ nutzt das Foreground-Icon auf `#0a0c0f`.
+  Favicon und PWA-Icons und synchronisiert die Splash-Assets nach
+  `src/assets/branding/`.
 
 ### Form
 

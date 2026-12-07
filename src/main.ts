@@ -20,6 +20,22 @@ import { SyncService } from './app/core/sync/sync.service';
 import { ThemeService } from './app/core/ui/theme.service';
 import { PartyService } from './app/features/party/party.service';
 
+const splash = document.getElementById('tt-splash');
+
+function hideSplash(): void {
+  if (!splash || splash.classList.contains('is-hidden')) {
+    return;
+  }
+
+  splash.classList.add('is-hidden');
+  window.setTimeout(() => splash.remove(), 420);
+}
+
+// The static splash in index.html covers the first render. It disappears when
+// the initial data is loaded, with a safety timeout for failed connections.
+window.addEventListener('tabletrack:ready', hideSplash, { once: true });
+window.setTimeout(hideSplash, 3000);
+
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
@@ -37,13 +53,17 @@ bootstrapApplication(AppComponent, {
       const party = inject(PartyService);
 
       void (async () => {
-        await network.initialize();
-        await theme.initialize();
-        void notifications.initialize();
-        void connection.check();
-        await auth.initialize();
-        await sync.initialize();
-        await party.load();
+        try {
+          await network.initialize();
+          await theme.initialize();
+          void notifications.initialize();
+          void connection.check();
+          await auth.initialize();
+          await sync.initialize();
+          await party.load();
+        } finally {
+          window.dispatchEvent(new Event('tabletrack:ready'));
+        }
       })();
     }),
   ],

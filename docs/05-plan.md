@@ -108,11 +108,13 @@ Pixel-Emulator wurde die Todesmeldung ausgelöst („Charakter gefallen“ /
 funktioniert.
 
 **Verifiziert:** TableTrack-Name, Gold-Monogramm-Icon, Splashscreen und
-Benachrichtigungssymbol sind in Web und Android eingebaut. Die APK wurde auf
-dem Pixel-Emulator installiert, Launcher-Icon und Splashscreen geprüft, die App
-gestartet und eine Test- sowie Todesbenachrichtigung angezeigt. Der PWA-Build
-liefert Manifest, Icons und Service Worker; `npm run test:pwa` bestätigt den
-Offline-Start der App-Shell. 7 E2E-Tests, Lint und Produktionsbuild sind grün.
+Benachrichtigungssymbol sind in Web und Android eingebaut. Der Start-Splash
+nutzt das Konzept aus `docs/assets/splash-concept.svg` (TTRPG-Linienmuster) mit
+Monogramm und Wortmarke. Die APK wurde auf dem Pixel-Emulator installiert,
+Launcher-Icon und Splashscreen geprüft, die App gestartet und eine Test- sowie
+Todesbenachrichtigung angezeigt. Der PWA-Build liefert Manifest, Icons und
+Service Worker; `npm run test:pwa` bestätigt den Offline-Start der App-Shell.
+7 E2E-Tests, Lint und Produktionsbuild sind grün.
 
 ### M7 — Doku & Präsentation
 

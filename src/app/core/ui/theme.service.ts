@@ -1,5 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
+import { StatusBar, Style } from '@capacitor/status-bar';
 
 export type Theme = 'dark' | 'light';
 
@@ -51,6 +53,12 @@ export class ThemeService {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', theme === 'dark' ? '#0a0c0f' : '#f2f0ea');
+
+    if (Capacitor.isNativePlatform()) {
+      void StatusBar.setStyle({ style: theme === 'dark' ? Style.Dark : Style.Light }).catch(() => {
+        // The web build has no native status bar.
+      });
+    }
   }
 
   private async persist(theme: Theme): Promise<void> {

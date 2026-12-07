@@ -144,6 +144,14 @@ Jeder Screen braucht:
 - Labels: 8–9 pt, uppercase, letter-spacing.
 - Grosse Zahlen: tabular-nums.
 
+### Branding
+
+- App-Name: **TableTrack**.
+- Icon: goldenes „T“-Monogramm im doppelten Diamond auf `#0a0c0f`.
+- Splash: dunkler Verlauf, Emblem, Wortmarke und Tagline.
+- Master: `scripts/generate-brand-assets.mjs` erzeugt Android-Icons/Splashes,
+  Favicon und PWA-Icons; Android 12+ nutzt das Foreground-Icon auf `#0a0c0f`.
+
 ### Form
 
 - Gilded Frame: 1 px Gold-Rahmen + innere 1-px-Linie + 10-px-Eckwinkel.

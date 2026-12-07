@@ -31,6 +31,11 @@ M5 — Geräteschnittstellen: Capacitor Network (Status + Sync-Trigger), Prefere
 Party auf 0 HP fällt) und ein manueller
 Dark/Light-Modus. Die Kamera für Charakterporträts ist noch offen.
 
+M6 — Theming & Deployment: eigener App-Name, Gold-Monogramm-Icon und
+Splashscreen für Web und Android. Die PWA hat ein Manifest, Icons und einen
+Service Worker, der die App-Shell offline startet. Dark/Light bleibt manuell
+umschaltbar und wird gespeichert.
+
 ## Stack
 
 - Ionic 9 + Angular 22 (Standalone Components, Signals)
@@ -85,6 +90,15 @@ Die Sprache lässt sich im Einstellungen-Sheet zwischen **Deutsch** und
 `src/app/core/i18n/translations.ts`; TypeScript erzwingt, dass beide Sprachen
 dieselben Schlüssel haben.
 
+## PWA
+
+`npm run build` erzeugt `www/` inklusive `manifest.webmanifest`, App-Icons und
+`sw.js`. Der Service Worker registriert sich nur im Produktionsbuild und nicht
+in der Android-App. Auf einem HTTPS-Host (oder `localhost`) lässt sich
+TableTrack über „Zum Startbildschirm hinzufügen“ installieren; die App-Shell
+startet auch offline. `npm run test:pwa` baut die App und prüft Manifest,
+Service-Worker-Registrierung und Offline-Reload.
+
 ## Android
 
 ```bash
@@ -121,6 +135,8 @@ npx playwright install chromium
 | `npm test` | Unit-Tests (Vitest) und E2E-Tests (Playwright) |
 | `npm run test:unit` | Nur Unit-Tests |
 | `npm run test:e2e` | Nur Playwright-Tests |
+| `npm run test:pwa` | Produktionsbuild + Manifest-/Offline-Smoke-Test |
+| `npm run assets:generate` | App-Icon, Favicon und Android-Splashes neu erzeugen |
 
 ## Struktur
 
@@ -131,6 +147,8 @@ src/app/
   shared/ui/  Header und Empty-State
   tabs/       Tab-Shell und Routing
 supabase/     Config und Migrationen
+public/       Manifest, Service Worker, App-Icons
+scripts/      Env-, Icon-, Branding- und PWA-Skripte
 docs/         Produkt-, Requirements- und Designdokumente
 ```
 

@@ -2,9 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M5 implemented (device interfaces), awaiting acceptance.**
-> Network, Preferences, death notifications and a persisted dark/light theme
-> are in place. Camera/portraits and final theming/deployment remain.
+> **Status: M6 implemented (theming & deployment), awaiting acceptance.**
+> Branded icon/splash, PWA manifest + offline service worker, dark/light theme
+> and the Android build are in place. M7 documentation is next.
 
 ## 1. What this project is
 
@@ -38,11 +38,12 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M5 — Geräteschnittstellen is implemented, awaiting acceptance.** M0–M4 are
-done. Network, Preferences and Local Notifications count as the three required
-interfaces; the camera portrait remains optional/open. Do **not** start M6
-packaging until M5 is accepted. Open items: test notifications/permissions and
-the theme on a real Android device, and invite the lecturer.
+**M6 — Theming & Deployment is implemented, awaiting acceptance.** M0–M5 are
+done. The app has a branded icon/splash, a PWA manifest with an offline service
+worker, and a persisted manual dark/light theme. M7 (documentation and
+presentation) is the next milestone. The death notification and its icon were
+verified on the Pixel emulator. Still open: invite the lecturer, and decide on
+the optional camera portrait.
 
 ## 4. Scope guardrails
 
@@ -114,6 +115,12 @@ npm start
 
 # production web build
 npm run build
+
+# PWA smoke test (manifest, service worker, offline shell)
+npm run test:pwa
+
+# regenerate app icon, favicon and Android splash screens
+npm run assets:generate
 
 # Android (debug APK)
 npx cap sync android

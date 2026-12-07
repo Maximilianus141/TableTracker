@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M5 umgesetzt; Gerätetest und Kamera offen
-**Aktueller Meilenstein:** M5 — Geräteschnittstellen (Abnahme)
+**Status:** M6 umgesetzt; Kamera offen
+**Aktueller Meilenstein:** M7 — Doku & Präsentation
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -90,22 +90,29 @@ alle drei Änderungen auf dem Server bestätigt.
 **Akzeptanz:** Mindestens drei Schnittstellen funktionieren auf Android.
 
 **Verifiziert:** Network, Preferences und Notification-Code sind integriert; der
-Theme-Toggle wurde im Browser getestet und bleibt nach Reload erhalten. Der
-Android-Build enthält `ACCESS_NETWORK_STATE` und `POST_NOTIFICATIONS`.
-**Offen:** Benachrichtigung + Berechtigungsdialog auf einem echten Gerät testen;
-Kamera ist noch nicht entschieden.
+Theme-Toggle wurde im Browser getestet und bleibt nach Reload erhalten. Auf dem
+Pixel-Emulator wurde die Todesmeldung ausgelöst („Charakter gefallen“ /
+„Ranga ist gefallen.“) und das TableTrack-Benachrichtigungssymbol geprüft.
+**Offen:** Kamera ist noch nicht entschieden.
 
 ### M6 — Theming & Deployment
 
 - [x] Dark/Light-Tokens, Toggle persistiert (vorgezogen).
 - [x] Deutsch/Englisch zur Laufzeit umschaltbar, Auswahl persistiert (vorgezogen).
-- [ ] App-Name, Icon, Splashscreen.
-- [ ] PWA-Build.
-- [ ] APK bauen und im Emulator/Gerät testen.
-- [ ] Aufräumen, Lint/Build/Tests.
+- [x] App-Name, Icon, Splashscreen.
+- [x] PWA-Build.
+- [x] APK bauen und im Emulator/Gerät testen.
+- [x] Aufräumen, Lint/Build/Tests.
 
 **Akzeptanz:** APK installierbar; PWA ladbar; Theming sichtbar; Dark Mode
 funktioniert.
+
+**Verifiziert:** TableTrack-Name, Gold-Monogramm-Icon, Splashscreen und
+Benachrichtigungssymbol sind in Web und Android eingebaut. Die APK wurde auf
+dem Pixel-Emulator installiert, Launcher-Icon und Splashscreen geprüft, die App
+gestartet und eine Test- sowie Todesbenachrichtigung angezeigt. Der PWA-Build
+liefert Manifest, Icons und Service Worker; `npm run test:pwa` bestätigt den
+Offline-Start der App-Shell. 7 E2E-Tests, Lint und Produktionsbuild sind grün.
 
 ### M7 — Doku & Präsentation
 
@@ -171,7 +178,7 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 
 | ID | Test | Erwartung |
 |---|---|---|
-| T01 | PWA-Build laden | App startet, Tabs erreichbar |
+| T01 | PWA-Build laden | Manifest + Service Worker aktiv; App startet offline; Tabs erreichbar |
 | T02 | APK installieren | App startet auf Android |
 | T03 | Tabs + Swipe | Wischen und Tap wechseln Seite; Tab-Bar/Dots synchron |
 | T04 | Party erstellen/beitreten | Code funktioniert; ungültiger Code zeigt Fehler |
@@ -201,20 +208,22 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 | D07 | Near-Black + Gold, Serif-Display | „Gilded Dark Fantasy“, siehe Mockups |
 | D08 | Secrets nur lokal/Beispiel committed | Keine echten Keys im Git |
 | D09 | Zusatz-Icons in Supabase, lokal gecacht | Kleines App-Paket, Icons trotzdem offline verfügbar |
+| D10 | Eigener schlanker Service Worker statt `@angular/service-worker` | Keine Zusatzabhängigkeit; App-Shell-Cache und Offline-Start genügen |
+| D11 | Gold-Monogramm als App-Icon, dunkler Splash mit Wordmark | Passt zu Near-Black + Gold; ein Master-SVG für Web und Android |
 
 ## 5. Offene Fragen
 
 - Login: anonym oder simuliert? (Annahme: anonym)
 - Abgabedatum und finaler ZIP-Name.
 - Supabase-Projekt: wer ist Owner, wer wird Developer?
-- Finales App-Icon / Splash-Asset.
 - Porträt: Supabase Storage oder lokal?
 - Icon-Store: Lizenzen/Credits der Zusatz-Packs und maximale Cache-Grösse pro Gerät.
 
 ## 6. Nächster Schritt
 
-**M4 abnehmen:** Offline-/Reconnect-Flow auf Gerät/Emulator prüfen. Danach mit
-M5 (Geräteschnittstellen) starten.
+**M7 starten:** Titelblatt, Projektbeschreibung, User Stories, Storyboard,
+Datenmodell und KI-Deklaration zusammentragen. Die Kamera bleibt optional; die
+Todesmeldung ist auf dem Emulator verifiziert.
 
 ## 7. Definition of Done (Projekt)
 

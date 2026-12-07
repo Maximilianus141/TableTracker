@@ -69,6 +69,9 @@ Der Repository-Pfad enthält `ÜK335`; deshalb setzt `android/gradle.properties`
 `android.overridePathCheck=true`. Ohne diese Zeile verweigert das Android Gradle
 Plugin den Build unter Windows.
 
+Die Android-Gradle-Plugin-Version ist in `android/build.gradle` auf **9.2.1**
+gepinnt, damit sie zur installierten Android-Studio-Version passt.
+
 Debug-APK nach dem Build:
 `android/app/build/outputs/apk/debug/app-debug.apk`.
 

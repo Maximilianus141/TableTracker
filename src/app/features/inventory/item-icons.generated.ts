@@ -188,6 +188,102 @@ export const ITEM_ICONS: readonly ItemIconOption[] = [
     "label": "Shield 23"
   },
   {
+    "id": "weapons/damascus_sword",
+    "src": "assets/item-icons/weapons/damascus_sword.png",
+    "group": "weapons",
+    "label": "Damascus Sword"
+  },
+  {
+    "id": "weapons/emerald_arrows",
+    "src": "assets/item-icons/weapons/emerald_arrows.png",
+    "group": "weapons",
+    "label": "Emerald Arrows"
+  },
+  {
+    "id": "weapons/emerald_sword",
+    "src": "assets/item-icons/weapons/emerald_sword.png",
+    "group": "weapons",
+    "label": "Emerald Sword"
+  },
+  {
+    "id": "weapons/glass_sword",
+    "src": "assets/item-icons/weapons/glass_sword.png",
+    "group": "weapons",
+    "label": "Glass Sword"
+  },
+  {
+    "id": "weapons/magma_sword",
+    "src": "assets/item-icons/weapons/magma_sword.png",
+    "group": "weapons",
+    "label": "Magma Sword"
+  },
+  {
+    "id": "weapons/steel_bow",
+    "src": "assets/item-icons/weapons/steel_bow.png",
+    "group": "weapons",
+    "label": "Steel Bow"
+  },
+  {
+    "id": "weapons/steel_sword",
+    "src": "assets/item-icons/weapons/steel_sword.png",
+    "group": "weapons",
+    "label": "Steel Sword"
+  },
+  {
+    "id": "weapons/wooden_bow",
+    "src": "assets/item-icons/weapons/wooden_bow.png",
+    "group": "weapons",
+    "label": "Wooden Bow"
+  },
+  {
+    "id": "tools/tool_01",
+    "src": "assets/item-icons/tools/tool_01.png",
+    "group": "tools",
+    "label": "Tool 01"
+  },
+  {
+    "id": "tools/tool_02",
+    "src": "assets/item-icons/tools/tool_02.png",
+    "group": "tools",
+    "label": "Tool 02"
+  },
+  {
+    "id": "tools/tool_03",
+    "src": "assets/item-icons/tools/tool_03.png",
+    "group": "tools",
+    "label": "Tool 03"
+  },
+  {
+    "id": "tools/tool_04",
+    "src": "assets/item-icons/tools/tool_04.png",
+    "group": "tools",
+    "label": "Tool 04"
+  },
+  {
+    "id": "tools/tool_05",
+    "src": "assets/item-icons/tools/tool_05.png",
+    "group": "tools",
+    "label": "Tool 05"
+  },
+  {
+    "id": "tools/tool_06",
+    "src": "assets/item-icons/tools/tool_06.png",
+    "group": "tools",
+    "label": "Tool 06"
+  },
+  {
+    "id": "tools/tool_07",
+    "src": "assets/item-icons/tools/tool_07.png",
+    "group": "tools",
+    "label": "Tool 07"
+  },
+  {
+    "id": "tools/tool_08",
+    "src": "assets/item-icons/tools/tool_08.png",
+    "group": "tools",
+    "label": "Tool 08"
+  },
+  {
     "id": "potions/black_potion_01",
     "src": "assets/item-icons/potions/black_potion_01.png",
     "group": "potions",
@@ -390,6 +486,138 @@ export const ITEM_ICONS: readonly ItemIconOption[] = [
     "src": "assets/item-icons/gems/gemstone_4.png",
     "group": "gems",
     "label": "Gemstone 4"
+  },
+  {
+    "id": "ores/amethyst_01",
+    "src": "assets/item-icons/ores/amethyst_01.png",
+    "group": "ores",
+    "label": "Amethyst 01"
+  },
+  {
+    "id": "ores/aventurine_11",
+    "src": "assets/item-icons/ores/aventurine_11.png",
+    "group": "ores",
+    "label": "Aventurine 11"
+  },
+  {
+    "id": "ores/citrine_21",
+    "src": "assets/item-icons/ores/citrine_21.png",
+    "group": "ores",
+    "label": "Citrine 21"
+  },
+  {
+    "id": "ores/diamond_31",
+    "src": "assets/item-icons/ores/diamond_31.png",
+    "group": "ores",
+    "label": "Diamond 31"
+  },
+  {
+    "id": "ores/emerald_41",
+    "src": "assets/item-icons/ores/emerald_41.png",
+    "group": "ores",
+    "label": "Emerald 41"
+  },
+  {
+    "id": "ores/ruby_01",
+    "src": "assets/item-icons/ores/ruby_01.png",
+    "group": "ores",
+    "label": "Ruby 01"
+  },
+  {
+    "id": "ores/sapphire_01",
+    "src": "assets/item-icons/ores/sapphire_01.png",
+    "group": "ores",
+    "label": "Sapphire 01"
+  },
+  {
+    "id": "ores/sapphire_ore_01",
+    "src": "assets/item-icons/ores/sapphire_ore_01.png",
+    "group": "ores",
+    "label": "Sapphire Ore 01"
+  },
+  {
+    "id": "treasures/black_luggage_01",
+    "src": "assets/item-icons/treasures/black_luggage_01.png",
+    "group": "treasures",
+    "label": "Black Luggage 01"
+  },
+  {
+    "id": "treasures/bronze_loot_04",
+    "src": "assets/item-icons/treasures/bronze_loot_04.png",
+    "group": "treasures",
+    "label": "Bronze Loot 04"
+  },
+  {
+    "id": "treasures/diamond_gem_01",
+    "src": "assets/item-icons/treasures/diamond_gem_01.png",
+    "group": "treasures",
+    "label": "Diamond Gem 01"
+  },
+  {
+    "id": "treasures/gold_chest",
+    "src": "assets/item-icons/treasures/gold_chest.png",
+    "group": "treasures",
+    "label": "Gold Chest"
+  },
+  {
+    "id": "treasures/gold_coin",
+    "src": "assets/item-icons/treasures/gold_coin.png",
+    "group": "treasures",
+    "label": "Gold Coin"
+  },
+  {
+    "id": "treasures/gold_ingot",
+    "src": "assets/item-icons/treasures/gold_ingot.png",
+    "group": "treasures",
+    "label": "Gold Ingot"
+  },
+  {
+    "id": "treasures/gold_loot_01",
+    "src": "assets/item-icons/treasures/gold_loot_01.png",
+    "group": "treasures",
+    "label": "Gold Loot 01"
+  },
+  {
+    "id": "treasures/gold_necklace_01",
+    "src": "assets/item-icons/treasures/gold_necklace_01.png",
+    "group": "treasures",
+    "label": "Gold Necklace 01"
+  },
+  {
+    "id": "treasures/key_01",
+    "src": "assets/item-icons/treasures/key_01.png",
+    "group": "treasures",
+    "label": "Key 01"
+  },
+  {
+    "id": "treasures/pearl_01",
+    "src": "assets/item-icons/treasures/pearl_01.png",
+    "group": "treasures",
+    "label": "Pearl 01"
+  },
+  {
+    "id": "treasures/silver_chest",
+    "src": "assets/item-icons/treasures/silver_chest.png",
+    "group": "treasures",
+    "label": "Silver Chest"
+  },
+  {
+    "id": "treasures/silver_coin",
+    "src": "assets/item-icons/treasures/silver_coin.png",
+    "group": "treasures",
+    "label": "Silver Coin"
+  },
+  {
+    "id": "treasures/small_purse",
+    "src": "assets/item-icons/treasures/small_purse.png",
+    "group": "treasures",
+    "label": "Small Purse"
+  },
+  {
+    "id": "treasures/wooden_chest_01",
+    "src": "assets/item-icons/treasures/wooden_chest_01.png",
+    "group": "treasures",
+    "label": "Wooden Chest 01"
   },
   {
     "id": "rings/bronze_ring_base_01",
@@ -629,6 +857,112 @@ export const ITEM_ICON_GROUPS: readonly { id: string; icons: readonly ItemIconOp
     ]
   },
   {
+    "id": "weapons",
+    "icons": [
+      {
+        "id": "weapons/damascus_sword",
+        "src": "assets/item-icons/weapons/damascus_sword.png",
+        "group": "weapons",
+        "label": "Damascus Sword"
+      },
+      {
+        "id": "weapons/emerald_arrows",
+        "src": "assets/item-icons/weapons/emerald_arrows.png",
+        "group": "weapons",
+        "label": "Emerald Arrows"
+      },
+      {
+        "id": "weapons/emerald_sword",
+        "src": "assets/item-icons/weapons/emerald_sword.png",
+        "group": "weapons",
+        "label": "Emerald Sword"
+      },
+      {
+        "id": "weapons/glass_sword",
+        "src": "assets/item-icons/weapons/glass_sword.png",
+        "group": "weapons",
+        "label": "Glass Sword"
+      },
+      {
+        "id": "weapons/magma_sword",
+        "src": "assets/item-icons/weapons/magma_sword.png",
+        "group": "weapons",
+        "label": "Magma Sword"
+      },
+      {
+        "id": "weapons/steel_bow",
+        "src": "assets/item-icons/weapons/steel_bow.png",
+        "group": "weapons",
+        "label": "Steel Bow"
+      },
+      {
+        "id": "weapons/steel_sword",
+        "src": "assets/item-icons/weapons/steel_sword.png",
+        "group": "weapons",
+        "label": "Steel Sword"
+      },
+      {
+        "id": "weapons/wooden_bow",
+        "src": "assets/item-icons/weapons/wooden_bow.png",
+        "group": "weapons",
+        "label": "Wooden Bow"
+      }
+    ]
+  },
+  {
+    "id": "tools",
+    "icons": [
+      {
+        "id": "tools/tool_01",
+        "src": "assets/item-icons/tools/tool_01.png",
+        "group": "tools",
+        "label": "Tool 01"
+      },
+      {
+        "id": "tools/tool_02",
+        "src": "assets/item-icons/tools/tool_02.png",
+        "group": "tools",
+        "label": "Tool 02"
+      },
+      {
+        "id": "tools/tool_03",
+        "src": "assets/item-icons/tools/tool_03.png",
+        "group": "tools",
+        "label": "Tool 03"
+      },
+      {
+        "id": "tools/tool_04",
+        "src": "assets/item-icons/tools/tool_04.png",
+        "group": "tools",
+        "label": "Tool 04"
+      },
+      {
+        "id": "tools/tool_05",
+        "src": "assets/item-icons/tools/tool_05.png",
+        "group": "tools",
+        "label": "Tool 05"
+      },
+      {
+        "id": "tools/tool_06",
+        "src": "assets/item-icons/tools/tool_06.png",
+        "group": "tools",
+        "label": "Tool 06"
+      },
+      {
+        "id": "tools/tool_07",
+        "src": "assets/item-icons/tools/tool_07.png",
+        "group": "tools",
+        "label": "Tool 07"
+      },
+      {
+        "id": "tools/tool_08",
+        "src": "assets/item-icons/tools/tool_08.png",
+        "group": "tools",
+        "label": "Tool 08"
+      }
+    ]
+  },
+  {
     "id": "potions",
     "icons": [
       {
@@ -853,6 +1187,148 @@ export const ITEM_ICON_GROUPS: readonly { id: string; icons: readonly ItemIconOp
     ]
   },
   {
+    "id": "ores",
+    "icons": [
+      {
+        "id": "ores/amethyst_01",
+        "src": "assets/item-icons/ores/amethyst_01.png",
+        "group": "ores",
+        "label": "Amethyst 01"
+      },
+      {
+        "id": "ores/aventurine_11",
+        "src": "assets/item-icons/ores/aventurine_11.png",
+        "group": "ores",
+        "label": "Aventurine 11"
+      },
+      {
+        "id": "ores/citrine_21",
+        "src": "assets/item-icons/ores/citrine_21.png",
+        "group": "ores",
+        "label": "Citrine 21"
+      },
+      {
+        "id": "ores/diamond_31",
+        "src": "assets/item-icons/ores/diamond_31.png",
+        "group": "ores",
+        "label": "Diamond 31"
+      },
+      {
+        "id": "ores/emerald_41",
+        "src": "assets/item-icons/ores/emerald_41.png",
+        "group": "ores",
+        "label": "Emerald 41"
+      },
+      {
+        "id": "ores/ruby_01",
+        "src": "assets/item-icons/ores/ruby_01.png",
+        "group": "ores",
+        "label": "Ruby 01"
+      },
+      {
+        "id": "ores/sapphire_01",
+        "src": "assets/item-icons/ores/sapphire_01.png",
+        "group": "ores",
+        "label": "Sapphire 01"
+      },
+      {
+        "id": "ores/sapphire_ore_01",
+        "src": "assets/item-icons/ores/sapphire_ore_01.png",
+        "group": "ores",
+        "label": "Sapphire Ore 01"
+      }
+    ]
+  },
+  {
+    "id": "treasures",
+    "icons": [
+      {
+        "id": "treasures/black_luggage_01",
+        "src": "assets/item-icons/treasures/black_luggage_01.png",
+        "group": "treasures",
+        "label": "Black Luggage 01"
+      },
+      {
+        "id": "treasures/bronze_loot_04",
+        "src": "assets/item-icons/treasures/bronze_loot_04.png",
+        "group": "treasures",
+        "label": "Bronze Loot 04"
+      },
+      {
+        "id": "treasures/diamond_gem_01",
+        "src": "assets/item-icons/treasures/diamond_gem_01.png",
+        "group": "treasures",
+        "label": "Diamond Gem 01"
+      },
+      {
+        "id": "treasures/gold_chest",
+        "src": "assets/item-icons/treasures/gold_chest.png",
+        "group": "treasures",
+        "label": "Gold Chest"
+      },
+      {
+        "id": "treasures/gold_coin",
+        "src": "assets/item-icons/treasures/gold_coin.png",
+        "group": "treasures",
+        "label": "Gold Coin"
+      },
+      {
+        "id": "treasures/gold_ingot",
+        "src": "assets/item-icons/treasures/gold_ingot.png",
+        "group": "treasures",
+        "label": "Gold Ingot"
+      },
+      {
+        "id": "treasures/gold_loot_01",
+        "src": "assets/item-icons/treasures/gold_loot_01.png",
+        "group": "treasures",
+        "label": "Gold Loot 01"
+      },
+      {
+        "id": "treasures/gold_necklace_01",
+        "src": "assets/item-icons/treasures/gold_necklace_01.png",
+        "group": "treasures",
+        "label": "Gold Necklace 01"
+      },
+      {
+        "id": "treasures/key_01",
+        "src": "assets/item-icons/treasures/key_01.png",
+        "group": "treasures",
+        "label": "Key 01"
+      },
+      {
+        "id": "treasures/pearl_01",
+        "src": "assets/item-icons/treasures/pearl_01.png",
+        "group": "treasures",
+        "label": "Pearl 01"
+      },
+      {
+        "id": "treasures/silver_chest",
+        "src": "assets/item-icons/treasures/silver_chest.png",
+        "group": "treasures",
+        "label": "Silver Chest"
+      },
+      {
+        "id": "treasures/silver_coin",
+        "src": "assets/item-icons/treasures/silver_coin.png",
+        "group": "treasures",
+        "label": "Silver Coin"
+      },
+      {
+        "id": "treasures/small_purse",
+        "src": "assets/item-icons/treasures/small_purse.png",
+        "group": "treasures",
+        "label": "Small Purse"
+      },
+      {
+        "id": "treasures/wooden_chest_01",
+        "src": "assets/item-icons/treasures/wooden_chest_01.png",
+        "group": "treasures",
+        "label": "Wooden Chest 01"
+      }
+    ]
+  },
+  {
     "id": "rings",
     "icons": [
       {
@@ -1064,6 +1540,102 @@ const ITEM_ICON_INDEX: Readonly<Record<string, ItemIconOption>> = {
     "group": "shields",
     "label": "Shield 23"
   },
+  "weapons/damascus_sword": {
+    "id": "weapons/damascus_sword",
+    "src": "assets/item-icons/weapons/damascus_sword.png",
+    "group": "weapons",
+    "label": "Damascus Sword"
+  },
+  "weapons/emerald_arrows": {
+    "id": "weapons/emerald_arrows",
+    "src": "assets/item-icons/weapons/emerald_arrows.png",
+    "group": "weapons",
+    "label": "Emerald Arrows"
+  },
+  "weapons/emerald_sword": {
+    "id": "weapons/emerald_sword",
+    "src": "assets/item-icons/weapons/emerald_sword.png",
+    "group": "weapons",
+    "label": "Emerald Sword"
+  },
+  "weapons/glass_sword": {
+    "id": "weapons/glass_sword",
+    "src": "assets/item-icons/weapons/glass_sword.png",
+    "group": "weapons",
+    "label": "Glass Sword"
+  },
+  "weapons/magma_sword": {
+    "id": "weapons/magma_sword",
+    "src": "assets/item-icons/weapons/magma_sword.png",
+    "group": "weapons",
+    "label": "Magma Sword"
+  },
+  "weapons/steel_bow": {
+    "id": "weapons/steel_bow",
+    "src": "assets/item-icons/weapons/steel_bow.png",
+    "group": "weapons",
+    "label": "Steel Bow"
+  },
+  "weapons/steel_sword": {
+    "id": "weapons/steel_sword",
+    "src": "assets/item-icons/weapons/steel_sword.png",
+    "group": "weapons",
+    "label": "Steel Sword"
+  },
+  "weapons/wooden_bow": {
+    "id": "weapons/wooden_bow",
+    "src": "assets/item-icons/weapons/wooden_bow.png",
+    "group": "weapons",
+    "label": "Wooden Bow"
+  },
+  "tools/tool_01": {
+    "id": "tools/tool_01",
+    "src": "assets/item-icons/tools/tool_01.png",
+    "group": "tools",
+    "label": "Tool 01"
+  },
+  "tools/tool_02": {
+    "id": "tools/tool_02",
+    "src": "assets/item-icons/tools/tool_02.png",
+    "group": "tools",
+    "label": "Tool 02"
+  },
+  "tools/tool_03": {
+    "id": "tools/tool_03",
+    "src": "assets/item-icons/tools/tool_03.png",
+    "group": "tools",
+    "label": "Tool 03"
+  },
+  "tools/tool_04": {
+    "id": "tools/tool_04",
+    "src": "assets/item-icons/tools/tool_04.png",
+    "group": "tools",
+    "label": "Tool 04"
+  },
+  "tools/tool_05": {
+    "id": "tools/tool_05",
+    "src": "assets/item-icons/tools/tool_05.png",
+    "group": "tools",
+    "label": "Tool 05"
+  },
+  "tools/tool_06": {
+    "id": "tools/tool_06",
+    "src": "assets/item-icons/tools/tool_06.png",
+    "group": "tools",
+    "label": "Tool 06"
+  },
+  "tools/tool_07": {
+    "id": "tools/tool_07",
+    "src": "assets/item-icons/tools/tool_07.png",
+    "group": "tools",
+    "label": "Tool 07"
+  },
+  "tools/tool_08": {
+    "id": "tools/tool_08",
+    "src": "assets/item-icons/tools/tool_08.png",
+    "group": "tools",
+    "label": "Tool 08"
+  },
   "potions/black_potion_01": {
     "id": "potions/black_potion_01",
     "src": "assets/item-icons/potions/black_potion_01.png",
@@ -1267,6 +1839,138 @@ const ITEM_ICON_INDEX: Readonly<Record<string, ItemIconOption>> = {
     "src": "assets/item-icons/gems/gemstone_4.png",
     "group": "gems",
     "label": "Gemstone 4"
+  },
+  "ores/amethyst_01": {
+    "id": "ores/amethyst_01",
+    "src": "assets/item-icons/ores/amethyst_01.png",
+    "group": "ores",
+    "label": "Amethyst 01"
+  },
+  "ores/aventurine_11": {
+    "id": "ores/aventurine_11",
+    "src": "assets/item-icons/ores/aventurine_11.png",
+    "group": "ores",
+    "label": "Aventurine 11"
+  },
+  "ores/citrine_21": {
+    "id": "ores/citrine_21",
+    "src": "assets/item-icons/ores/citrine_21.png",
+    "group": "ores",
+    "label": "Citrine 21"
+  },
+  "ores/diamond_31": {
+    "id": "ores/diamond_31",
+    "src": "assets/item-icons/ores/diamond_31.png",
+    "group": "ores",
+    "label": "Diamond 31"
+  },
+  "ores/emerald_41": {
+    "id": "ores/emerald_41",
+    "src": "assets/item-icons/ores/emerald_41.png",
+    "group": "ores",
+    "label": "Emerald 41"
+  },
+  "ores/ruby_01": {
+    "id": "ores/ruby_01",
+    "src": "assets/item-icons/ores/ruby_01.png",
+    "group": "ores",
+    "label": "Ruby 01"
+  },
+  "ores/sapphire_01": {
+    "id": "ores/sapphire_01",
+    "src": "assets/item-icons/ores/sapphire_01.png",
+    "group": "ores",
+    "label": "Sapphire 01"
+  },
+  "ores/sapphire_ore_01": {
+    "id": "ores/sapphire_ore_01",
+    "src": "assets/item-icons/ores/sapphire_ore_01.png",
+    "group": "ores",
+    "label": "Sapphire Ore 01"
+  },
+  "treasures/black_luggage_01": {
+    "id": "treasures/black_luggage_01",
+    "src": "assets/item-icons/treasures/black_luggage_01.png",
+    "group": "treasures",
+    "label": "Black Luggage 01"
+  },
+  "treasures/bronze_loot_04": {
+    "id": "treasures/bronze_loot_04",
+    "src": "assets/item-icons/treasures/bronze_loot_04.png",
+    "group": "treasures",
+    "label": "Bronze Loot 04"
+  },
+  "treasures/diamond_gem_01": {
+    "id": "treasures/diamond_gem_01",
+    "src": "assets/item-icons/treasures/diamond_gem_01.png",
+    "group": "treasures",
+    "label": "Diamond Gem 01"
+  },
+  "treasures/gold_chest": {
+    "id": "treasures/gold_chest",
+    "src": "assets/item-icons/treasures/gold_chest.png",
+    "group": "treasures",
+    "label": "Gold Chest"
+  },
+  "treasures/gold_coin": {
+    "id": "treasures/gold_coin",
+    "src": "assets/item-icons/treasures/gold_coin.png",
+    "group": "treasures",
+    "label": "Gold Coin"
+  },
+  "treasures/gold_ingot": {
+    "id": "treasures/gold_ingot",
+    "src": "assets/item-icons/treasures/gold_ingot.png",
+    "group": "treasures",
+    "label": "Gold Ingot"
+  },
+  "treasures/gold_loot_01": {
+    "id": "treasures/gold_loot_01",
+    "src": "assets/item-icons/treasures/gold_loot_01.png",
+    "group": "treasures",
+    "label": "Gold Loot 01"
+  },
+  "treasures/gold_necklace_01": {
+    "id": "treasures/gold_necklace_01",
+    "src": "assets/item-icons/treasures/gold_necklace_01.png",
+    "group": "treasures",
+    "label": "Gold Necklace 01"
+  },
+  "treasures/key_01": {
+    "id": "treasures/key_01",
+    "src": "assets/item-icons/treasures/key_01.png",
+    "group": "treasures",
+    "label": "Key 01"
+  },
+  "treasures/pearl_01": {
+    "id": "treasures/pearl_01",
+    "src": "assets/item-icons/treasures/pearl_01.png",
+    "group": "treasures",
+    "label": "Pearl 01"
+  },
+  "treasures/silver_chest": {
+    "id": "treasures/silver_chest",
+    "src": "assets/item-icons/treasures/silver_chest.png",
+    "group": "treasures",
+    "label": "Silver Chest"
+  },
+  "treasures/silver_coin": {
+    "id": "treasures/silver_coin",
+    "src": "assets/item-icons/treasures/silver_coin.png",
+    "group": "treasures",
+    "label": "Silver Coin"
+  },
+  "treasures/small_purse": {
+    "id": "treasures/small_purse",
+    "src": "assets/item-icons/treasures/small_purse.png",
+    "group": "treasures",
+    "label": "Small Purse"
+  },
+  "treasures/wooden_chest_01": {
+    "id": "treasures/wooden_chest_01",
+    "src": "assets/item-icons/treasures/wooden_chest_01.png",
+    "group": "treasures",
+    "label": "Wooden Chest 01"
   },
   "rings/bronze_ring_base_01": {
     "id": "rings/bronze_ring_base_01",

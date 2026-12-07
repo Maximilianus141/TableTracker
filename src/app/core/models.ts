@@ -53,3 +53,27 @@ export interface CharacterInput {
   armor_class: number | null;
   notes: string | null;
 }
+
+export const INVENTORY_CATEGORIES = ['Waffe', 'Rüstung', 'Trank', 'Ausrüstung', 'Verbrauch', 'Sonstiges'] as const;
+
+export type InventoryCategory = (typeof INVENTORY_CATEGORIES)[number];
+
+export interface InventoryItem {
+  id: string;
+  character_id: string;
+  name: string;
+  category: InventoryCategory;
+  quantity: number;
+  description: string | null;
+  equipped: boolean;
+  updated_at: string;
+  created_at: string;
+}
+
+export interface InventoryInput {
+  name: string;
+  category: InventoryCategory;
+  quantity: number;
+  description: string | null;
+  equipped: boolean;
+}

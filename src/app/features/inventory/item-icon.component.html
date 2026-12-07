@@ -1,0 +1,5 @@
+@if (icon().src) {
+  <ion-icon [src]="icon().src" aria-hidden="true"></ion-icon>
+} @else {
+  <ion-icon [name]="icon().name" aria-hidden="true"></ion-icon>
+}

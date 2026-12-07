@@ -1,9 +1,165 @@
 <app-header [heading]="i18n.t('nav.inventory')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  @if (party.loading() && !party.party()) {
+  <div class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ i18n.t('inventory.loading') }}</p>
+  </div>
+  } @else if (!party.party()) {
+  <app-empty-state
+    icon="people-outline"
+    [title]="i18n.t('character.noParty.title')"
+    [message]="i18n.t('character.noParty.message')"
+  >
+    <div class="empty-actions">
+      <ion-button expand="block" (click)="openCreateParty()"> {{ i18n.t('party.create') }} </ion-button>
+      <ion-button expand="block" fill="outline" (click)="openJoinParty()"> {{ i18n.t('party.join') }} </ion-button>
+    </div>
+  </app-empty-state>
+  } @else if (character(); as activeCharacter) {
+  <section class="inventory-head">
+    <div>
+      <p class="eyebrow">{{ i18n.t('nav.character') }}</p>
+      @if (party.myCharacters().length > 1) {
+      <ion-select
+        interface="popover"
+        [value]="activeCharacter.id"
+        (ionChange)="selectCharacter($any($event).detail.value)"
+      >
+        @for (character of party.myCharacters(); track character.id) {
+        <ion-select-option [value]="character.id"> {{ character.name }} </ion-select-option>
+        }
+      </ion-select>
+      } @else {
+      <h1>{{ activeCharacter.name }}</h1>
+      }
+      <p class="meta">{{ itemCountLabel() }}</p>
+    </div>
+    <ion-button fill="clear" (click)="refresh()" [attr.aria-label]="i18n.t('common.retry')">
+      <ion-icon slot="icon-only" name="refresh-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </section>
+
+  <ion-segment class="filters" [value]="filter()" (ionChange)="setFilter($any($event).detail.value)">
+    <ion-segment-button value="all">
+      <ion-label>{{ i18n.t('inventory.filter.all') }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="weapons">
+      <ion-label>{{ i18n.t('inventory.filter.weapons') }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="potions">
+      <ion-label>{{ i18n.t('inventory.filter.potions') }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="gear">
+      <ion-label>{{ i18n.t('inventory.filter.gear') }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  @if (inventory.loading()) {
+  <div class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ i18n.t('inventory.loading') }}</p>
+  </div>
+  } @else if (inventory.error()) {
+  <section class="error-card">
+    <h2>{{ i18n.t('inventory.error.title') }}</h2>
+    <p>{{ inventory.error() }}</p>
+    <ion-button fill="outline" (click)="retry()"> {{ i18n.t('common.retry') }} </ion-button>
+  </section>
+  } @else if (inventory.items().length === 0) {
   <app-empty-state
     iconSrc="assets/icons/backpack.svg"
     [title]="i18n.t('inventory.empty.title')"
     [message]="i18n.t('inventory.empty.message')"
-  />
+  >
+    <ion-button expand="block" (click)="addItem()">
+      <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+      {{ i18n.t('inventory.add') }}
+    </ion-button>
+  </app-empty-state>
+  } @else {
+  <div class="section-head">
+    <h2>{{ i18n.t('inventory.items') }}</h2>
+    <ion-button size="small" fill="clear" (click)="addItem()">
+      <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+      {{ i18n.t('inventory.add') }}
+    </ion-button>
+  </div>
+
+  @if (filteredItems().length === 0) {
+  <ion-note>{{ i18n.t('inventory.filter.empty') }}</ion-note>
+  }
+
+  <div class="slot-grid">
+    @for (slot of slots(); track $index) { @if (slot; as item) {
+    <button
+      type="button"
+      class="slot"
+      [class.slot--selected]="item.id === inventory.selectedId()"
+      (click)="inventory.select(item.id)"
+      [attr.aria-label]="item.name"
+    >
+      <app-item-icon [category]="item.category" />
+      @if (item.quantity > 1) {
+      <span class="slot__quantity">{{ item.quantity }}</span>
+      } @if (item.equipped) {
+      <span class="slot__equipped" aria-hidden="true"></span>
+      }
+    </button>
+    } @else {
+    <button
+      type="button"
+      class="slot slot--empty"
+      (click)="addItem()"
+      [attr.aria-label]="i18n.t('inventory.emptySlot')"
+    >
+      <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+    </button>
+    } }
+  </div>
+
+  @if (inventory.selectedItem(); as item) {
+  <section class="item-detail">
+    <header class="item-detail__head">
+      <span class="item-detail__icon">
+        <app-item-icon [category]="item.category" />
+      </span>
+      <div class="item-detail__title">
+        <h2>{{ item.name }}</h2>
+        <p>{{ categoryLabel(item.category) }} · {{ i18n.t('inventory.quantity') }}: {{ item.quantity }}</p>
+      </div>
+      @if (item.equipped) {
+      <span class="item-detail__badge">{{ i18n.t('inventory.equipped') }}</span>
+      }
+    </header>
+
+    @if (item.description) {
+    <p class="item-detail__description">{{ item.description }}</p>
+    }
+
+    <div class="item-detail__actions">
+      <ion-button size="small" fill="outline" (click)="toggleEquipped(item)">
+        {{ i18n.t(item.equipped ? 'inventory.unequip' : 'inventory.equip') }}
+      </ion-button>
+      <ion-button size="small" fill="clear" (click)="editItem(item)"> {{ i18n.t('common.edit') }} </ion-button>
+      <ion-button size="small" fill="clear" color="danger" (click)="confirmDelete(item)">
+        {{ i18n.t('common.delete') }}
+      </ion-button>
+    </div>
+  </section>
+  } @else {
+  <p class="hint">{{ i18n.t('inventory.selectHint') }}</p>
+  } } } @else {
+  <app-empty-state
+    icon="person-outline"
+    [title]="i18n.t('character.none.title')"
+    [message]="i18n.t('character.none.message')"
+  >
+    <ion-button expand="block" (click)="openCharacterForm()">
+      <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+      {{ i18n.t('character.add') }}
+    </ion-button>
+  </app-empty-state>
+  }
 </ion-content>

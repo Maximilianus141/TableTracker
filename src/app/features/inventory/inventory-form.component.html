@@ -1,0 +1,74 @@
+<ion-modal
+  [isOpen]="isOpen()"
+  (didDismiss)="onDismiss()"
+  [initialBreakpoint]="0.85"
+  [breakpoints]="[0, 0.85, 1]"
+  [handle]="true"
+>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ title() }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')" [disabled]="busy()">
+            <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <ion-input
+        [label]="i18n.t('item.name')"
+        labelPlacement="stacked"
+        [placeholder]="i18n.t('item.name.placeholder')"
+        [value]="name()"
+        (ionInput)="name.set($event.detail.value ?? '')"
+      />
+
+      <ion-select
+        [label]="i18n.t('item.category')"
+        labelPlacement="stacked"
+        interface="popover"
+        [value]="category()"
+        (ionChange)="setCategory($event.detail.value)"
+      >
+        @for (category of categories; track category) {
+          <ion-select-option [value]="category">
+            {{ categoryLabel(category) }}
+          </ion-select-option>
+        }
+      </ion-select>
+
+      <ion-input
+        type="number"
+        inputmode="numeric"
+        [label]="i18n.t('item.quantity')"
+        labelPlacement="stacked"
+        [value]="quantity()"
+        (ionInput)="quantity.set($event.detail.value ?? '')"
+      />
+
+      <ion-textarea
+        [label]="i18n.t('item.description')"
+        labelPlacement="stacked"
+        [placeholder]="i18n.t('item.description.placeholder')"
+        autoGrow="true"
+        [value]="description()"
+        (ionInput)="description.set($event.detail.value ?? '')"
+      />
+
+      <ion-toggle [checked]="equipped()" (ionChange)="equipped.set($event.detail.checked)">
+        {{ i18n.t('item.equipped') }}
+      </ion-toggle>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <ion-button expand="block" [disabled]="busy()" (click)="submit()">
+        {{ busy() ? i18n.t('item.wait') : i18n.t(isEdit() ? 'item.save' : 'item.create.action') }}
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

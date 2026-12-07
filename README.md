@@ -18,7 +18,11 @@ Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel.
 
 M3 — Würfel: Schnellwürfel, eigener Ausdruck (`1d20+3`), Vorteil, Validierung
 und gemeinsame, live aktualisierte Wurf-Historie über Supabase.
-Offline-Sync folgt in M4.
+
+M4 — Live & Offline: Charaktere, Inventar und Würfe werden lokal gecacht.
+Änderungen landen in einer persistenten Queue (Capacitor Preferences) und werden
+bei Verbindung automatisch nachgesendet. Sync-Status und letzter Sync-Zeitpunkt
+stehen in den Einstellungen; Reconnect und Offline-Neustart sind getestet.
 
 ## Stack
 

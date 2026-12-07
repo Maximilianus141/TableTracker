@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M3 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
-**Aktueller Meilenstein:** M3 — Würfel (Abnahme)
+**Status:** M4 umgesetzt; Swipe und Sprachumschaltung vorgezogen, Abnahme offen
+**Aktueller Meilenstein:** M4 — Live & Offline (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -68,12 +68,16 @@ Fehlerfall und gemeinsame Historie mit zwei Nutzern geprüft.
 
 - [x] Realtime-Abo für die aktive Party (vorgezogen).
 - [x] Polling-Fallback (10–15 s, nur sichtbarer Screen; vorgezogen).
-- [ ] Lokaler Cache + persistente Sync-Queue.
-- [ ] Flush bei Reconnect; Last-Write-Wins.
-- [ ] Online-/Offline- und Sync-Anzeige.
+- [x] Lokaler Cache + persistente Sync-Queue.
+- [x] Flush bei Reconnect; Last-Write-Wins.
+- [x] Online-/Offline- und Sync-Anzeige.
 
 **Akzeptanz:** Zwei Geräte sehen dieselbe HP-Änderung; Offline-Änderung synct
 nach Reconnect; Queue übersteht Neustart.
+
+**Verifiziert:** Offline HP geändert, Gegenstand angelegt und Wurf gespeichert;
+App offline neu geladen (Cache + Queue blieben erhalten); nach Reconnect wurden
+alle drei Änderungen auf dem Server bestätigt.
 
 ### M5 — Geräteschnittstellen
 
@@ -161,8 +165,8 @@ funktioniert.
 
 ## 6. Nächster Schritt
 
-**M3 abnehmen:** Würfel-Flow auf Gerät/Emulator prüfen. Danach M4
-(Offline-Cache, Sync-Queue und Reconnect) abschliessen.
+**M4 abnehmen:** Offline-/Reconnect-Flow auf Gerät/Emulator prüfen. Danach mit
+M5 (Geräteschnittstellen) starten.
 
 ## 7. Definition of Done (Projekt)
 

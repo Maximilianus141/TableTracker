@@ -2,9 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M3 implemented (dice), awaiting acceptance.**
-> Realtime updates, polling fallback, tab swiping and a German/English language
-> switch are already in place. Offline sync is not started yet.
+> **Status: M4 implemented (live & offline), awaiting acceptance.**
+> Realtime updates, polling, offline cache, persistent sync queue, tab swiping
+> and a German/English language switch are in place. Device interfaces follow.
 
 ## 1. What this project is
 
@@ -38,10 +38,9 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M3 — Würfel is implemented, awaiting acceptance.** M0–M2 are done and the
-Realtime/polling parts of M4 were pulled forward. Do **not** implement M4's
-offline sync until M3 is accepted. Open items: test the debug APK on a device
-and invite the lecturer.
+**M4 — Live & Offline is implemented, awaiting acceptance.** M0–M3 are done.
+Do **not** implement M5's device interfaces until M4 is accepted. Open items:
+test the debug APK on a device and invite the lecturer.
 
 ## 4. Scope guardrails
 

@@ -109,7 +109,8 @@ export class NotificationsService {
             title,
             body,
             channelId: CHANNEL_ID,
-            schedule: { at: new Date(Date.now() + 200) },
+            isExactNotification: false,
+            schedule: { at: new Date(Date.now() - 1_000) },
           },
         ],
       });

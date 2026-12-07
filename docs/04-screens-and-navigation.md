@@ -78,6 +78,7 @@ Zahnrad im Header
 - Party-Karte mit Name und Invite-Code (kopierbar).
 - „Gruppe erstellen“ / „Gruppe beitreten“.
 - Dark-/Light-Mode-Toggle (persistiert).
+- Sprachumschaltung Deutsch/Englisch (persistiert).
 - Sync-Status und „Jetzt synchronisieren“.
 - „Party verlassen“ mit Bestätigung.
 - App-Version.

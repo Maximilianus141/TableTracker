@@ -1,6 +1,6 @@
 # 05 · Plan
 
-**Status:** M1 umgesetzt, Abnahme offen
+**Status:** M1 umgesetzt; Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
 **Aktueller Meilenstein:** M1 — Party & Charaktere (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
@@ -23,9 +23,10 @@
 **Akzeptanz:** App startet im Browser und auf Android; Tabs sind erreichbar;
 Supabase-Verbindung steht; keine Secrets im Repo.
 
-**Offen für die Abnahme:** Anonymous Sign-ins im Dashboard aktivieren und die
-Debug-APK auf einem Gerät/Emulator prüfen. Die APK liegt unter
-`android/app/build/outputs/apk/debug/app-debug.apk`.
+**Erledigt für die Abnahme:** Anonymous Sign-ins aktiviert, Partys/Charaktere
+und RLS mit zwei Nutzern getestet, Live-Updates und Sprachumschaltung geprüft.
+**Offen:** Debug-APK auf einem Gerät/Emulator prüfen und Dozent*in einladen. Die
+APK liegt unter `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ### M1 — Party & Charaktere
 
@@ -58,8 +59,8 @@ Debug-APK auf einem Gerät/Emulator prüfen. Die APK liegt unter
 
 ### M4 — Live & Offline
 
-- [ ] Realtime-Abo für die aktive Party.
-- [ ] Polling-Fallback (10–15 s, nur sichtbarer Screen).
+- [x] Realtime-Abo für die aktive Party (vorgezogen).
+- [x] Polling-Fallback (10–15 s, nur sichtbarer Screen; vorgezogen).
 - [ ] Lokaler Cache + persistente Sync-Queue.
 - [ ] Flush bei Reconnect; Last-Write-Wins.
 - [ ] Online-/Offline- und Sync-Anzeige.
@@ -79,6 +80,7 @@ nach Reconnect; Queue übersteht Neustart.
 ### M6 — Theming & Deployment
 
 - [ ] Dark/Light-Tokens, Toggle persistiert.
+- [x] Deutsch/Englisch zur Laufzeit umschaltbar, Auswahl persistiert (vorgezogen).
 - [ ] App-Name, Icon, Splashscreen.
 - [ ] PWA-Build.
 - [ ] APK bauen und im Emulator/Gerät testen.

@@ -3,8 +3,8 @@
 > Instructions for AI coding agents working in this repository.
 >
 > **Status: M1 implemented (party + characters), awaiting acceptance.**
-> The Ionic/Angular app, Supabase schema, party flow and character CRUD exist;
-> inventory, dice and offline sync are not started yet.
+> Realtime updates, polling fallback and a German/English language switch are
+> already in place. Inventory, dice and offline sync are not started yet.
 
 ## 1. What this project is
 
@@ -38,10 +38,10 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M1 — Party & Charaktere is implemented, awaiting acceptance.** M0 is done.
-Do **not** implement M2+ features until M1 is accepted. Open items: test the
-party flow with two devices/users (RLS isolation), invite the lecturer, and test
-the debug APK on a device.
+**M1 — Party & Charaktere is implemented, awaiting acceptance.** M0 is done and
+the Realtime/polling parts of M4 were pulled forward. Do **not** implement M2+
+features until M1 is accepted. Open items: test the debug APK on a device and
+invite the lecturer.
 
 ## 4. Scope guardrails
 
@@ -132,6 +132,8 @@ adding dependencies.
 - Standalone components; `inject()`; signals over manual subscriptions.
 - Feature-first folders; small, focused services.
 - Every screen must handle **loading, empty, offline and error** states.
+- All UI text goes through `I18nService`; keep the `de` and `en` dictionaries
+  in `core/i18n/translations.ts` in sync (TypeScript enforces the keys).
 - Touch targets at least 44×44 px; readable contrast in both themes.
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 - Update `docs/05-plan.md` (decisions) whenever a decision changes.

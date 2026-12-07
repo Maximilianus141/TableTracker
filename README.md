@@ -9,6 +9,8 @@ Dies ist die ÜK-335-Projektarbeit von Maximilian Kenner.
 
 M1 — Party und Charaktere: Gruppe erstellen/beitreten, Charaktere anlegen,
 bearbeiten und löschen, HP-Steuerung (±1/±5/Heilen), Temp-HP und RLS-Isolation.
+Neue Mitglieder und Charakteränderungen erscheinen live (Supabase Realtime, mit
+Polling-Fallback). Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
 Inventar, Würfel und Offline-Sync folgen in M2–M4.
 
 ## Stack
@@ -57,6 +59,13 @@ npm run build      # Produktionsbuild in www/
 - Alternativ manuell: `npx supabase db push`.
 - Für die App muss **Anonymous Sign-ins** aktiviert sein:
   Dashboard → Authentication → Sign In / Providers → Anonymous sign-ins.
+
+## Sprachen
+
+Die Sprache lässt sich im Einstellungen-Sheet zwischen **Deutsch** und
+**English** umschalten und bleibt lokal gespeichert. Die Texte liegen in
+`src/app/core/i18n/translations.ts`; TypeScript erzwingt, dass beide Sprachen
+dieselben Schlüssel haben.
 
 ## Android
 

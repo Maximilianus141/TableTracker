@@ -50,6 +50,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 - Lokale Benachrichtigung bei tiefen HP.
 - Sync-Status / Zeitpunkt der letzten Synchronisierung.
 - Charakterporträt per Kamera.
+- Oberfläche auf Deutsch/Englisch umschaltbar.
 
 ### Could have
 

@@ -25,6 +25,7 @@ export class InventoryService {
   private characterId: string | null = null;
   private loadKey: string | null = null;
   private loadPromise: Promise<void> | null = null;
+  private writeChain: Promise<void> = Promise.resolve();
 
   readonly items = this.itemsSignal.asReadonly();
   readonly loading = this.loadingSignal.asReadonly();
@@ -85,12 +86,14 @@ export class InventoryService {
 
     this.itemsSignal.update((items) => [...items, item]);
     this.select(item.id);
-    await this.saveCache();
-    await this.sync.enqueue({
-      table: 'inventory_items',
-      operation: 'insert',
-      recordId: item.id,
-      payload: { ...item },
+    await this.queueWrite(async () => {
+      await this.saveCache();
+      await this.sync.enqueue({
+        table: 'inventory_items',
+        operation: 'insert',
+        recordId: item.id,
+        payload: { ...item },
+      });
     });
 
     return item;
@@ -109,12 +112,14 @@ export class InventoryService {
     };
 
     this.itemsSignal.update((items) => items.map((item) => (item.id === id ? updated : item)));
-    await this.saveCache();
-    await this.sync.enqueue({
-      table: 'inventory_items',
-      operation: 'update',
-      recordId: id,
-      payload: { ...patch },
+    await this.queueWrite(async () => {
+      await this.saveCache();
+      await this.sync.enqueue({
+        table: 'inventory_items',
+        operation: 'update',
+        recordId: id,
+        payload: { ...patch },
+      });
     });
   }
 
@@ -123,17 +128,24 @@ export class InventoryService {
     if (this.selectedIdSignal() === id) {
       this.selectedIdSignal.set(this.itemsSignal()[0]?.id ?? null);
     }
-    await this.saveCache();
-    await this.sync.enqueue({
-      table: 'inventory_items',
-      operation: 'delete',
-      recordId: id,
-      payload: {},
+    await this.queueWrite(async () => {
+      await this.saveCache();
+      await this.sync.enqueue({
+        table: 'inventory_items',
+        operation: 'delete',
+        recordId: id,
+        payload: {},
+      });
     });
   }
 
   async toggleEquipped(item: InventoryItem): Promise<void> {
-    await this.update(item.id, { equipped: !item.equipped });
+    const current = this.items().find((entry) => entry.id === item.id);
+    if (!current) {
+      return;
+    }
+
+    await this.update(item.id, { equipped: !current.equipped });
   }
 
   private async loadInternal(characterId: string): Promise<void> {
@@ -207,6 +219,12 @@ export class InventoryService {
     if (!selected || !this.items().some((item) => item.id === selected)) {
       this.selectedIdSignal.set(this.items()[0]?.id ?? null);
     }
+  }
+
+  private queueWrite(work: () => Promise<void>): Promise<void> {
+    const next = this.writeChain.then(work, work);
+    this.writeChain = next.catch(() => undefined);
+    return next;
   }
 
   private async saveCache(): Promise<void> {

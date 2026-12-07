@@ -26,6 +26,8 @@ export class SyncService {
 
   private initialized = false;
   private flushPromise: Promise<void> | null = null;
+  private flushRequested = false;
+  private persistChain: Promise<void> = Promise.resolve();
 
   private readonly onlineHandler = (): void => {
     void this.flush();
@@ -76,9 +78,27 @@ export class SyncService {
   }
 
   flush(): Promise<void> {
-    this.flushPromise ??= this.flushInternal().finally(() => {
+    if (this.flushPromise) {
+      this.flushRequested = true;
+      return this.flushPromise;
+    }
+
+    this.flushPromise = this.flushInternal().finally(() => {
       this.flushPromise = null;
+      const retry = this.flushRequested;
+      this.flushRequested = false;
+
+      if (
+        retry &&
+        this.queueSignal().length > 0 &&
+        !this.errorSignal() &&
+        this.auth.session() &&
+        (typeof navigator === 'undefined' || navigator.onLine)
+      ) {
+        void this.flush();
+      }
     });
+
     return this.flushPromise;
   }
 
@@ -173,15 +193,17 @@ export class SyncService {
     this.queueSignal.update((queue) => queue.filter((item) => item.id !== id));
   }
 
-  private async persistQueue(): Promise<void> {
-    try {
-      await Preferences.set({
-        key: QUEUE_KEY,
-        value: JSON.stringify(this.queueSignal()),
-      });
-    } catch {
-      // Keep the in-memory queue; the next attempt persists again.
-    }
+  private persistQueue(): Promise<void> {
+    this.persistChain = this.persistChain
+      .then(() =>
+        Preferences.set({
+          key: QUEUE_KEY,
+          value: JSON.stringify(this.queueSignal()),
+        }),
+      )
+      .catch(() => undefined);
+
+    return this.persistChain;
   }
 
   private parseQueue(value: string | null): QueuedOperation[] {

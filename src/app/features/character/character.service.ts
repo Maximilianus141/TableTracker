@@ -12,6 +12,7 @@ import { PartyService } from '../party/party.service';
 export class CharacterService {
   private readonly party = inject(PartyService);
   private readonly sync = inject(SyncService);
+  private writeChain: Promise<void> = Promise.resolve();
 
   async create(input: CharacterInput): Promise<Character> {
     const party = this.party.party();
@@ -39,12 +40,14 @@ export class CharacterService {
     };
 
     this.party.upsertLocalCharacter(character);
-    await this.party.cacheCurrent();
-    await this.sync.enqueue({
-      table: 'characters',
-      operation: 'insert',
-      recordId: character.id,
-      payload: { ...character },
+    await this.queueWrite(async () => {
+      await this.party.cacheCurrent();
+      await this.sync.enqueue({
+        table: 'characters',
+        operation: 'insert',
+        recordId: character.id,
+        payload: { ...character },
+      });
     });
 
     return character;
@@ -63,12 +66,14 @@ export class CharacterService {
     };
 
     this.party.upsertLocalCharacter(updated);
-    await this.party.cacheCurrent();
-    await this.sync.enqueue({
-      table: 'characters',
-      operation: 'update',
-      recordId: id,
-      payload: { ...patch },
+    await this.queueWrite(async () => {
+      await this.party.cacheCurrent();
+      await this.sync.enqueue({
+        table: 'characters',
+        operation: 'update',
+        recordId: id,
+        payload: { ...patch },
+      });
     });
   }
 
@@ -78,12 +83,14 @@ export class CharacterService {
     }
 
     this.party.removeLocalCharacter(id);
-    await this.party.cacheCurrent();
-    await this.sync.enqueue({
-      table: 'characters',
-      operation: 'delete',
-      recordId: id,
-      payload: {},
+    await this.queueWrite(async () => {
+      await this.party.cacheCurrent();
+      await this.sync.enqueue({
+        table: 'characters',
+        operation: 'delete',
+        recordId: id,
+        payload: {},
+      });
     });
   }
 
@@ -103,6 +110,12 @@ export class CharacterService {
 
   async heal(id: string): Promise<void> {
     await this.update(id, { current_hp: this.find(id)?.max_hp ?? 0 });
+  }
+
+  private queueWrite(work: () => Promise<void>): Promise<void> {
+    const next = this.writeChain.then(work, work);
+    this.writeChain = next.catch(() => undefined);
+    return next;
   }
 
   private find(id: string): Character | null {

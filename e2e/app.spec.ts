@@ -44,6 +44,7 @@ test('swipes between tabs', async ({ page }) => {
 test('swipes between tabs with touch', async ({ page, context }) => {
   await page.goto('/tabs/party');
   await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+  await page.waitForTimeout(300);
 
   const client = await context.newCDPSession(page);
   await client.send('Input.dispatchTouchEvent', {

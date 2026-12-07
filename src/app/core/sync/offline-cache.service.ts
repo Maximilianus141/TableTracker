@@ -29,6 +29,8 @@ const DICE_PREFIX = 'tabletrack.dice.';
 /** Durable, small snapshots used when the app starts or runs offline. */
 @Injectable({ providedIn: 'root' })
 export class OfflineCacheService {
+  private readonly writes = new Map<string, Promise<void>>();
+
   async getParty(partyId: string): Promise<PartySnapshot | null> {
     return this.read<PartySnapshot>(`${PARTY_PREFIX}${partyId}`);
   }
@@ -58,6 +60,11 @@ export class OfflineCacheService {
   }
 
   private async read<T>(key: string): Promise<T | null> {
+    const pending = this.writes.get(key);
+    if (pending) {
+      await pending;
+    }
+
     try {
       const { value } = await Preferences.get({ key });
       return value ? (JSON.parse(value) as T) : null;
@@ -66,19 +73,19 @@ export class OfflineCacheService {
     }
   }
 
-  private async write(key: string, value: unknown): Promise<void> {
-    try {
-      await Preferences.set({ key, value: JSON.stringify(value) });
-    } catch {
-      // Cache is best-effort; the server remains the source of truth.
-    }
+  private write(key: string, value: unknown): Promise<void> {
+    const previous = this.writes.get(key) ?? Promise.resolve();
+    const next = previous.then(() => Preferences.set({ key, value: JSON.stringify(value) })).catch(() => undefined);
+
+    this.writes.set(key, next);
+    return next;
   }
 
-  private async remove(key: string): Promise<void> {
-    try {
-      await Preferences.remove({ key });
-    } catch {
-      // Ignore storage failures.
-    }
+  private remove(key: string): Promise<void> {
+    const previous = this.writes.get(key) ?? Promise.resolve();
+    const next = previous.then(() => Preferences.remove({ key })).catch(() => undefined);
+
+    this.writes.set(key, next);
+    return next;
   }
 }

@@ -22,21 +22,30 @@ const INTERACTIVE_SELECTOR = [
 ].join(', ');
 
 /**
- * Horizontal swipe navigation between the four tab pages. A short pointer drag
- * switches to the previous/next tab; taps and vertical scrolling are ignored.
+ * Horizontal swipe navigation between the four tab pages.
+ *
+ * Touch events are handled separately from pointer events: mobile browsers
+ * cancel the pointer stream as soon as the content starts panning, while touch
+ * events keep firing. Mouse and pen input still use pointer events.
  */
 @Directive({
   selector: '[appSwipeTabs]',
 })
 export class SwipeTabsDirective {
   private readonly router = inject(Router);
+
   private startX = 0;
   private startY = 0;
   private startTime = 0;
-  private tracking = false;
+  private pointerTracking = false;
+  private touchTracking = false;
 
   @HostListener('pointerdown', ['$event'])
   onPointerDown(event: PointerEvent): void {
+    if (event.pointerType === 'touch') {
+      return;
+    }
+
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return;
     }
@@ -48,18 +57,60 @@ export class SwipeTabsDirective {
     this.startX = event.clientX;
     this.startY = event.clientY;
     this.startTime = performance.now();
-    this.tracking = true;
+    this.pointerTracking = true;
   }
 
   @HostListener('pointerup', ['$event'])
   onPointerUp(event: PointerEvent): void {
-    if (!this.tracking) {
+    if (!this.pointerTracking || event.pointerType === 'touch') {
       return;
     }
-    this.tracking = false;
+    this.pointerTracking = false;
 
-    const deltaX = event.clientX - this.startX;
-    const deltaY = event.clientY - this.startY;
+    this.finishSwipe(event.clientX, event.clientY);
+  }
+
+  @HostListener('pointercancel')
+  onPointerCancel(): void {
+    this.pointerTracking = false;
+  }
+
+  @HostListener('touchstart', ['$event'])
+  onTouchStart(event: TouchEvent): void {
+    const touch = event.touches[0];
+    if (!touch || this.isInteractive(event.target)) {
+      return;
+    }
+
+    this.startX = touch.clientX;
+    this.startY = touch.clientY;
+    this.startTime = performance.now();
+    this.touchTracking = true;
+  }
+
+  @HostListener('touchend', ['$event'])
+  onTouchEnd(event: TouchEvent): void {
+    if (!this.touchTracking) {
+      return;
+    }
+    this.touchTracking = false;
+
+    const touch = event.changedTouches[0];
+    if (!touch) {
+      return;
+    }
+
+    this.finishSwipe(touch.clientX, touch.clientY);
+  }
+
+  @HostListener('touchcancel')
+  onTouchCancel(): void {
+    this.touchTracking = false;
+  }
+
+  private finishSwipe(endX: number, endY: number): void {
+    const deltaX = endX - this.startX;
+    const deltaY = endY - this.startY;
     const elapsed = performance.now() - this.startTime;
 
     if (elapsed > MAX_DURATION_MS) {
@@ -75,11 +126,6 @@ export class SwipeTabsDirective {
     }
 
     void this.go(deltaX < 0 ? 1 : -1);
-  }
-
-  @HostListener('pointercancel')
-  onPointerCancel(): void {
-    this.tracking = false;
   }
 
   private isInteractive(target: EventTarget | null): boolean {

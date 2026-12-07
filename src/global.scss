@@ -52,6 +52,8 @@ ion-toolbar {
 ion-content {
   --background: var(--tt-bg);
   --color: var(--tt-ink);
+  /* Keep vertical scrolling; horizontal gestures belong to tab swiping. */
+  touch-action: pan-y;
 }
 
 ion-tab-bar {

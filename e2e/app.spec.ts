@@ -41,6 +41,32 @@ test('swipes between tabs', async ({ page }) => {
   await expect(page).toHaveURL(/\/tabs\/party$/);
 });
 
+test('swipes between tabs with touch', async ({ page, context }) => {
+  await page.goto('/tabs/party');
+  await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+
+  const client = await context.newCDPSession(page);
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 320, y: 300 }],
+  });
+
+  for (let x = 300; x >= 80; x -= 20) {
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: 300 }],
+    });
+    await page.waitForTimeout(10);
+  }
+
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
+
+  await expect(page).toHaveURL(/\/tabs\/character$/);
+});
+
 test('switches tabs and opens the settings sheet', async ({ page }) => {
   await page.goto('/tabs/party');
 

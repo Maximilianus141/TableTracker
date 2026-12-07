@@ -1,8 +1,8 @@
 {
   "name": "tabletracker",
-  "version": "0.0.0",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "version": "1.0.0",
+  "author": "Maximilian Kenner",
+  "homepage": "https://github.com/Maximilianus141/TableTracker",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -10,6 +10,7 @@
     "build": "ng build",
     "prebuild": "node scripts/ensure-env.mjs && node scripts/generate-item-icons.mjs",
     "icons:generate": "node scripts/generate-item-icons.mjs",
+    "assets:generate": "node scripts/generate-brand-assets.mjs",
     "watch": "ng build --watch --configuration development",
     "lint": "npm run eslint && npm run typecheck:e2e && npm run prettier -- --check",
     "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",
@@ -22,6 +23,7 @@
     "test:unit": "ng test --no-watch",
     "test:unit:watch": "ng test --watch",
     "test:e2e": "playwright test",
+    "test:pwa": "npm run build && node scripts/verify-pwa.mjs",
     "ionic:build": "npm run build",
     "ionic:serve": "npm run start -- --open"
   },

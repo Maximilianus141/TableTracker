@@ -1,4 +1,4 @@
-import { inject, provideAppInitializer } from '@angular/core';
+import { inject, isDevMode, provideAppInitializer } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
   PreloadAllModules,
@@ -7,6 +7,7 @@ import {
   withComponentInputBinding,
   withPreloading,
 } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 import { AppComponent } from './app/app.component';
@@ -47,3 +48,13 @@ bootstrapApplication(AppComponent, {
     }),
   ],
 });
+
+// The Android/iOS build runs from the local bundle, so only the PWA needs the
+// service worker. Registration waits for load to keep the first paint fast.
+if (!isDevMode() && !Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('sw.js').catch((error: unknown) => {
+      console.warn('TableTrack: service worker registration failed', error);
+    });
+  });
+}

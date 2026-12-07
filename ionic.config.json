@@ -1,6 +1,6 @@
 {
-  "name": "ionic-app-base",
-  "app_id": "",
+  "name": "TableTrack",
+  "app_id": "ionic.tabletracker",
   "type": "angular-standalone",
   "integrations": {}
 }

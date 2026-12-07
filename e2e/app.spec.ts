@@ -92,3 +92,19 @@ test('switches tabs and opens the settings sheet', async ({ page }) => {
   await page.locator('ion-button.open-settings:visible').click();
   await expect(page.locator('ion-modal').getByText('Einstellungen', { exact: true })).toBeVisible();
 });
+
+test('exposes the branded PWA manifest', async ({ page, request }) => {
+  await page.goto('/tabs/party');
+  await expect(page).toHaveTitle('TableTrack');
+
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(href).toBeTruthy();
+
+  const response = await request.get(`/${href}`);
+  expect(response.ok()).toBeTruthy();
+  const manifest = await response.json();
+  expect(manifest.name).toBe('TableTrack');
+  expect(manifest.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual(
+    expect.arrayContaining(['192x192', '512x512']),
+  );
+});

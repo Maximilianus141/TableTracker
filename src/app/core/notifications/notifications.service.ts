@@ -100,6 +100,8 @@ export class NotificationsService {
             title,
             body,
             channelId: CHANNEL_ID,
+            smallIcon: 'ic_stat_tabletrack',
+            iconColor: '#c9a24a',
             isExactNotification: false,
             schedule: { at: new Date(Date.now() - 1_000) },
           },

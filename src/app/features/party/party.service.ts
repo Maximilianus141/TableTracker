@@ -2,10 +2,13 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 
 import { AuthService } from '../../core/auth/auth.service';
-import { errorMessage } from '../../core/errors';
+import { errorMessage, isNetworkError } from '../../core/errors';
 import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character, Party, PartyMemberWithProfile, PartyRole } from '../../core/models';
 import { SupabaseService } from '../../core/supabase/supabase.service';
+import type { PartySnapshot } from '../../core/sync/offline-cache.service';
+import { OfflineCacheService } from '../../core/sync/offline-cache.service';
+import { SyncService } from '../../core/sync/sync.service';
 
 const ACTIVE_PARTY_KEY = 'tabletrack.activePartyId';
 
@@ -24,6 +27,8 @@ export class PartyService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
+  private readonly cache = inject(OfflineCacheService);
+  private readonly sync = inject(SyncService);
 
   private readonly partySignal = signal<Party | null>(null);
   private readonly membersSignal = signal<PartyMemberWithProfile[]>([]);
@@ -41,9 +46,13 @@ export class PartyService {
     }
   };
 
-  private readonly onlineHandler = (): void => {
-    void this.poll();
-  };
+  constructor() {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => {
+        void this.handleOnline();
+      });
+    }
+  }
 
   readonly party = this.partySignal.asReadonly();
   readonly members = this.membersSignal.asReadonly();
@@ -80,6 +89,8 @@ export class PartyService {
       throw new Error('errors.partyNameRequired');
     }
 
+    await this.auth.initialize();
+
     const { data, error } = await this.supabase.rpc('create_party', {
       p_name: partyName,
     });
@@ -104,6 +115,8 @@ export class PartyService {
       throw new Error('errors.invalidInviteCode');
     }
 
+    await this.auth.initialize();
+
     const { data, error } = await this.supabase.rpc('join_party', {
       p_code: inviteCode,
     });
@@ -123,6 +136,7 @@ export class PartyService {
   }
 
   async leaveParty(): Promise<void> {
+    await this.auth.initialize();
     const party = this.partySignal();
     const userId = this.currentUserId();
     if (!party || !userId) {
@@ -135,6 +149,7 @@ export class PartyService {
       throw error;
     }
 
+    await this.cache.clearParty(party.id);
     this.removeActivePartyId();
     await this.load(true);
   }
@@ -142,6 +157,14 @@ export class PartyService {
   async refreshCharacters(): Promise<void> {
     const party = this.partySignal();
     if (!party) {
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine) {
+      await this.sync.flush();
+    }
+
+    if (this.sync.pendingCount() > 0) {
       return;
     }
 
@@ -157,17 +180,95 @@ export class PartyService {
     }
 
     this.charactersSignal.set(data ?? []);
+    void this.cacheCurrent();
+  }
+
+  async cacheCurrent(): Promise<void> {
+    const party = this.partySignal();
+    if (!party) {
+      return;
+    }
+
+    await this.cache.saveParty({
+      party,
+      members: this.membersSignal(),
+      characters: this.charactersSignal(),
+      cachedAt: new Date().toISOString(),
+    });
+  }
+
+  upsertLocalCharacter(character: Character): void {
+    this.charactersSignal.update((characters) => {
+      const exists = characters.some((item) => item.id === character.id);
+      const next = exists
+        ? characters.map((item) => (item.id === character.id ? character : item))
+        : [...characters, character];
+
+      return next.sort((left, right) => left.name.localeCompare(right.name));
+    });
+  }
+
+  removeLocalCharacter(id: string): void {
+    this.charactersSignal.update((characters) => characters.filter((character) => character.id !== id));
+  }
+
+  private async handleOnline(): Promise<void> {
+    await this.sync.flush();
+
+    if (this.getActivePartyId() || this.partySignal()) {
+      this.loadPromise = null;
+      await this.load(true);
+    }
+  }
+
+  private async loadCachedParty(): Promise<boolean> {
+    const partyId = this.partySignal()?.id ?? this.getActivePartyId();
+    if (!partyId) {
+      return false;
+    }
+
+    const snapshot = await this.cache.getParty(partyId);
+    if (!snapshot) {
+      return false;
+    }
+
+    this.applySnapshot(snapshot);
+    return true;
+  }
+
+  private applySnapshot(snapshot: PartySnapshot): void {
+    this.partySignal.set(snapshot.party);
+    this.membersSignal.set(snapshot.members);
+    this.charactersSignal.set(snapshot.characters);
   }
 
   private async loadInternal(): Promise<void> {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
 
+    let hasCache = false;
+
     try {
       await this.auth.initialize();
+      hasCache = await this.loadCachedParty();
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        if (!hasCache) {
+          this.errorSignal.set(this.i18n.t('errors.offlineNoCache'));
+        }
+        return;
+      }
+
+      await this.sync.flush();
+      if (this.sync.pendingCount() > 0 && hasCache) {
+        return;
+      }
+
       const userId = this.currentUserId();
       if (!userId) {
-        this.clear();
+        if (!hasCache) {
+          this.clear();
+        }
         return;
       }
 
@@ -183,6 +284,11 @@ export class PartyService {
 
       const rows = memberships.data ?? [];
       if (rows.length === 0) {
+        const cachedId = this.partySignal()?.id ?? this.getActivePartyId();
+        if (cachedId) {
+          await this.cache.clearParty(cachedId);
+        }
+        this.removeActivePartyId();
         this.clear();
         return;
       }
@@ -221,9 +327,17 @@ export class PartyService {
       this.partySignal.set(party);
       this.membersSignal.set(members.data ?? []);
       this.charactersSignal.set(characters.data ?? []);
+      await this.cacheCurrent();
       this.startWatching(party.id);
     } catch (error) {
+      if (hasCache && isNetworkError(error)) {
+        return;
+      }
+
       this.errorSignal.set(errorMessage(error));
+      if (!hasCache) {
+        this.clear();
+      }
     } finally {
       this.loadingSignal.set(false);
     }
@@ -280,7 +394,6 @@ export class PartyService {
     }, 15_000);
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('online', this.onlineHandler);
       document.addEventListener('visibilitychange', this.visibilityHandler);
     }
   }
@@ -297,7 +410,6 @@ export class PartyService {
     }
 
     if (typeof window !== 'undefined') {
-      window.removeEventListener('online', this.onlineHandler);
       document.removeEventListener('visibilitychange', this.visibilityHandler);
     }
 
@@ -309,6 +421,7 @@ export class PartyService {
       const id = (payload.old as Partial<Character>).id;
       if (id) {
         this.charactersSignal.update((characters) => characters.filter((character) => character.id !== id));
+        void this.cacheCurrent();
       }
       return;
     }
@@ -326,6 +439,7 @@ export class PartyService {
 
       return next.sort((a, b) => a.name.localeCompare(b.name));
     });
+    void this.cacheCurrent();
   }
 
   private async refreshMembers(): Promise<void> {
@@ -346,6 +460,7 @@ export class PartyService {
 
     const members = data ?? [];
     this.membersSignal.set(members);
+    void this.cacheCurrent();
 
     const userId = this.currentUserId();
     if (userId && !members.some((member) => member.user_id === userId)) {

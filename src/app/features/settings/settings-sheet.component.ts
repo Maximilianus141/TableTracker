@@ -21,6 +21,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage } from '../../core/errors';
 import { I18nService, type Language } from '../../core/i18n/i18n.service';
 import { ConnectionService } from '../../core/network/connection.service';
+import { SyncService } from '../../core/sync/sync.service';
 import { SettingsService } from '../../core/ui/settings.service';
 import { ToastService } from '../../core/ui/toast.service';
 import { PartySetupService } from '../party/party-setup.service';
@@ -49,6 +50,7 @@ export class SettingsSheetComponent {
   readonly auth = inject(AuthService);
   readonly connection = inject(ConnectionService);
   readonly party = inject(PartyService);
+  readonly sync = inject(SyncService);
   readonly i18n = inject(I18nService);
   private readonly settings = inject(SettingsService);
   private readonly setup = inject(PartySetupService);
@@ -68,6 +70,20 @@ export class SettingsSheetComponent {
       default:
         return this.i18n.t('auth.connecting');
     }
+  });
+
+  readonly lastSyncLabel = computed(() => {
+    const value = this.sync.lastSyncedAt();
+    if (!value) {
+      return this.i18n.t('settings.sync.never');
+    }
+
+    return new Date(value).toLocaleString(this.i18n.language(), {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
   });
 
   readonly authError = computed(() => {
@@ -148,7 +164,13 @@ export class SettingsSheetComponent {
   }
 
   async retry(): Promise<void> {
-    await Promise.all([this.connection.check(), this.auth.retry(), this.party.load(true)]);
+    await Promise.all([this.connection.check(), this.auth.retry(), this.sync.flush(), this.party.load(true)]);
+  }
+
+  async syncNow(): Promise<void> {
+    await this.sync.flush();
+    await this.party.load(true);
+    await this.connection.check();
   }
 
   private async leave(): Promise<void> {

@@ -1,16 +1,17 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 
 import type { Character, CharacterInput } from '../../core/models';
-import { SupabaseService } from '../../core/supabase/supabase.service';
+import { SyncService } from '../../core/sync/sync.service';
 import { PartyService } from '../party/party.service';
 
+/**
+ * Character writes are local-first: the signal/cache update immediately and the
+ * operation goes through the persistent queue (and is flushed when online).
+ */
 @Injectable({ providedIn: 'root' })
 export class CharacterService {
-  private readonly supabase = inject(SupabaseService).client;
   private readonly party = inject(PartyService);
-  private readonly updatingSignal = signal(false);
-
-  readonly updating = this.updatingSignal.asReadonly();
+  private readonly sync = inject(SyncService);
 
   async create(input: CharacterInput): Promise<Character> {
     const party = this.party.party();
@@ -19,36 +20,71 @@ export class CharacterService {
       throw new Error('errors.noParty');
     }
 
-    const { data, error } = await this.supabase
-      .from('characters')
-      .insert({ ...input, party_id: party.id, owner_id: ownerId })
-      .select('*')
-      .single();
+    const now = new Date().toISOString();
+    const character: Character = {
+      id: this.createId(),
+      party_id: party.id,
+      owner_id: ownerId,
+      name: input.name,
+      class: input.class,
+      level: input.level,
+      max_hp: input.max_hp,
+      current_hp: input.current_hp,
+      temp_hp: input.temp_hp,
+      armor_class: input.armor_class,
+      portrait_url: null,
+      notes: input.notes,
+      updated_at: now,
+      created_at: now,
+    };
 
-    if (error) {
-      throw error;
-    }
+    this.party.upsertLocalCharacter(character);
+    await this.party.cacheCurrent();
+    await this.sync.enqueue({
+      table: 'characters',
+      operation: 'insert',
+      recordId: character.id,
+      payload: { ...character },
+    });
 
-    await this.party.refreshCharacters();
-    return data as Character;
+    return character;
   }
 
   async update(id: string, patch: Partial<CharacterInput>): Promise<void> {
-    const { error } = await this.supabase.from('characters').update(patch).eq('id', id);
-    if (error) {
-      throw error;
+    const current = this.find(id);
+    if (!current) {
+      return;
     }
 
-    await this.party.refreshCharacters();
+    const updated: Character = {
+      ...current,
+      ...patch,
+      updated_at: new Date().toISOString(),
+    };
+
+    this.party.upsertLocalCharacter(updated);
+    await this.party.cacheCurrent();
+    await this.sync.enqueue({
+      table: 'characters',
+      operation: 'update',
+      recordId: id,
+      payload: { ...patch },
+    });
   }
 
   async remove(id: string): Promise<void> {
-    const { error } = await this.supabase.from('characters').delete().eq('id', id);
-    if (error) {
-      throw error;
+    if (!this.find(id)) {
+      return;
     }
 
-    await this.party.refreshCharacters();
+    this.party.removeLocalCharacter(id);
+    await this.party.cacheCurrent();
+    await this.sync.enqueue({
+      table: 'characters',
+      operation: 'delete',
+      recordId: id,
+      payload: {},
+    });
   }
 
   async adjustHp(id: string, delta: number): Promise<void> {
@@ -71,5 +107,13 @@ export class CharacterService {
 
   private find(id: string): Character | null {
     return this.party.characters().find((character) => character.id === id) ?? null;
+  }
+
+  private createId(): string {
+    if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
+      return crypto.randomUUID();
+    }
+
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   }
 }

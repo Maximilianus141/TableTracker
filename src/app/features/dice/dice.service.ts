@@ -2,9 +2,11 @@ import { inject, Injectable, signal } from '@angular/core';
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 
 import { AuthService } from '../../core/auth/auth.service';
-import { errorMessage } from '../../core/errors';
+import { errorMessage, isNetworkError } from '../../core/errors';
 import type { DiceRoll } from '../../core/models';
 import { SupabaseService } from '../../core/supabase/supabase.service';
+import { OfflineCacheService } from '../../core/sync/offline-cache.service';
+import { SyncService } from '../../core/sync/sync.service';
 
 const HISTORY_LIMIT = 30;
 
@@ -13,6 +15,8 @@ const HISTORY_LIMIT = 30;
 export class DiceService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
+  private readonly cache = inject(OfflineCacheService);
+  private readonly sync = inject(SyncService);
 
   private readonly historySignal = signal<DiceRoll[]>([]);
   private readonly loadingSignal = signal(false);
@@ -25,6 +29,14 @@ export class DiceService {
   readonly history = this.historySignal.asReadonly();
   readonly loading = this.loadingSignal.asReadonly();
   readonly error = this.errorSignal.asReadonly();
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => {
+        void this.handleOnline();
+      });
+    }
+  }
 
   load(partyId: string, force = false): Promise<void> {
     if (!force && this.loadKey === partyId && this.loadPromise) {
@@ -52,29 +64,45 @@ export class DiceService {
       throw new Error('errors.noParty');
     }
 
-    const { data, error } = await this.supabase
-      .from('dice_rolls')
-      .insert({
-        party_id: this.partyId,
-        character_id: characterId,
-        expression,
-        result,
-      })
-      .select('*')
-      .single();
+    const roll: DiceRoll = {
+      id: this.createId(),
+      party_id: this.partyId,
+      character_id: characterId,
+      expression,
+      result,
+      created_at: new Date().toISOString(),
+    };
 
-    if (error) {
-      throw error;
-    }
-
-    this.prepend(data as DiceRoll);
+    this.prepend(roll);
+    await this.sync.enqueue({
+      table: 'dice_rolls',
+      operation: 'insert',
+      recordId: roll.id,
+      payload: { ...roll },
+    });
   }
 
   private async loadInternal(partyId: string): Promise<void> {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
+    let hasCache = false;
 
     try {
+      const cached = await this.cache.getDice(partyId);
+      if (cached) {
+        this.historySignal.set(cached.rolls);
+        hasCache = true;
+      }
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        return;
+      }
+
+      await this.sync.flush();
+      if (this.sync.pendingCount() > 0 && hasCache) {
+        return;
+      }
+
       await this.auth.initialize();
 
       const { data, error } = await this.supabase
@@ -90,9 +118,12 @@ export class DiceService {
       }
 
       this.historySignal.set(data ?? []);
+      await this.saveCache();
       this.startWatching(partyId);
     } catch (error) {
-      this.errorSignal.set(errorMessage(error));
+      if (!hasCache || !isNetworkError(error)) {
+        this.errorSignal.set(errorMessage(error));
+      }
     } finally {
       this.loadingSignal.set(false);
     }
@@ -130,6 +161,14 @@ export class DiceService {
     }
   }
 
+  private async handleOnline(): Promise<void> {
+    await this.sync.flush();
+    if (this.partyId) {
+      this.loadPromise = null;
+      await this.load(this.partyId, true);
+    }
+  }
+
   private prepend(roll: DiceRoll): void {
     this.historySignal.update((history) => {
       if (history.some((item) => item.id === roll.id)) {
@@ -140,5 +179,26 @@ export class DiceService {
         .sort((left, right) => right.created_at.localeCompare(left.created_at))
         .slice(0, HISTORY_LIMIT);
     });
+    void this.saveCache();
+  }
+
+  private async saveCache(): Promise<void> {
+    if (!this.partyId) {
+      return;
+    }
+
+    await this.cache.saveDice({
+      partyId: this.partyId,
+      rolls: this.historySignal(),
+      cachedAt: new Date().toISOString(),
+    });
+  }
+
+  private createId(): string {
+    if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
+      return crypto.randomUUID();
+    }
+
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   }
 }

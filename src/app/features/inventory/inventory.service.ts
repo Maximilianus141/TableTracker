@@ -1,16 +1,22 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 
-import { errorMessage } from '../../core/errors';
+import { errorMessage, isNetworkError } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import type { InventoryInput, InventoryItem } from '../../core/models';
 import { SupabaseService } from '../../core/supabase/supabase.service';
+import { OfflineCacheService } from '../../core/sync/offline-cache.service';
+import { SyncService } from '../../core/sync/sync.service';
 
 /**
- * Inventory of the selected character. Writes are protected by RLS: only the
- * character owner may insert, update or delete items.
+ * Inventory is cached per character and written local-first. Every mutation is
+ * queued, so it survives an app restart and syncs when the connection returns.
  */
 @Injectable({ providedIn: 'root' })
 export class InventoryService {
   private readonly supabase = inject(SupabaseService).client;
+  private readonly i18n = inject(I18nService);
+  private readonly cache = inject(OfflineCacheService);
+  private readonly sync = inject(SyncService);
 
   private readonly itemsSignal = signal<InventoryItem[]>([]);
   private readonly loadingSignal = signal(false);
@@ -25,6 +31,14 @@ export class InventoryService {
   readonly error = this.errorSignal.asReadonly();
   readonly selectedId = this.selectedIdSignal.asReadonly();
   readonly selectedItem = computed(() => this.items().find((item) => item.id === this.selectedId()) ?? null);
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => {
+        void this.handleOnline();
+      });
+    }
+  }
 
   load(characterId: string, force = false): Promise<void> {
     if (!force && this.loadKey === characterId && this.loadPromise) {
@@ -56,44 +70,66 @@ export class InventoryService {
       throw new Error('errors.noCharacter');
     }
 
-    const { data, error } = await this.supabase
-      .from('inventory_items')
-      .insert({ ...input, character_id: this.characterId })
-      .select('*')
-      .single();
+    const now = new Date().toISOString();
+    const item: InventoryItem = {
+      id: this.createId(),
+      character_id: this.characterId,
+      name: input.name,
+      category: input.category,
+      quantity: input.quantity,
+      description: input.description,
+      equipped: input.equipped,
+      updated_at: now,
+      created_at: now,
+    };
 
-    if (error) {
-      throw error;
-    }
-
-    const item = data as InventoryItem;
     this.itemsSignal.update((items) => [...items, item]);
     this.select(item.id);
+    await this.saveCache();
+    await this.sync.enqueue({
+      table: 'inventory_items',
+      operation: 'insert',
+      recordId: item.id,
+      payload: { ...item },
+    });
+
     return item;
   }
 
   async update(id: string, patch: Partial<InventoryInput>): Promise<void> {
-    const { data, error } = await this.supabase.from('inventory_items').update(patch).eq('id', id).select('*').single();
-
-    if (error) {
-      throw error;
+    const current = this.items().find((item) => item.id === id);
+    if (!current) {
+      return;
     }
 
-    const updated = data as InventoryItem;
+    const updated: InventoryItem = {
+      ...current,
+      ...patch,
+      updated_at: new Date().toISOString(),
+    };
+
     this.itemsSignal.update((items) => items.map((item) => (item.id === id ? updated : item)));
+    await this.saveCache();
+    await this.sync.enqueue({
+      table: 'inventory_items',
+      operation: 'update',
+      recordId: id,
+      payload: { ...patch },
+    });
   }
 
   async remove(id: string): Promise<void> {
-    const { error } = await this.supabase.from('inventory_items').delete().eq('id', id);
-
-    if (error) {
-      throw error;
-    }
-
     this.itemsSignal.update((items) => items.filter((item) => item.id !== id));
     if (this.selectedIdSignal() === id) {
       this.selectedIdSignal.set(this.itemsSignal()[0]?.id ?? null);
     }
+    await this.saveCache();
+    await this.sync.enqueue({
+      table: 'inventory_items',
+      operation: 'delete',
+      recordId: id,
+      payload: {},
+    });
   }
 
   async toggleEquipped(item: InventoryItem): Promise<void> {
@@ -103,8 +139,28 @@ export class InventoryService {
   private async loadInternal(characterId: string): Promise<void> {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
+    let hasCache = false;
 
     try {
+      const cached = await this.cache.getInventory(characterId);
+      if (cached) {
+        this.itemsSignal.set(cached.items);
+        this.ensureSelection();
+        hasCache = true;
+      }
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        if (!hasCache) {
+          this.errorSignal.set(this.i18n.t('errors.offlineNoCache'));
+        }
+        return;
+      }
+
+      await this.sync.flush();
+      if (this.sync.pendingCount() > 0 && hasCache) {
+        return;
+      }
+
       const { data, error } = await this.supabase
         .from('inventory_items')
         .select('*')
@@ -118,15 +174,58 @@ export class InventoryService {
 
       const items = data ?? [];
       this.itemsSignal.set(items);
-
-      const selected = this.selectedIdSignal();
-      if (!selected || !items.some((item) => item.id === selected)) {
-        this.selectedIdSignal.set(items[0]?.id ?? null);
-      }
+      this.ensureSelection();
+      await this.cache.saveInventory({
+        characterId,
+        items,
+        cachedAt: new Date().toISOString(),
+      });
     } catch (error) {
+      if (hasCache && isNetworkError(error)) {
+        return;
+      }
+
       this.errorSignal.set(errorMessage(error));
+      if (!hasCache) {
+        this.itemsSignal.set([]);
+      }
     } finally {
       this.loadingSignal.set(false);
     }
+  }
+
+  private async handleOnline(): Promise<void> {
+    await this.sync.flush();
+    if (this.characterId) {
+      this.loadPromise = null;
+      await this.load(this.characterId, true);
+    }
+  }
+
+  private ensureSelection(): void {
+    const selected = this.selectedIdSignal();
+    if (!selected || !this.items().some((item) => item.id === selected)) {
+      this.selectedIdSignal.set(this.items()[0]?.id ?? null);
+    }
+  }
+
+  private async saveCache(): Promise<void> {
+    if (!this.characterId) {
+      return;
+    }
+
+    await this.cache.saveInventory({
+      characterId: this.characterId,
+      items: this.itemsSignal(),
+      cachedAt: new Date().toISOString(),
+    });
+  }
+
+  private createId(): string {
+    if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
+      return crypto.randomUUID();
+    }
+
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   }
 }

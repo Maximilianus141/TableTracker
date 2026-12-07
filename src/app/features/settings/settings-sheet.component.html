@@ -91,6 +91,34 @@
       </section>
 
       <section class="settings-sheet__section">
+        <h2>{{ i18n.t('settings.sync') }}</h2>
+        <p class="settings-sheet__muted">{{ i18n.t('settings.sync.description') }}</p>
+        <dl class="settings-sheet__facts">
+          <div>
+            <dt>{{ i18n.t('settings.sync.pending') }}</dt>
+            <dd>{{ sync.pendingCount() }}</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('settings.sync.last') }}</dt>
+            <dd>{{ lastSyncLabel() }}</dd>
+          </div>
+        </dl>
+
+        @if (sync.error()) {
+          <p class="settings-sheet__error">{{ sync.error() }}</p>
+        }
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          [disabled]="sync.syncing() || !connection.online()"
+          (click)="syncNow()"
+        >
+          {{ sync.syncing() ? i18n.t('settings.sync.syncing') : i18n.t('settings.sync.now') }}
+        </ion-button>
+      </section>
+
+      <section class="settings-sheet__section">
         <h2>{{ i18n.t('settings.about') }}</h2>
         <p class="settings-sheet__muted">{{ appName }} · {{ i18n.t('settings.version', { version }) }}</p>
       </section>

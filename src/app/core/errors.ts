@@ -14,7 +14,27 @@ export function errorMessage(error: unknown): string {
   return 'errors.unknown';
 }
 
+export function isNetworkError(error: unknown): boolean {
+  const message = errorMessage(error).toLowerCase();
+
+  return [
+    'failed to fetch',
+    'fetch failed',
+    'network',
+    'load failed',
+    'timeout',
+    'timed out',
+    'offline',
+    'econnrefused',
+    'enotfound',
+  ].some((fragment) => message.includes(fragment));
+}
+
 export function partyErrorMessage(error: unknown, t: Translator): string {
+  if (isNetworkError(error)) {
+    return t('errors.offlineAction');
+  }
+
   const message = errorMessage(error);
 
   if (message.includes('invalid invite code') || message === 'errors.invalidInviteCode') {

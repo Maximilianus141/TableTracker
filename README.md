@@ -14,7 +14,9 @@ Polling-Fallback). Zwischen den vier Tabs lässt sich wischen; die Tab-Bar bleib
 synchron. Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
 
 M2 — Inventar: Gegenstände anlegen, bearbeiten, löschen und ausrüsten, mit
-Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel.
+Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel. Pro Gegenstand
+lässt sich ein eigenes Icon aus den TTRPG-Legacy-Packs auswählen; Credits stehen
+in [`src/assets/item-icons/CREDITS.md`](src/assets/item-icons/CREDITS.md).
 
 M3 — Würfel: Schnellwürfel, eigener Ausdruck (`1d20+3`), Vorteil, Validierung
 und gemeinsame, live aktualisierte Wurf-Historie über Supabase.

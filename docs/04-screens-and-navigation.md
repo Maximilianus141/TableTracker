@@ -52,7 +52,7 @@ Zahnrad im Header
 - 4-spaltiges Slot-Grid mit Gold-Rahmen; ausgewählter Slot hervorgehoben.
 - Detailpanel: Icon, Name, Kategorie/Stats, Menge, Beschreibung, Aktionen.
 - **„+“ im Header** oder die freie Slot-Zelle öffnet das „Gegenstand“-Sheet.
-- Sheet-Felder: **Name, Kategorie, Menge, Beschreibung**.
+- Sheet-Felder: **Name, Kategorie, Icon (optional), Menge, Beschreibung**.
 - Kategorie → Icon:
   - Waffe → Schwert
   - Rüstung → Schild

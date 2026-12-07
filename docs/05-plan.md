@@ -45,6 +45,7 @@ APK liegt unter `android/app/build/outputs/apk/debug/app-debug.apk`.
 - [x] Slot-Grid + Detailpanel.
 - [x] „Gegenstand“-Sheet mit Kategorie/Menge/Beschreibung.
 - [x] Kategorie → Icon.
+- [x] Icon-Auswahl pro Gegenstand (TTRPG-Legacy-Packs).
 - [x] Leer- und Fehlerzustände.
 
 **Akzeptanz:** US-04 und US-09 erfüllt.

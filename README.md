@@ -10,7 +10,8 @@ Dies ist die ÜK-335-Projektarbeit von Maximilian Kenner.
 M1 — Party und Charaktere: Gruppe erstellen/beitreten, Charaktere anlegen,
 bearbeiten und löschen, HP-Steuerung (±1/±5/Heilen), Temp-HP und RLS-Isolation.
 Neue Mitglieder und Charakteränderungen erscheinen live (Supabase Realtime, mit
-Polling-Fallback). Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
+Polling-Fallback). Zwischen den vier Tabs lässt sich wischen; die Tab-Bar bleibt
+synchron. Die Oberfläche ist auf Deutsch und Englisch umschaltbar.
 Inventar, Würfel und Offline-Sync folgen in M2–M4.
 
 ## Stack

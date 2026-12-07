@@ -3,8 +3,9 @@
 > Instructions for AI coding agents working in this repository.
 >
 > **Status: M1 implemented (party + characters), awaiting acceptance.**
-> Realtime updates, polling fallback and a German/English language switch are
-> already in place. Inventory, dice and offline sync are not started yet.
+> Realtime updates, polling fallback, tab swiping and a German/English language
+> switch are already in place. Inventory, dice and offline sync are not started
+> yet.
 
 ## 1. What this project is
 

@@ -1,6 +1,6 @@
 # 05 · Plan
 
-**Status:** M1 umgesetzt; Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
+**Status:** M1 umgesetzt; Swipe, Sprachumschaltung und Live-Updates vorgezogen, Abnahme offen
 **Aktueller Meilenstein:** M1 — Party & Charaktere (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
@@ -35,6 +35,7 @@ APK liegt unter `android/app/build/outputs/apk/debug/app-debug.apk`.
 - [x] Charakter-CRUD.
 - [x] HP ±1/±5/Heilen, Temp-HP, Grenzen.
 - [x] RLS-Test mit zweiter Party (API-Test mit Fremdnutzer).
+- [x] Wischen zwischen den Tabs; Tab-Bar bleibt synchron.
 
 **Akzeptanz:** US-01, US-02, US-03, US-05 erfüllt.
 

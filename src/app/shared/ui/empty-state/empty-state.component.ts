@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { bagHandleOutline, diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
+import { diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-empty-state',
@@ -11,11 +11,12 @@ import { bagHandleOutline, diceOutline, peopleOutline, personOutline } from 'ion
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyStateComponent {
-  readonly icon = input.required<string>();
+  readonly icon = input<string>();
+  readonly iconSrc = input<string>();
   readonly title = input.required<string>();
   readonly message = input.required<string>();
 
   constructor() {
-    addIcons({ peopleOutline, personOutline, bagHandleOutline, diceOutline });
+    addIcons({ peopleOutline, personOutline, diceOutline });
   }
 }

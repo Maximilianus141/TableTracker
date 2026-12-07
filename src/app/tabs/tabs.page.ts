@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { bagHandleOutline, diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
+import { diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -11,6 +11,6 @@ import { bagHandleOutline, diceOutline, peopleOutline, personOutline } from 'ion
 })
 export class TabsPage {
   constructor() {
-    addIcons({ peopleOutline, personOutline, bagHandleOutline, diceOutline });
+    addIcons({ peopleOutline, personOutline, diceOutline });
   }
 }

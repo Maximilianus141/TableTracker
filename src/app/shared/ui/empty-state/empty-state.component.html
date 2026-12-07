@@ -1,5 +1,9 @@
 <section class="empty-state">
-  <ion-icon [name]="icon()" aria-hidden="true"></ion-icon>
+  @if (iconSrc()) {
+    <ion-icon [src]="iconSrc()" aria-hidden="true"></ion-icon>
+  } @else {
+    <ion-icon [name]="icon()" aria-hidden="true"></ion-icon>
+  }
   <h1>{{ title() }}</h1>
   <p>{{ message() }}</p>
   <ng-content></ng-content>

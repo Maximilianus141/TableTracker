@@ -1,1 +1,169 @@
-// Layout comes from the shared header and empty-state components.
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  color: var(--tt-muted);
+}
+
+.dice-head h1 {
+  margin: 0;
+  font-family: var(--tt-font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--tt-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dice-section {
+  margin-top: 20px;
+}
+
+.dice-section h2 {
+  margin: 0 0 10px;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.quick-grid ion-button {
+  height: 50px;
+  margin: 0;
+  font-family: var(--tt-font-display);
+  font-size: 1rem;
+}
+
+.custom-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.custom-row ion-input {
+  flex: 1;
+}
+
+.custom-row ion-button {
+  margin-bottom: 2px;
+}
+
+.error {
+  margin: 10px 0 0;
+  color: var(--tt-hp);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--tt-gold);
+  border-radius: 3px;
+  background: var(--tt-surface);
+  text-align: center;
+}
+
+.result__expression {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.result__total {
+  margin: 4px 0;
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 3.4rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.result__detail {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 0.85rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.section-head ion-button {
+  margin: 0;
+}
+
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.history-list__expression {
+  color: var(--tt-ink);
+  font-family: var(--tt-font-display);
+  font-size: 1rem;
+}
+
+.history-list__meta {
+  flex: 1;
+  overflow: hidden;
+  color: var(--tt-muted);
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-list__result {
+  color: var(--tt-gold);
+  font-family: var(--tt-font-display);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  color: var(--tt-muted);
+}
+
+.empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.empty-actions ion-button {
+  margin: 0;
+}

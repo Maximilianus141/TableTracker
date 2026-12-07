@@ -191,6 +191,21 @@ export const de = {
   'toast.itemCreated': 'Gegenstand hinzugefügt',
   'toast.itemSaved': 'Gegenstand gespeichert',
   'toast.itemDeleted': 'Gegenstand gelöscht',
+
+  'dice.quick': 'Schnellwürfel',
+  'dice.custom': 'Eigener Ausdruck',
+  'dice.expression': 'Ausdruck',
+  'dice.expression.placeholder': '1d20+3',
+  'dice.roll': 'Würfeln',
+  'dice.advantage': 'Vorteil',
+  'dice.advantageExpression': '2d20 (Vorteil)',
+  'dice.history': 'Verlauf',
+  'dice.history.loading': 'Verlauf wird geladen …',
+  'dice.history.empty': 'Noch keine Würfe.',
+  'dice.history.error': 'Verlauf konnte nicht geladen werden.',
+  'dice.partyRoll': 'Party',
+  'dice.error.invalid': 'Ungültiger Ausdruck. Beispiel: 1d20+3.',
+  'dice.error.save': 'Wurf nicht im Verlauf gespeichert.',
 } as const;
 
 export type TranslationKey = keyof typeof de;
@@ -388,4 +403,19 @@ export const en: Record<TranslationKey, string> = {
   'toast.itemCreated': 'Item added',
   'toast.itemSaved': 'Item saved',
   'toast.itemDeleted': 'Item deleted',
+
+  'dice.quick': 'Quick dice',
+  'dice.custom': 'Custom expression',
+  'dice.expression': 'Expression',
+  'dice.expression.placeholder': '1d20+3',
+  'dice.roll': 'Roll',
+  'dice.advantage': 'Advantage',
+  'dice.advantageExpression': '2d20 (advantage)',
+  'dice.history': 'History',
+  'dice.history.loading': 'Loading history …',
+  'dice.history.empty': 'No rolls yet.',
+  'dice.history.error': 'Could not load history.',
+  'dice.partyRoll': 'Party',
+  'dice.error.invalid': 'Invalid expression. Example: 1d20+3.',
+  'dice.error.save': 'Roll not saved to history.',
 };

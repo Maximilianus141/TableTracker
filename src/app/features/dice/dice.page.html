@@ -1,5 +1,96 @@
 <app-header [heading]="i18n.t('nav.dice')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <app-empty-state icon="dice-outline" [title]="i18n.t('dice.empty.title')" [message]="i18n.t('dice.empty.message')" />
+  @if (party.loading() && !party.party()) {
+  <div class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>{{ i18n.t('character.loading') }}</p>
+  </div>
+  } @else if (!party.party()) {
+  <app-empty-state
+    icon="people-outline"
+    [title]="i18n.t('character.noParty.title')"
+    [message]="i18n.t('character.noParty.message')"
+  >
+    <div class="empty-actions">
+      <ion-button expand="block" (click)="openCreateParty()"> {{ i18n.t('party.create') }} </ion-button>
+      <ion-button expand="block" fill="outline" (click)="openJoinParty()"> {{ i18n.t('party.join') }} </ion-button>
+    </div>
+  </app-empty-state>
+  } @else {
+  <section class="dice-head">
+    <p class="eyebrow">{{ i18n.t('party.active') }}</p>
+    <h1>{{ party.party()!.name }}</h1>
+  </section>
+
+  <section class="dice-section">
+    <h2>{{ i18n.t('dice.quick') }}</h2>
+    <div class="quick-grid">
+      @for (sides of quickDice; track sides) {
+      <ion-button fill="outline" (click)="rollQuick(sides)"> d{{ sides }} </ion-button>
+      }
+      <ion-button fill="outline" (click)="rollAdvantage()" [attr.aria-label]="i18n.t('dice.advantage')">
+        Adv.
+      </ion-button>
+    </div>
+  </section>
+
+  <section class="dice-section">
+    <h2>{{ i18n.t('dice.custom') }}</h2>
+    <div class="custom-row">
+      <ion-input
+        [label]="i18n.t('dice.expression')"
+        labelPlacement="stacked"
+        [placeholder]="i18n.t('dice.expression.placeholder')"
+        [value]="expression()"
+        (ionInput)="expression.set($event.detail.value ?? '')"
+        (keyup.enter)="rollCustom()"
+      />
+      <ion-button (click)="rollCustom()">{{ i18n.t('dice.roll') }}</ion-button>
+    </div>
+
+    @if (error()) {
+    <p class="error">{{ error() }}</p>
+    }
+  </section>
+
+  @if (lastRoll(); as roll) {
+  <section class="result" aria-live="polite">
+    <p class="result__expression">{{ expressionLabel(roll.expression) }}</p>
+    <p class="result__total">{{ roll.total }}</p>
+    <p class="result__detail">{{ roll.detail }}</p>
+  </section>
+  }
+
+  <section class="dice-section">
+    <div class="section-head">
+      <h2>{{ i18n.t('dice.history') }}</h2>
+      <ion-button fill="clear" (click)="refreshHistory()" [attr.aria-label]="i18n.t('common.retry')">
+        <ion-icon slot="icon-only" name="refresh-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </div>
+
+    @if (dice.loading()) {
+    <div class="state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>{{ i18n.t('dice.history.loading') }}</p>
+    </div>
+    } @else if (dice.error()) {
+    <p class="error">{{ i18n.t('dice.history.error') }}</p>
+    <ion-button fill="outline" size="small" (click)="refreshHistory()"> {{ i18n.t('common.retry') }} </ion-button>
+    } @else if (dice.history().length === 0) {
+    <p class="hint">{{ i18n.t('dice.history.empty') }}</p>
+    } @else {
+    <ul class="history-list">
+      @for (roll of dice.history(); track roll.id) {
+      <li>
+        <span class="history-list__expression">{{ expressionLabel(roll.expression) }}</span>
+        <span class="history-list__meta"> {{ characterName(roll) }} · {{ formatTime(roll.created_at) }} </span>
+        <strong class="history-list__result">{{ roll.result }}</strong>
+      </li>
+      }
+    </ul>
+    }
+  </section>
+  }
 </ion-content>

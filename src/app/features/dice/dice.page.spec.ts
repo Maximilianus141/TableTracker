@@ -20,4 +20,10 @@ describe('DicePage', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should reject an invalid expression', () => {
+    component.expression.set('abc');
+    component.rollCustom();
+    expect(component.error()).toBeTruthy();
+  });
 });

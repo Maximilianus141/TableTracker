@@ -77,3 +77,12 @@ export interface InventoryInput {
   description: string | null;
   equipped: boolean;
 }
+
+export interface DiceRoll {
+  id: string;
+  party_id: string;
+  character_id: string | null;
+  expression: string;
+  result: number;
+  created_at: string;
+}

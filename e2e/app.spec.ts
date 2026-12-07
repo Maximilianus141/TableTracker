@@ -72,7 +72,7 @@ test('switches tabs and opens the settings sheet', async ({ page }) => {
 
   await page.locator('ion-tab-button[tab="dice"]').click();
   await expect(page).toHaveURL(/\/tabs\/dice$/);
-  await expect(page.getByRole('heading', { name: 'Bereit zum Würfeln' })).toBeVisible();
+  await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
 
   await page.locator('ion-button.open-settings:visible').click();
   await expect(page.locator('ion-modal').getByText('Einstellungen', { exact: true })).toBeVisible();

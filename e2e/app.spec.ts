@@ -24,6 +24,23 @@ test('switches the language to English', async ({ page }) => {
   await expect(page.locator('ion-tab-button[tab="party"] ion-label')).toHaveText('Party');
 });
 
+test('swipes between tabs', async ({ page }) => {
+  await page.goto('/tabs/party');
+  await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+
+  await page.mouse.move(320, 300);
+  await page.mouse.down();
+  await page.mouse.move(80, 300, { steps: 12 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/tabs\/character$/);
+
+  await page.mouse.move(80, 300);
+  await page.mouse.down();
+  await page.mouse.move(320, 300, { steps: 12 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/tabs\/party$/);
+});
+
 test('switches tabs and opens the settings sheet', async ({ page }) => {
   await page.goto('/tabs/party');
 

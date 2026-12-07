@@ -2,9 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M0 implemented (shell + Supabase), awaiting acceptance.**
-> The Ionic/Angular app and the Supabase schema exist; M1+ features are not
-> started yet.
+> **Status: M1 implemented (party + characters), awaiting acceptance.**
+> The Ionic/Angular app, Supabase schema, party flow and character CRUD exist;
+> inventory, dice and offline sync are not started yet.
 
 ## 1. What this project is
 
@@ -38,9 +38,10 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M0 — Scaffold & Supabase is implemented, awaiting acceptance.** Do **not**
-implement M1+ features until M0 is accepted. Open items: enable anonymous
-sign-ins in the Supabase dashboard, invite the lecturer, and test the debug APK.
+**M1 — Party & Charaktere is implemented, awaiting acceptance.** M0 is done.
+Do **not** implement M2+ features until M1 is accepted. Open items: test the
+party flow with two devices/users (RLS isolation), invite the lecturer, and test
+the debug APK on a device.
 
 ## 4. Scope guardrails
 

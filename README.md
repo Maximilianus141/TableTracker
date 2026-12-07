@@ -7,8 +7,9 @@ Dies ist die ÜK-335-Projektarbeit von Maximilian Kenner.
 
 ## Status
 
-M0 — Grundgerüst: Ionic/Angular-App, vier Tabs, Einstellungen-Sheet,
-Supabase-Schema mit RLS und anonyme Anmeldung. Die Fachfunktionen folgen in M1+.
+M1 — Party und Charaktere: Gruppe erstellen/beitreten, Charaktere anlegen,
+bearbeiten und löschen, HP-Steuerung (±1/±5/Heilen), Temp-HP und RLS-Isolation.
+Inventar, Würfel und Offline-Sync folgen in M2–M4.
 
 ## Stack
 

@@ -1,7 +1,7 @@
 # 05 · Plan
 
-**Status:** M0 umgesetzt, Abnahme offen
-**Aktueller Meilenstein:** M0 — Scaffold & Supabase (Abnahme)
+**Status:** M1 umgesetzt, Abnahme offen
+**Aktueller Meilenstein:** M1 — Party & Charaktere (Abnahme)
 **Letzte Änderung:** 07.12.2026
 
 ## 1. Meilensteine
@@ -29,11 +29,11 @@ Debug-APK auf einem Gerät/Emulator prüfen. Die APK liegt unter
 
 ### M1 — Party & Charaktere
 
-- [ ] Party erstellen/beitreten per Code.
-- [ ] Charakterliste mit HP.
-- [ ] Charakter-CRUD.
-- [ ] HP ±1/±5/Heilen, Temp-HP, Grenzen.
-- [ ] RLS-Test mit zweiter Party.
+- [x] Party erstellen/beitreten per Code.
+- [x] Charakterliste mit HP.
+- [x] Charakter-CRUD.
+- [x] HP ±1/±5/Heilen, Temp-HP, Grenzen.
+- [x] RLS-Test mit zweiter Party (API-Test mit Fremdnutzer).
 
 **Akzeptanz:** US-01, US-02, US-03, US-05 erfüllt.
 
@@ -152,8 +152,8 @@ funktioniert.
 
 ## 6. Nächster Schritt
 
-**M0 abnehmen:** Anonymous Sign-ins aktivieren, Dozent*in einladen, APK auf
-Gerät/Emulator prüfen. Danach mit M1 (Party & Charaktere) starten.
+**M1 abnehmen:** Party- und Charakter-Flow auf zwei Geräten/Browsern prüfen
+(RLS-Isolation, HP-Steuerung). Danach mit M2 (Inventar) starten.
 
 ## 7. Definition of Done (Projekt)
 

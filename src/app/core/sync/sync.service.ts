@@ -35,6 +35,14 @@ export class SyncService {
 
   readonly queue = this.queueSignal.asReadonly();
   readonly pendingCount = computed(() => this.queue().length);
+  readonly pendingCharacterIds = computed(
+    () =>
+      new Set(
+        this.queue()
+          .filter((operation) => operation.table === 'characters')
+          .map((operation) => operation.recordId),
+      ),
+  );
   readonly syncing = this.syncingSignal.asReadonly();
   readonly error = this.errorSignal.asReadonly();
   readonly lastSyncedAt = this.lastSyncedSignal.asReadonly();

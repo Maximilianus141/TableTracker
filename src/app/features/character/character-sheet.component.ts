@@ -38,29 +38,25 @@ export class CharacterSheetComponent {
   readonly canIncrease = computed(() => this.isSelf() && this.character().current_hp < this.character().max_hp);
   readonly canHeal = computed(() => this.isSelf() && this.character().current_hp < this.character().max_hp);
 
-  async adjust(delta: number): Promise<void> {
+  adjust(delta: number): void {
     if (!this.isSelf()) {
       return;
     }
 
     this.error.set(null);
-    try {
-      await this.characters.adjustHp(this.character().id, delta);
-    } catch (error) {
-      this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key)));
-    }
+    void this.characters
+      .adjustHp(this.character().id, delta)
+      .catch((error) => this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key))));
   }
 
-  async heal(): Promise<void> {
+  heal(): void {
     if (!this.isSelf()) {
       return;
     }
 
     this.error.set(null);
-    try {
-      await this.characters.heal(this.character().id);
-    } catch (error) {
-      this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key)));
-    }
+    void this.characters
+      .heal(this.character().id)
+      .catch((error) => this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key))));
   }
 }

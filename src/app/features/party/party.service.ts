@@ -11,6 +11,7 @@ import { OfflineCacheService } from '../../core/sync/offline-cache.service';
 import { SyncService } from '../../core/sync/sync.service';
 
 const ACTIVE_PARTY_KEY = 'tabletrack.activePartyId';
+const LOCAL_WRITE_GRACE_MS = 5_000;
 
 interface MembershipRow {
   party_id: string;
@@ -39,6 +40,8 @@ export class PartyService {
   private channel: RealtimeChannel | null = null;
   private pollTimer: ReturnType<typeof setInterval> | null = null;
   private watchedPartyId: string | null = null;
+  private lastLocalCharacterWriteAt = 0;
+  private readonly localCharacterWrites = new Map<string, number>();
 
   private readonly visibilityHandler = (): void => {
     if (document.visibilityState === 'visible') {
@@ -168,6 +171,10 @@ export class PartyService {
       return;
     }
 
+    if (Date.now() - this.lastLocalCharacterWriteAt < LOCAL_WRITE_GRACE_MS) {
+      return;
+    }
+
     const { data, error } = await this.supabase
       .from('characters')
       .select('*')
@@ -198,6 +205,7 @@ export class PartyService {
   }
 
   upsertLocalCharacter(character: Character): void {
+    this.markLocalCharacterWrite(character.id);
     this.charactersSignal.update((characters) => {
       const exists = characters.some((item) => item.id === character.id);
       const next = exists
@@ -209,7 +217,21 @@ export class PartyService {
   }
 
   removeLocalCharacter(id: string): void {
+    this.markLocalCharacterWrite(id);
     this.charactersSignal.update((characters) => characters.filter((character) => character.id !== id));
+  }
+
+  private markLocalCharacterWrite(id: string): void {
+    const now = Date.now();
+    this.lastLocalCharacterWriteAt = now;
+    this.localCharacterWrites.set(id, now);
+  }
+
+  private isLocalCharacterWriteRecent(id: string): boolean {
+    return (
+      this.sync.pendingCharacterIds().has(id) ||
+      Date.now() - (this.localCharacterWrites.get(id) ?? 0) < LOCAL_WRITE_GRACE_MS
+    );
   }
 
   private async handleOnline(): Promise<void> {
@@ -417,6 +439,16 @@ export class PartyService {
   }
 
   private applyCharacterChange(payload: RealtimePostgresChangesPayload<Character>): void {
+    const changedId =
+      payload.eventType === 'DELETE' ? (payload.old as Partial<Character>).id : (payload.new as Partial<Character>)?.id;
+
+    // While a local write for this character is still queued (or was just
+    // written), the optimistic value wins. Otherwise delayed server echoes of
+    // intermediate queued values would make HP jump.
+    if (changedId && this.isLocalCharacterWriteRecent(changedId)) {
+      return;
+    }
+
     if (payload.eventType === 'DELETE') {
       const id = (payload.old as Partial<Character>).id;
       if (id) {

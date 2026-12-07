@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonButton } from '@ionic/angular';
 
-import { errorMessage } from '../../core/errors';
+import { characterErrorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character } from '../../core/models';
 
 import { CharacterService } from './character.service';
@@ -20,6 +21,7 @@ export class CharacterSheetComponent {
   readonly remove = output<void>();
 
   private readonly characters = inject(CharacterService);
+  readonly i18n = inject(I18nService);
   readonly updating = signal(false);
   readonly error = signal<string | null>(null);
 
@@ -51,7 +53,7 @@ export class CharacterSheetComponent {
     try {
       await this.characters.adjustHp(this.character().id, delta);
     } catch (error) {
-      this.error.set(errorMessage(error));
+      this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key)));
     } finally {
       this.updating.set(false);
     }
@@ -67,7 +69,7 @@ export class CharacterSheetComponent {
     try {
       await this.characters.heal(this.character().id);
     } catch (error) {
-      this.error.set(errorMessage(error));
+      this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key)));
     } finally {
       this.updating.set(false);
     }

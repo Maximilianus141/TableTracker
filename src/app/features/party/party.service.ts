@@ -1,7 +1,9 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character, Party, PartyMemberWithProfile, PartyRole } from '../../core/models';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 
@@ -21,6 +23,7 @@ interface MembershipRow {
 export class PartyService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
+  private readonly i18n = inject(I18nService);
 
   private readonly partySignal = signal<Party | null>(null);
   private readonly membersSignal = signal<PartyMemberWithProfile[]>([]);
@@ -28,6 +31,19 @@ export class PartyService {
   private readonly loadingSignal = signal(false);
   private readonly errorSignal = signal<string | null>(null);
   private loadPromise: Promise<void> | null = null;
+  private channel: RealtimeChannel | null = null;
+  private pollTimer: ReturnType<typeof setInterval> | null = null;
+  private watchedPartyId: string | null = null;
+
+  private readonly visibilityHandler = (): void => {
+    if (document.visibilityState === 'visible') {
+      void this.poll();
+    }
+  };
+
+  private readonly onlineHandler = (): void => {
+    void this.poll();
+  };
 
   readonly party = this.partySignal.asReadonly();
   readonly members = this.membersSignal.asReadonly();
@@ -47,7 +63,7 @@ export class PartyService {
   readonly myCharacter = computed(() => this.myCharacters()[0] ?? null);
   readonly memberCountLabel = computed(() => {
     const count = this.members().length;
-    return count === 1 ? '1 Mitglied' : `${count} Mitglieder`;
+    return this.i18n.t(count === 1 ? 'party.members.one' : 'party.members.other', { count });
   });
 
   load(force = false): Promise<void> {
@@ -61,7 +77,7 @@ export class PartyService {
   async createParty(name: string): Promise<Party> {
     const partyName = name.trim();
     if (!partyName) {
-      throw new Error('party name required');
+      throw new Error('errors.partyNameRequired');
     }
 
     const { data, error } = await this.supabase.rpc('create_party', {
@@ -74,7 +90,7 @@ export class PartyService {
 
     const party: Party | null = Array.isArray(data) ? (data[0] as Party) : (data as Party);
     if (!party) {
-      throw new Error('Die Gruppe konnte nicht erstellt werden.');
+      throw new Error('errors.partyCreate');
     }
 
     this.setActivePartyId(party.id);
@@ -85,7 +101,7 @@ export class PartyService {
   async joinParty(code: string): Promise<Party> {
     const inviteCode = code.trim();
     if (!inviteCode) {
-      throw new Error('invalid invite code');
+      throw new Error('errors.invalidInviteCode');
     }
 
     const { data, error } = await this.supabase.rpc('join_party', {
@@ -98,7 +114,7 @@ export class PartyService {
 
     const party: Party | null = Array.isArray(data) ? (data[0] as Party) : (data as Party);
     if (!party) {
-      throw new Error('Die Gruppe konnte nicht gefunden werden.');
+      throw new Error('errors.partyJoin');
     }
 
     this.setActivePartyId(party.id);
@@ -205,6 +221,7 @@ export class PartyService {
       this.partySignal.set(party);
       this.membersSignal.set(members.data ?? []);
       this.charactersSignal.set(characters.data ?? []);
+      this.startWatching(party.id);
     } catch (error) {
       this.errorSignal.set(errorMessage(error));
     } finally {
@@ -213,9 +230,150 @@ export class PartyService {
   }
 
   private clear(): void {
+    this.stopWatching();
     this.partySignal.set(null);
     this.membersSignal.set([]);
     this.charactersSignal.set([]);
+  }
+
+  private startWatching(partyId: string): void {
+    if (this.watchedPartyId === partyId) {
+      return;
+    }
+
+    this.stopWatching();
+    this.watchedPartyId = partyId;
+
+    const session = this.auth.session();
+    if (session?.access_token) {
+      void this.supabase.realtime.setAuth(session.access_token);
+    }
+
+    this.channel = this.supabase
+      .channel(`party:${partyId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'characters',
+          filter: `party_id=eq.${partyId}`,
+        },
+        (payload) => this.applyCharacterChange(payload as RealtimePostgresChangesPayload<Character>),
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'party_members',
+          filter: `party_id=eq.${partyId}`,
+        },
+        () => {
+          void this.refreshMembers().catch(() => undefined);
+        },
+      )
+      .subscribe();
+
+    this.pollTimer = setInterval(() => {
+      void this.poll();
+    }, 15_000);
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', this.onlineHandler);
+      document.addEventListener('visibilitychange', this.visibilityHandler);
+    }
+  }
+
+  private stopWatching(): void {
+    if (this.channel) {
+      void this.supabase.removeChannel(this.channel);
+      this.channel = null;
+    }
+
+    if (this.pollTimer !== null) {
+      clearInterval(this.pollTimer);
+      this.pollTimer = null;
+    }
+
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', this.onlineHandler);
+      document.removeEventListener('visibilitychange', this.visibilityHandler);
+    }
+
+    this.watchedPartyId = null;
+  }
+
+  private applyCharacterChange(payload: RealtimePostgresChangesPayload<Character>): void {
+    if (payload.eventType === 'DELETE') {
+      const id = (payload.old as Partial<Character>).id;
+      if (id) {
+        this.charactersSignal.update((characters) => characters.filter((character) => character.id !== id));
+      }
+      return;
+    }
+
+    const character = payload.new as Character;
+    if (!character?.id) {
+      return;
+    }
+
+    this.charactersSignal.update((characters) => {
+      const exists = characters.some((item) => item.id === character.id);
+      const next = exists
+        ? characters.map((item) => (item.id === character.id ? character : item))
+        : [...characters, character];
+
+      return next.sort((a, b) => a.name.localeCompare(b.name));
+    });
+  }
+
+  private async refreshMembers(): Promise<void> {
+    const party = this.partySignal();
+    if (!party) {
+      return;
+    }
+
+    const { data, error } = await this.supabase
+      .from('party_members')
+      .select('*, profile:profiles(*)')
+      .eq('party_id', party.id)
+      .returns<PartyMemberWithProfile[]>();
+
+    if (error) {
+      throw error;
+    }
+
+    const members = data ?? [];
+    this.membersSignal.set(members);
+
+    const userId = this.currentUserId();
+    if (userId && !members.some((member) => member.user_id === userId)) {
+      // Removed from the party elsewhere: drop it and fall back to another one.
+      this.removeActivePartyId();
+      this.loadPromise = null;
+      await this.load(true);
+    }
+  }
+
+  private async poll(): Promise<void> {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      return;
+    }
+
+    if (!this.partySignal()) {
+      return;
+    }
+
+    try {
+      await Promise.all([this.refreshMembers(), this.refreshCharacters()]);
+    } catch {
+      // Transient network errors: the next poll or realtime event retries.
+    }
   }
 
   private getActivePartyId(): string | null {

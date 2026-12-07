@@ -1,9 +1,9 @@
-<app-header heading="Inventar" />
+<app-header [heading]="i18n.t('nav.inventory')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <app-empty-state
     iconSrc="assets/icons/backpack.svg"
-    title="Noch keine Gegenstände"
-    message="Füge deinen ersten Loot hinzu, sobald du einer Gruppe beigetreten bist."
+    [title]="i18n.t('inventory.empty.title')"
+    [message]="i18n.t('inventory.empty.message')"
   />
 </ion-content>

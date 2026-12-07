@@ -3,7 +3,8 @@ import { AlertController, IonButton, IonContent, IonIcon, IonSpinner } from '@io
 import { addIcons } from 'ionicons';
 import { addOutline, peopleOutline } from 'ionicons/icons';
 
-import { errorMessage } from '../../core/errors';
+import { characterErrorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character } from '../../core/models';
 import { ToastService } from '../../core/ui/toast.service';
 import { AppHeaderComponent } from '../../shared/ui/app-header/app-header.component';
@@ -37,6 +38,7 @@ export class CharacterPage {
   private readonly characters = inject(CharacterService);
   private readonly alert = inject(AlertController);
   private readonly toast = inject(ToastService);
+  readonly i18n = inject(I18nService);
 
   constructor() {
     addIcons({ addOutline, peopleOutline });
@@ -44,12 +46,12 @@ export class CharacterPage {
 
   async confirmDelete(character: Character): Promise<void> {
     const alert = await this.alert.create({
-      header: 'Charakter löschen?',
-      message: `„${character.name}“ und das zugehörige Inventar werden dauerhaft gelöscht.`,
+      header: this.i18n.t('character.delete.title'),
+      message: this.i18n.t('character.delete.message', { name: character.name }),
       buttons: [
-        { text: 'Abbrechen', role: 'cancel' },
+        { text: this.i18n.t('common.cancel'), role: 'cancel' },
         {
-          text: 'Löschen',
+          text: this.i18n.t('common.delete'),
           role: 'destructive',
           handler: () => {
             void this.remove(character);
@@ -64,9 +66,12 @@ export class CharacterPage {
   private async remove(character: Character): Promise<void> {
     try {
       await this.characters.remove(character.id);
-      await this.toast.show('Charakter gelöscht');
+      await this.toast.show(this.i18n.t('toast.characterDeleted'));
     } catch (error) {
-      await this.toast.show(errorMessage(error), 'danger');
+      await this.toast.show(
+        characterErrorMessage(error, (key) => this.i18n.t(key)),
+        'danger',
+      );
     }
   }
 }

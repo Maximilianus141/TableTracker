@@ -71,11 +71,7 @@ export class AuthService {
         ? error.message
         : typeof error === 'object' && error !== null && 'message' in error
           ? String((error as { message: unknown }).message)
-          : 'Unbekannter Fehler bei der Anmeldung.';
-
-    if (message.includes('Anonymous sign-ins are disabled')) {
-      return 'Anonyme Anmeldung ist im Supabase-Projekt deaktiviert.';
-    }
+          : 'auth.error.unknown';
 
     return message;
   }

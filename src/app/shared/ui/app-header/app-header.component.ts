@@ -3,6 +3,7 @@ import { IonButton, IonButtons, IonHeader, IonIcon, IonTitle, IonToolbar } from 
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
 
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { ConnectionService } from '../../../core/network/connection.service';
 import { SettingsService } from '../../../core/ui/settings.service';
 
@@ -17,6 +18,7 @@ export class AppHeaderComponent {
   readonly heading = input.required<string>();
   readonly connection = inject(ConnectionService);
   readonly settings = inject(SettingsService);
+  readonly i18n = inject(I18nService);
 
   constructor() {
     addIcons({ settingsOutline });

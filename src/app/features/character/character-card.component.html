@@ -5,7 +5,7 @@
     <span class="character-card__title">
       <span class="character-card__name">{{ character().name }}</span>
       @if (isSelf()) {
-        <span class="character-card__badge">Du</span>
+        <span class="character-card__badge">{{ i18n.t('character.self') }}</span>
       }
     </span>
     <span class="character-card__subtitle">{{ subtitle() }}</span>
@@ -13,7 +13,9 @@
       <span class="character-card__hp-fill" [style.width.%]="hpPercent()"></span>
     </span>
     @if (character().temp_hp > 0) {
-      <span class="character-card__temp">+{{ character().temp_hp }} Temp</span>
+      <span class="character-card__temp">
+        {{ i18n.t('character.temp', { value: character().temp_hp }) }}
+      </span>
     }
   </span>
 

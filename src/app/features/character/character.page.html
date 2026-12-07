@@ -1,39 +1,39 @@
-<app-header heading="Charakter" />
+<app-header [heading]="i18n.t('nav.character')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (party.loading() && !party.party()) {
   <div class="state">
     <ion-spinner name="crescent"></ion-spinner>
-    <p>Charakter wird geladen …</p>
+    <p>{{ i18n.t('character.loading') }}</p>
   </div>
   } @else if (!party.party()) {
   <app-empty-state
     icon="people-outline"
-    title="Noch keine Gruppe"
-    message="Tritt zuerst einer Gruppe bei, um deinen Charakter zu verwalten."
+    [title]="i18n.t('character.noParty.title')"
+    [message]="i18n.t('character.noParty.message')"
   >
     <div class="empty-actions">
-      <ion-button expand="block" (click)="setup.openCreate()">Gruppe erstellen</ion-button>
-      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> Gruppe beitreten </ion-button>
+      <ion-button expand="block" (click)="setup.openCreate()"> {{ i18n.t('party.create') }} </ion-button>
+      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> {{ i18n.t('party.join') }} </ion-button>
     </div>
   </app-empty-state>
   } @else if (party.myCharacters().length === 0) {
   <app-empty-state
     icon="person-outline"
-    title="Kein Charakter"
-    message="Lege deinen Charakter an, um HP, Werte und Notizen zu verwalten."
+    [title]="i18n.t('character.none.title')"
+    [message]="i18n.t('character.none.message')"
   >
     <ion-button expand="block" (click)="form.openCreate()">
       <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
-      Charakter anlegen
+      {{ i18n.t('character.add') }}
     </ion-button>
   </app-empty-state>
   } @else {
   <div class="section-head">
-    <h2>Meine Charaktere</h2>
+    <h2>{{ i18n.t('character.mine') }}</h2>
     <ion-button size="small" fill="clear" (click)="form.openCreate()">
       <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
-      Charakter
+      {{ i18n.t('party.addCharacter') }}
     </ion-button>
   </div>
 

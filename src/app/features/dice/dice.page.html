@@ -1,9 +1,5 @@
-<app-header heading="Würfel" />
+<app-header [heading]="i18n.t('nav.dice')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <app-empty-state
-    icon="dice-outline"
-    title="Bereit zum Würfeln"
-    message="Schnellwürfel und eigene Ausdrücke wie 1d20+3 erscheinen hier."
-  />
+  <app-empty-state icon="dice-outline" [title]="i18n.t('dice.empty.title')" [message]="i18n.t('dice.empty.message')" />
 </ion-content>

@@ -11,6 +11,19 @@ test('shows the four TableTrack tabs', async ({ page }) => {
   }
 });
 
+test('switches the language to English', async ({ page }) => {
+  await page.goto('/tabs/party');
+  await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+
+  await page.locator('ion-button.open-settings:visible').click();
+  const settings = page.locator('ion-modal:visible').last();
+  await settings.locator('ion-segment-button[value="en"]').click();
+
+  await expect(settings.locator('ion-title')).toHaveText('Settings');
+  await settings.locator('ion-toolbar ion-button').click();
+  await expect(page.locator('ion-tab-button[tab="party"] ion-label')).toHaveText('Party');
+});
+
 test('switches tabs and opens the settings sheet', async ({ page }) => {
   await page.goto('/tabs/party');
 

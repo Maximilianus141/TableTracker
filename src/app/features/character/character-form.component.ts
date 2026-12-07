@@ -15,6 +15,8 @@ import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
 
 import { characterErrorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
+import type { TranslationKey } from '../../core/i18n/translations';
 import type { CharacterInput } from '../../core/models';
 import { ToastService } from '../../core/ui/toast.service';
 
@@ -43,10 +45,11 @@ export class CharacterFormComponent {
   private readonly form = inject(CharacterFormService);
   private readonly characters = inject(CharacterService);
   private readonly toast = inject(ToastService);
+  readonly i18n = inject(I18nService);
 
   readonly isOpen = computed(() => this.form.mode() !== null);
   readonly isEdit = computed(() => this.form.mode() === 'edit');
-  readonly title = computed(() => (this.isEdit() ? 'Charakter bearbeiten' : 'Charakter anlegen'));
+  readonly title = computed(() => this.i18n.t(this.isEdit() ? 'form.edit.title' : 'form.create.title'));
 
   readonly name = signal('');
   readonly characterClass = signal('');
@@ -111,7 +114,7 @@ export class CharacterFormComponent {
 
     const input = this.buildInput();
     if (typeof input === 'string') {
-      this.error.set(input);
+      this.error.set(this.i18n.t(input));
       return;
     }
 
@@ -122,26 +125,26 @@ export class CharacterFormComponent {
       const editing = this.form.mode() === 'edit' ? this.form.character() : null;
       if (editing) {
         await this.characters.update(editing.id, input);
-        await this.toast.show('Charakter gespeichert');
+        await this.toast.show(this.i18n.t('toast.characterSaved'));
       } else {
         await this.characters.create(input);
-        await this.toast.show('Charakter angelegt');
+        await this.toast.show(this.i18n.t('toast.characterCreated'));
       }
       this.form.close();
     } catch (error) {
-      this.error.set(characterErrorMessage(error));
+      this.error.set(characterErrorMessage(error, (key) => this.i18n.t(key)));
     } finally {
       this.busy.set(false);
     }
   }
 
-  private buildInput(): CharacterInput | string {
+  private buildInput(): CharacterInput | TranslationKey {
     const name = this.name().trim();
     if (name.length === 0) {
-      return 'Bitte gib einen Namen ein.';
+      return 'form.error.name';
     }
     if (name.length > 80) {
-      return 'Der Name darf höchstens 80 Zeichen lang sein.';
+      return 'form.error.nameLong';
     }
 
     const level = Number(this.level());
@@ -151,19 +154,19 @@ export class CharacterFormComponent {
     const armor = this.armorClass().trim();
 
     if (!Number.isInteger(level) || level < 1) {
-      return 'Die Stufe muss mindestens 1 sein.';
+      return 'form.error.level';
     }
     if (!Number.isInteger(maxHp) || maxHp < 1) {
-      return 'Die Max-HP müssen mindestens 1 sein.';
+      return 'form.error.maxHp';
     }
     if (!Number.isInteger(currentHp) || currentHp < 0 || currentHp > maxHp) {
-      return 'Die aktuellen HP müssen zwischen 0 und Max-HP liegen.';
+      return 'form.error.currentHp';
     }
     if (!Number.isInteger(tempHp) || tempHp < 0) {
-      return 'Temp-HP dürfen nicht negativ sein.';
+      return 'form.error.tempHp';
     }
     if (armor !== '' && (!Number.isInteger(Number(armor)) || Number(armor) < 0)) {
-      return 'Die Rüstungsklasse muss eine Zahl ab 0 sein.';
+      return 'form.error.ac';
     }
 
     return {

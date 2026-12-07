@@ -13,7 +13,8 @@ import {
 import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
 
-import { errorMessage } from '../../core/errors';
+import { characterErrorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import type { Character } from '../../core/models';
 import { ToastService } from '../../core/ui/toast.service';
 import { PartyService } from '../party/party.service';
@@ -47,6 +48,7 @@ export class CharacterDetailComponent {
   private readonly characters = inject(CharacterService);
   private readonly alert = inject(AlertController);
   private readonly toast = inject(ToastService);
+  readonly i18n = inject(I18nService);
 
   readonly isOpen = computed(() => this.detail.character() !== null);
 
@@ -65,12 +67,12 @@ export class CharacterDetailComponent {
 
   async confirmDelete(character: Character): Promise<void> {
     const alert = await this.alert.create({
-      header: 'Charakter löschen?',
-      message: `„${character.name}“ und das zugehörige Inventar werden dauerhaft gelöscht.`,
+      header: this.i18n.t('character.delete.title'),
+      message: this.i18n.t('character.delete.message', { name: character.name }),
       buttons: [
-        { text: 'Abbrechen', role: 'cancel' },
+        { text: this.i18n.t('common.cancel'), role: 'cancel' },
         {
-          text: 'Löschen',
+          text: this.i18n.t('common.delete'),
           role: 'destructive',
           handler: () => {
             void this.remove(character);
@@ -86,9 +88,12 @@ export class CharacterDetailComponent {
     try {
       await this.characters.remove(character.id);
       this.detail.close();
-      await this.toast.show('Charakter gelöscht');
+      await this.toast.show(this.i18n.t('toast.characterDeleted'));
     } catch (error) {
-      await this.toast.show(errorMessage(error), 'danger');
+      await this.toast.show(
+        characterErrorMessage(error, (key) => this.i18n.t(key)),
+        'danger',
+      );
     }
   }
 }

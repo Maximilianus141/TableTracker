@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
+
+import { I18nService } from '../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-tabs',
@@ -10,6 +12,8 @@ import { diceOutline, peopleOutline, personOutline } from 'ionicons/icons';
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
 })
 export class TabsPage {
+  readonly i18n = inject(I18nService);
+
   constructor() {
     addIcons({ peopleOutline, personOutline, diceOutline });
   }

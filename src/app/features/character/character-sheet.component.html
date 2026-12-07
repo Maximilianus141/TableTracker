@@ -3,17 +3,20 @@
     <span class="sheet__portrait" aria-hidden="true">{{ initial() }}</span>
     <div>
       <h1>{{ character().name }}</h1>
-      <p class="sheet__subtitle">{{ character().class || 'Ohne Klasse' }} · Stufe {{ character().level }}</p>
+      <p class="sheet__subtitle">
+        {{ character().class || i18n.t('character.noClass') }} ·
+        {{ i18n.t('character.level', { level: character().level }) }}
+      </p>
     </div>
   </header>
 
   <dl class="sheet__stats">
     <div>
-      <dt>Rüstung</dt>
+      <dt>{{ i18n.t('character.armor') }}</dt>
       <dd>{{ character().armor_class ?? '–' }}</dd>
     </div>
     <div>
-      <dt>Temp-HP</dt>
+      <dt>{{ i18n.t('character.tempHp') }}</dt>
       <dd>{{ character().temp_hp }}</dd>
     </div>
   </dl>
@@ -27,25 +30,53 @@
       <div class="hp-panel__fill" [style.width.%]="hpPercent()"></div>
     </div>
     @if (character().temp_hp > 0) {
-      <p class="hp-panel__temp">+{{ character().temp_hp }} temporäre HP</p>
+      <p class="hp-panel__temp">
+        {{ i18n.t('character.tempHpFull', { value: character().temp_hp }) }}
+      </p>
     }
 
     @if (isSelf()) {
       <div class="hp-panel__actions">
-        <ion-button size="small" fill="outline" [disabled]="!canDecrease()" (click)="adjust(-5)" aria-label="5 Schaden">
+        <ion-button
+          size="small"
+          fill="outline"
+          [disabled]="!canDecrease()"
+          (click)="adjust(-5)"
+          [attr.aria-label]="i18n.t('character.damage5')"
+        >
           −5
         </ion-button>
-        <ion-button size="small" fill="outline" [disabled]="!canDecrease()" (click)="adjust(-1)" aria-label="1 Schaden">
+        <ion-button
+          size="small"
+          fill="outline"
+          [disabled]="!canDecrease()"
+          (click)="adjust(-1)"
+          [attr.aria-label]="i18n.t('character.damage1')"
+        >
           −1
         </ion-button>
-        <ion-button size="small" fill="outline" [disabled]="!canIncrease()" (click)="adjust(1)" aria-label="1 Heilung">
+        <ion-button
+          size="small"
+          fill="outline"
+          [disabled]="!canIncrease()"
+          (click)="adjust(1)"
+          [attr.aria-label]="i18n.t('character.heal1')"
+        >
           +1
         </ion-button>
-        <ion-button size="small" fill="outline" [disabled]="!canIncrease()" (click)="adjust(5)" aria-label="5 Heilung">
+        <ion-button
+          size="small"
+          fill="outline"
+          [disabled]="!canIncrease()"
+          (click)="adjust(5)"
+          [attr.aria-label]="i18n.t('character.heal5')"
+        >
           +5
         </ion-button>
       </div>
-      <ion-button expand="block" fill="clear" [disabled]="!canHeal()" (click)="heal()"> Vollständig heilen </ion-button>
+      <ion-button expand="block" fill="clear" [disabled]="!canHeal()" (click)="heal()">
+        {{ i18n.t('character.healFull') }}
+      </ion-button>
 
       @if (error()) {
         <p class="sheet__error">{{ error() }}</p>
@@ -55,15 +86,19 @@
 
   @if (character().notes) {
     <section class="sheet__notes">
-      <h2>Notizen</h2>
+      <h2>{{ i18n.t('character.notes') }}</h2>
       <p>{{ character().notes }}</p>
     </section>
   }
 
   @if (isSelf()) {
     <div class="sheet__actions">
-      <ion-button fill="outline" (click)="edit.emit()">Bearbeiten</ion-button>
-      <ion-button fill="clear" color="danger" (click)="remove.emit()">Löschen</ion-button>
+      <ion-button fill="outline" (click)="edit.emit()">
+        {{ i18n.t('character.edit') }}
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="remove.emit()">
+        {{ i18n.t('character.delete') }}
+      </ion-button>
     </div>
   }
 </article>

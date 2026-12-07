@@ -1,5 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { I18nService } from '../i18n/i18n.service';
+import type { TranslationKey } from '../i18n/translations';
 import { SupabaseService } from '../supabase/supabase.service';
 
 export type ConnectionStatus = 'checking' | 'online' | 'offline' | 'unreachable';
@@ -11,6 +13,7 @@ export type ConnectionStatus = 'checking' | 'online' | 'offline' | 'unreachable'
 @Injectable({ providedIn: 'root' })
 export class ConnectionService {
   private readonly supabase = inject(SupabaseService);
+  private readonly i18n = inject(I18nService);
   private readonly browserOnline = signal(typeof navigator === 'undefined' ? true : navigator.onLine);
   private readonly reachable = signal<boolean | null>(null);
   private readonly checking = signal(false);
@@ -25,18 +28,7 @@ export class ConnectionService {
     }
     return this.reachable() ? 'online' : 'unreachable';
   });
-  readonly label = computed(() => {
-    switch (this.status()) {
-      case 'online':
-        return 'Verbunden';
-      case 'offline':
-        return 'Offline';
-      case 'unreachable':
-        return 'Nicht erreichbar';
-      default:
-        return 'Verbinde …';
-    }
-  });
+  readonly label = computed(() => this.i18n.t(`connection.${this.status()}` as TranslationKey));
 
   constructor() {
     if (typeof window === 'undefined') {

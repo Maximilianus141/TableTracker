@@ -8,9 +8,9 @@
   <ng-template>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Einstellungen</ion-title>
+        <ion-title>{{ i18n.t('settings.title') }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()" aria-label="Einstellungen schließen">
+          <ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')">
             <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
           </ion-button>
         </ion-buttons>
@@ -19,53 +19,80 @@
 
     <ion-content class="ion-padding">
       <section class="settings-sheet__section">
-        <h2>Gruppe</h2>
+        <h2>{{ i18n.t('settings.group') }}</h2>
 
         @if (party.party(); as currentParty) {
           <p class="settings-sheet__party-name">{{ currentParty.name }}</p>
-          <button type="button" class="settings-sheet__code" (click)="copyCode()" aria-label="Einladungscode kopieren">
+          <button
+            type="button"
+            class="settings-sheet__code"
+            (click)="copyCode()"
+            [attr.aria-label]="i18n.t('party.copyCode')"
+          >
             <span>{{ currentParty.invite_code }}</span>
             <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
           </button>
           <p class="settings-sheet__muted">
             {{ party.memberCountLabel() }}
             @if (party.isOwner()) {
-              · Du bist Owner
+              · {{ i18n.t('settings.party.owner') }}
             }
           </p>
           <ion-button expand="block" fill="outline" color="danger" (click)="confirmLeave()">
-            Gruppe verlassen
+            {{ i18n.t('settings.party.leave') }}
           </ion-button>
         } @else {
-          <p class="settings-sheet__muted">Du bist noch keiner Gruppe beigetreten.</p>
-          <ion-button expand="block" (click)="openCreate()">Gruppe erstellen</ion-button>
-          <ion-button expand="block" fill="outline" (click)="openJoin()"> Gruppe beitreten </ion-button>
+          <p class="settings-sheet__muted">{{ i18n.t('settings.party.none') }}</p>
+          <ion-button expand="block" (click)="openCreate()">
+            {{ i18n.t('settings.party.create') }}
+          </ion-button>
+          <ion-button expand="block" fill="outline" (click)="openJoin()">
+            {{ i18n.t('settings.party.join') }}
+          </ion-button>
         }
       </section>
 
       <section class="settings-sheet__section">
-        <h2>Verbindung</h2>
+        <h2>{{ i18n.t('settings.language') }}</h2>
+        <ion-segment
+          class="settings-sheet__language"
+          [value]="i18n.language()"
+          (ionChange)="setLanguage($any($event).detail.value)"
+        >
+          <ion-segment-button value="de">
+            <ion-label>Deutsch</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="en">
+            <ion-label>English</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </section>
+
+      <section class="settings-sheet__section">
+        <h2>{{ i18n.t('settings.connection') }}</h2>
         <dl class="settings-sheet__facts">
           <div>
-            <dt>Supabase</dt>
+            <dt>{{ i18n.t('settings.connection.supabase') }}</dt>
             <dd>{{ connection.label() }}</dd>
           </div>
           <div>
-            <dt>Anmeldung</dt>
+            <dt>{{ i18n.t('settings.connection.login') }}</dt>
             <dd>{{ authLabel() }}</dd>
           </div>
         </dl>
 
-        @if (auth.error()) {
-          <p class="settings-sheet__error">{{ auth.error() }}</p>
+        @if (authError()) {
+          <p class="settings-sheet__error">{{ authError() }}</p>
         }
 
-        <ion-button expand="block" fill="outline" (click)="retry()">Erneut prüfen</ion-button>
+        <ion-button expand="block" fill="outline" (click)="retry()">
+          {{ i18n.t('settings.connection.retry') }}
+        </ion-button>
       </section>
 
       <section class="settings-sheet__section">
-        <h2>Über</h2>
-        <p class="settings-sheet__muted">{{ appName }} · Version {{ version }}</p>
+        <h2>{{ i18n.t('settings.about') }}</h2>
+        <p class="settings-sheet__muted">{{ appName }} · {{ i18n.t('settings.version', { version }) }}</p>
       </section>
     </ion-content>
   </ng-template>

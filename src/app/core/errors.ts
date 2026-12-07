@@ -1,3 +1,7 @@
+import type { TranslationKey } from './i18n/translations';
+
+export type Translator = (key: TranslationKey) => string;
+
 export function errorMessage(error: unknown): string {
   if (error instanceof Error) {
     return error.message;
@@ -7,37 +11,49 @@ export function errorMessage(error: unknown): string {
     return String((error as { message: unknown }).message);
   }
 
-  return 'Unbekannter Fehler.';
+  return 'errors.unknown';
 }
 
-export function partyErrorMessage(error: unknown): string {
+export function partyErrorMessage(error: unknown, t: Translator): string {
   const message = errorMessage(error);
 
-  if (message.includes('invalid invite code')) {
-    return 'Der Einladungscode ist ungültig.';
+  if (message.includes('invalid invite code') || message === 'errors.invalidInviteCode') {
+    return t('errors.invalidInviteCode');
   }
 
-  if (message.includes('party name required')) {
-    return 'Bitte gib einen Gruppennamen ein.';
+  if (message.includes('party name required') || message === 'errors.partyNameRequired') {
+    return t('errors.partyNameRequired');
   }
 
-  if (message.includes('not authenticated')) {
-    return 'Die Anmeldung ist noch nicht bereit. Bitte versuche es erneut.';
+  if (message.includes('not authenticated') || message === 'errors.notAuthenticated') {
+    return t('errors.notAuthenticated');
   }
 
-  return message;
+  if (message === 'errors.partyCreate') {
+    return t('errors.partyCreate');
+  }
+
+  if (message === 'errors.partyJoin') {
+    return t('errors.partyJoin');
+  }
+
+  return message === 'errors.unknown' ? t('errors.unknown') : message;
 }
 
-export function characterErrorMessage(error: unknown): string {
+export function characterErrorMessage(error: unknown, t: Translator): string {
   const message = errorMessage(error);
 
   if (message.includes('characters_hp_bounds') || message.includes('current_hp')) {
-    return 'Aktuelle HP müssen zwischen 0 und Max-HP liegen.';
+    return t('errors.hpBounds');
   }
 
   if (message.includes('characters_name_check')) {
-    return 'Bitte gib einen gültigen Namen ein.';
+    return t('errors.characterName');
   }
 
-  return message;
+  if (message === 'errors.noParty') {
+    return t('errors.noParty');
+  }
+
+  return message === 'errors.unknown' ? t('errors.unknown') : message;
 }

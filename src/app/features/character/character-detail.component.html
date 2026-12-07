@@ -11,7 +11,7 @@
         <ion-toolbar>
           <ion-title>{{ character.name }}</ion-title>
           <ion-buttons slot="end">
-            <ion-button (click)="close()" aria-label="Schließen">
+            <ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')">
               <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
             </ion-button>
           </ion-buttons>

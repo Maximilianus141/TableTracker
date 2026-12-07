@@ -16,7 +16,7 @@ export class CharacterService {
     const party = this.party.party();
     const ownerId = this.party.currentUserId();
     if (!party || !ownerId) {
-      throw new Error('Keine aktive Gruppe.');
+      throw new Error('errors.noParty');
     }
 
     const { data, error } = await this.supabase

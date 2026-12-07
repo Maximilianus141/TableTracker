@@ -14,6 +14,7 @@ import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
 
 import { partyErrorMessage } from '../../core/errors';
+import { I18nService } from '../../core/i18n/i18n.service';
 import { ToastService } from '../../core/ui/toast.service';
 
 import { PartySetupService } from './party-setup.service';
@@ -30,10 +31,11 @@ export class PartySetupComponent {
   private readonly setup = inject(PartySetupService);
   private readonly party = inject(PartyService);
   private readonly toast = inject(ToastService);
+  readonly i18n = inject(I18nService);
 
   readonly isOpen = computed(() => this.setup.mode() !== null);
   readonly isCreate = computed(() => this.setup.mode() === 'create');
-  readonly title = computed(() => (this.isCreate() ? 'Gruppe erstellen' : 'Gruppe beitreten'));
+  readonly title = computed(() => this.i18n.t(this.isCreate() ? 'setup.create.title' : 'setup.join.title'));
 
   readonly name = signal('');
   readonly code = signal('');
@@ -69,12 +71,12 @@ export class PartySetupComponent {
     }
 
     if (this.isCreate() && this.name().trim().length === 0) {
-      this.error.set('Bitte gib einen Gruppennamen ein.');
+      this.error.set(this.i18n.t('setup.error.name'));
       return;
     }
 
     if (!this.isCreate() && this.code().trim().length === 0) {
-      this.error.set('Bitte gib einen Einladungscode ein.');
+      this.error.set(this.i18n.t('setup.error.code'));
       return;
     }
 
@@ -84,16 +86,16 @@ export class PartySetupComponent {
     try {
       if (this.isCreate()) {
         await this.party.createParty(this.name());
-        await this.toast.show('Gruppe erstellt');
+        await this.toast.show(this.i18n.t('toast.partyCreated'));
       } else {
         await this.party.joinParty(this.code());
-        await this.toast.show('Gruppe beigetreten');
+        await this.toast.show(this.i18n.t('toast.partyJoined'));
       }
 
       this.reset();
       this.setup.close();
     } catch (error) {
-      this.error.set(partyErrorMessage(error));
+      this.error.set(partyErrorMessage(error, (key) => this.i18n.t(key)));
     } finally {
       this.busy.set(false);
     }

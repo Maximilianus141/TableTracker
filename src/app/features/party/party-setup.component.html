@@ -10,7 +10,7 @@
       <ion-toolbar>
         <ion-title>{{ title() }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()" aria-label="Schließen" [disabled]="busy()">
+          <ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')" [disabled]="busy()">
             <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
           </ion-button>
         </ion-buttons>
@@ -19,20 +19,20 @@
 
     <ion-content class="ion-padding">
       @if (isCreate()) {
-        <p class="hint">Gib deiner Gruppe einen Namen. Du erhältst danach einen Einladungscode für deine Mitspieler.</p>
+        <p class="hint">{{ i18n.t('setup.create.hint') }}</p>
         <ion-input
-          label="Gruppenname"
+          [label]="i18n.t('setup.name')"
           labelPlacement="stacked"
-          placeholder="Die Helden"
+          [placeholder]="i18n.t('setup.name.placeholder')"
           [value]="name()"
           (ionInput)="name.set($event.detail.value ?? '')"
         />
       } @else {
-        <p class="hint">Gib den Einladungscode ein, den du von deiner Gruppe erhalten hast.</p>
+        <p class="hint">{{ i18n.t('setup.join.hint') }}</p>
         <ion-input
-          label="Einladungscode"
+          [label]="i18n.t('setup.code')"
           labelPlacement="stacked"
-          placeholder="ABCD-EFGH"
+          [placeholder]="i18n.t('setup.code.placeholder')"
           autocapitalize="characters"
           [value]="code()"
           (ionInput)="code.set($event.detail.value ?? '')"
@@ -44,7 +44,7 @@
       }
 
       <ion-button expand="block" [disabled]="busy()" (click)="submit()">
-        {{ busy() ? 'Bitte warten …' : isCreate() ? 'Gruppe erstellen' : 'Gruppe beitreten' }}
+        {{ busy() ? i18n.t('setup.wait') : i18n.t(isCreate() ? 'setup.create.action' : 'setup.join.action') }}
       </ion-button>
     </ion-content>
   </ng-template>

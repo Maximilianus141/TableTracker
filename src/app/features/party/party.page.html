@@ -1,18 +1,18 @@
-<app-header heading="Gruppe" />
+<app-header [heading]="i18n.t('nav.party')" />
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (party.loading() && !party.party()) {
   <div class="state">
     <ion-spinner name="crescent"></ion-spinner>
-    <p>Gruppe wird geladen …</p>
+    <p>{{ i18n.t('party.loading') }}</p>
   </div>
   } @else if (party.error() && !party.party()) {
   <section class="error-card">
-    <h2>Daten konnten nicht geladen werden</h2>
+    <h2>{{ i18n.t('party.error.title') }}</h2>
     <p>{{ party.error() }}</p>
     <ion-button fill="outline" (click)="retry()">
       <ion-icon slot="start" name="refresh-outline" aria-hidden="true"></ion-icon>
-      Erneut versuchen
+      {{ i18n.t('common.retry') }}
     </ion-button>
   </section>
   } @else if (party.party(); as currentParty) { @if (party.error()) {
@@ -20,26 +20,26 @@
   }
 
   <section class="party-card">
-    <p class="eyebrow">Aktive Gruppe</p>
+    <p class="eyebrow">{{ i18n.t('party.active') }}</p>
     <h1>{{ currentParty.name }}</h1>
-    <button type="button" class="invite-code" (click)="copyCode()" aria-label="Einladungscode kopieren">
+    <button type="button" class="invite-code" (click)="copyCode()" [attr.aria-label]="i18n.t('party.copyCode')">
       <span>{{ currentParty.invite_code }}</span>
       <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
     </button>
-    <p class="meta">{{ party.memberCountLabel() }} @if (party.isOwner()) { · Du bist Owner }</p>
+    <p class="meta">{{ party.memberCountLabel() }} @if (party.isOwner()) { · {{ i18n.t('settings.party.owner') }} }</p>
   </section>
 
   <section class="characters">
     <div class="section-head">
-      <h2>Charaktere</h2>
+      <h2>{{ i18n.t('party.characters') }}</h2>
       <ion-button size="small" fill="clear" (click)="form.openCreate()">
         <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
-        Charakter
+        {{ i18n.t('party.addCharacter') }}
       </ion-button>
     </div>
 
     @if (party.characters().length === 0) {
-    <ion-note>Noch keine Charaktere – lege den ersten an.</ion-note>
+    <ion-note>{{ i18n.t('party.noCharacters') }}</ion-note>
     } @else {
     <div class="character-list">
       @for (character of party.characters(); track character.id) {
@@ -55,12 +55,12 @@
   } @else {
   <app-empty-state
     icon="people-outline"
-    title="Noch keine Gruppe"
-    message="Erstelle eine Gruppe oder tritt mit einem Einladungscode bei, um gemeinsam zu spielen."
+    [title]="i18n.t('party.empty.title')"
+    [message]="i18n.t('party.empty.message')"
   >
     <div class="empty-actions">
-      <ion-button expand="block" (click)="setup.openCreate()">Gruppe erstellen</ion-button>
-      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> Gruppe beitreten </ion-button>
+      <ion-button expand="block" (click)="setup.openCreate()"> {{ i18n.t('party.create') }} </ion-button>
+      <ion-button expand="block" fill="outline" (click)="setup.openJoin()"> {{ i18n.t('party.join') }} </ion-button>
     </div>
   </app-empty-state>
   }

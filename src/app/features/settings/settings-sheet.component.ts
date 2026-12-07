@@ -6,7 +6,10 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
+  IonLabel,
   IonModal,
+  IonSegment,
+  IonSegmentButton,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
@@ -16,6 +19,7 @@ import { closeOutline, copyOutline } from 'ionicons/icons';
 import { APP_NAME, APP_VERSION } from '../../core/app-info';
 import { AuthService } from '../../core/auth/auth.service';
 import { errorMessage } from '../../core/errors';
+import { I18nService, type Language } from '../../core/i18n/i18n.service';
 import { ConnectionService } from '../../core/network/connection.service';
 import { SettingsService } from '../../core/ui/settings.service';
 import { ToastService } from '../../core/ui/toast.service';
@@ -26,13 +30,26 @@ import { PartyService } from '../party/party.service';
   selector: 'app-settings-sheet',
   templateUrl: './settings-sheet.component.html',
   styleUrls: ['./settings-sheet.component.scss'],
-  imports: [IonModal, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent],
+  imports: [
+    IonModal,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonIcon,
+    IonContent,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsSheetComponent {
   readonly auth = inject(AuthService);
   readonly connection = inject(ConnectionService);
   readonly party = inject(PartyService);
+  readonly i18n = inject(I18nService);
   private readonly settings = inject(SettingsService);
   private readonly setup = inject(PartySetupService);
   private readonly toast = inject(ToastService);
@@ -45,12 +62,29 @@ export class SettingsSheetComponent {
   readonly authLabel = computed(() => {
     switch (this.auth.status()) {
       case 'ready':
-        return 'Anonym angemeldet';
+        return this.i18n.t('auth.ready');
       case 'error':
-        return 'Nicht angemeldet';
+        return this.i18n.t('auth.error');
       default:
-        return 'Anmeldung läuft …';
+        return this.i18n.t('auth.connecting');
     }
+  });
+
+  readonly authError = computed(() => {
+    const error = this.auth.error();
+    if (!error) {
+      return null;
+    }
+
+    if (error.includes('Anonymous sign-ins are disabled')) {
+      return this.i18n.t('auth.error.anonymousDisabled');
+    }
+
+    if (error === 'auth.error.unknown') {
+      return this.i18n.t('auth.error.unknown');
+    }
+
+    return error;
   });
 
   constructor() {
@@ -69,6 +103,12 @@ export class SettingsSheetComponent {
     this.setup.openJoin();
   }
 
+  setLanguage(value: string): void {
+    if (value === 'de' || value === 'en') {
+      this.i18n.setLanguage(value as Language);
+    }
+  }
+
   async copyCode(): Promise<void> {
     const code = this.party.party()?.invite_code;
     if (!code) {
@@ -77,9 +117,9 @@ export class SettingsSheetComponent {
 
     try {
       await navigator.clipboard.writeText(code);
-      await this.toast.show('Einladungscode kopiert');
+      await this.toast.show(this.i18n.t('toast.codeCopied'));
     } catch {
-      await this.toast.show('Kopieren nicht möglich', 'danger');
+      await this.toast.show(this.i18n.t('toast.copyFailed'), 'danger');
     }
   }
 
@@ -90,12 +130,12 @@ export class SettingsSheetComponent {
     }
 
     const alert = await this.alert.create({
-      header: 'Gruppe verlassen?',
-      message: `Du verlässt „${party.name}“. Deine Charaktere bleiben in der Gruppe.`,
+      header: this.i18n.t('settings.leave.title'),
+      message: this.i18n.t('settings.leave.message', { name: party.name }),
       buttons: [
-        { text: 'Abbrechen', role: 'cancel' },
+        { text: this.i18n.t('common.cancel'), role: 'cancel' },
         {
-          text: 'Verlassen',
+          text: this.i18n.t('settings.leave.confirm'),
           role: 'destructive',
           handler: () => {
             void this.leave();
@@ -114,7 +154,7 @@ export class SettingsSheetComponent {
   private async leave(): Promise<void> {
     try {
       await this.party.leaveParty();
-      await this.toast.show('Gruppe verlassen');
+      await this.toast.show(this.i18n.t('toast.partyLeft'));
     } catch (error) {
       await this.toast.show(errorMessage(error), 'danger');
     }

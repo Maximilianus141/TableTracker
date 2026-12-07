@@ -10,7 +10,7 @@
       <ion-toolbar>
         <ion-title>{{ title() }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()" aria-label="Schließen" [disabled]="busy()">
+          <ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')" [disabled]="busy()">
             <ion-icon slot="icon-only" name="close-outline" aria-hidden="true"></ion-icon>
           </ion-button>
         </ion-buttons>
@@ -19,17 +19,17 @@
 
     <ion-content class="ion-padding">
       <ion-input
-        label="Name"
+        [label]="i18n.t('form.name')"
         labelPlacement="stacked"
-        placeholder="Aria"
+        [placeholder]="i18n.t('form.name.placeholder')"
         [value]="name()"
         (ionInput)="name.set($event.detail.value ?? '')"
       />
 
       <ion-input
-        label="Klasse"
+        [label]="i18n.t('form.class')"
         labelPlacement="stacked"
-        placeholder="Kriegerin"
+        [placeholder]="i18n.t('form.class.placeholder')"
         [value]="characterClass()"
         (ionInput)="characterClass.set($event.detail.value ?? '')"
       />
@@ -38,7 +38,7 @@
         <ion-input
           type="number"
           inputmode="numeric"
-          label="Stufe"
+          [label]="i18n.t('form.level')"
           labelPlacement="stacked"
           [value]="level()"
           (ionInput)="level.set($event.detail.value ?? '')"
@@ -46,9 +46,9 @@
         <ion-input
           type="number"
           inputmode="numeric"
-          label="RK"
+          [label]="i18n.t('form.ac')"
           labelPlacement="stacked"
-          placeholder="optional"
+          [placeholder]="i18n.t('form.ac.placeholder')"
           [value]="armorClass()"
           (ionInput)="armorClass.set($event.detail.value ?? '')"
         />
@@ -58,7 +58,7 @@
         <ion-input
           type="number"
           inputmode="numeric"
-          label="Max-HP"
+          [label]="i18n.t('form.maxHp')"
           labelPlacement="stacked"
           [value]="maxHp()"
           (ionInput)="maxHp.set($event.detail.value ?? '')"
@@ -66,7 +66,7 @@
         <ion-input
           type="number"
           inputmode="numeric"
-          label="Aktuelle HP"
+          [label]="i18n.t('form.currentHp')"
           labelPlacement="stacked"
           [value]="currentHp()"
           (ionInput)="currentHp.set($event.detail.value ?? '')"
@@ -76,16 +76,16 @@
       <ion-input
         type="number"
         inputmode="numeric"
-        label="Temporäre HP"
+        [label]="i18n.t('form.tempHp')"
         labelPlacement="stacked"
         [value]="tempHp()"
         (ionInput)="tempHp.set($event.detail.value ?? '')"
       />
 
       <ion-textarea
-        label="Notizen"
+        [label]="i18n.t('form.notes')"
         labelPlacement="stacked"
-        placeholder="Ausrüstung, Hintergrund, offene Quests …"
+        [placeholder]="i18n.t('form.notes.placeholder')"
         autoGrow="true"
         [value]="notes()"
         (ionInput)="notes.set($event.detail.value ?? '')"
@@ -96,7 +96,7 @@
       }
 
       <ion-button expand="block" [disabled]="busy()" (click)="submit()">
-        {{ busy() ? 'Bitte warten …' : isEdit() ? 'Speichern' : 'Charakter anlegen' }}
+        {{ busy() ? i18n.t('form.wait') : i18n.t(isEdit() ? 'form.save' : 'form.create.action') }}
       </ion-button>
     </ion-content>
   </ng-template>

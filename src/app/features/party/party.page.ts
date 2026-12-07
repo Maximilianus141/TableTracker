@@ -3,6 +3,7 @@ import { IonButton, IonContent, IonIcon, IonNote, IonSpinner } from '@ionic/angu
 import { addIcons } from 'ionicons';
 import { addOutline, copyOutline, refreshOutline } from 'ionicons/icons';
 
+import { I18nService } from '../../core/i18n/i18n.service';
 import { ToastService } from '../../core/ui/toast.service';
 import { AppHeaderComponent } from '../../shared/ui/app-header/app-header.component';
 import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state.component';
@@ -34,6 +35,7 @@ export class PartyPage {
   readonly setup = inject(PartySetupService);
   readonly detail = inject(CharacterDetailService);
   readonly form = inject(CharacterFormService);
+  readonly i18n = inject(I18nService);
   private readonly toast = inject(ToastService);
 
   constructor() {
@@ -52,9 +54,9 @@ export class PartyPage {
 
     try {
       await navigator.clipboard.writeText(code);
-      await this.toast.show('Einladungscode kopiert');
+      await this.toast.show(this.i18n.t('toast.codeCopied'));
     } catch {
-      await this.toast.show('Kopieren nicht möglich', 'danger');
+      await this.toast.show(this.i18n.t('toast.copyFailed'), 'danger');
     }
   }
 }

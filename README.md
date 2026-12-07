@@ -27,7 +27,8 @@ bei Verbindung automatisch nachgesendet. Sync-Status und letzter Sync-Zeitpunkt
 stehen in den Einstellungen; Reconnect und Offline-Neustart sind getestet.
 
 M5 — Geräteschnittstellen: Capacitor Network (Status + Sync-Trigger), Preferences
-(Cache, Queue, Theme), Local Notifications (Low-HP-Warnung) und ein manueller
+(Cache, Queue, Theme), Local Notifications (Todesmeldung, wenn jemand in der
+Party auf 0 HP fällt) und ein manueller
 Dark/Light-Modus. Die Kamera für Charakterporträts ist noch offen.
 
 ## Stack

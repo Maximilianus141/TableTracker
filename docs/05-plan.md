@@ -84,7 +84,7 @@ alle drei Änderungen auf dem Server bestätigt.
 
 - [x] Network: Status + Sync-Trigger.
 - [x] Preferences: Cache + Queue + Theme.
-- [x] Local Notifications: Low-HP-Warnung.
+- [x] Local Notifications: Todesmeldung, wenn jemand in der Party auf 0 HP fällt.
 - [ ] Camera: Porträt (optional; Storage-Entscheidung).
 
 **Akzeptanz:** Mindestens drei Schnittstellen funktionieren auf Android.
@@ -181,7 +181,7 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 | T08 | RLS-Isolation | Fremde Party nicht les-/schreibbar |
 | T09 | Offline | Lesen/Bearbeiten offline; Sync nach Reconnect |
 | T10 | Realtime/Polling | Zweites Gerät sieht Änderung; Fallback greift |
-| T11 | Notification | Low-HP-Warnung erscheint |
+| T11 | Notification | Todesmeldung erscheint, wenn ein Charakter auf 0 HP fällt |
 | T12 | Kamera | Porträt aufnehmen/anzeigen (falls umgesetzt) |
 | T13 | Theming | Dark/Light bleibt nach Neustart; Icon/Splash |
 | T14 | Würfel | `1d20+3` korrekt; Historie; ungültig → Fehler |

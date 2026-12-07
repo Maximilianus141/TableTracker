@@ -31,7 +31,7 @@ export const de = {
   'settings.appearance': 'Darstellung',
   'settings.darkMode': 'Dunkles Design',
   'settings.notifications': 'Benachrichtigungen',
-  'settings.notifications.hp': 'HP-Warnung',
+  'settings.notifications.death': 'Todesmeldung',
   'settings.notifications.test': 'Test-Benachrichtigung',
   'settings.notifications.denied': 'Benachrichtigungen sind nicht erlaubt.',
   'settings.notifications.unsupported': 'Benachrichtigungen gibt es nur in der Android-App.',
@@ -244,8 +244,8 @@ export const de = {
   'dice.error.invalid': 'Ungültiger Ausdruck. Beispiel: 1d20+3.',
   'dice.error.save': 'Wurf nicht im Verlauf gespeichert.',
 
-  'notifications.lowHp.title': 'Tiefe HP',
-  'notifications.lowHp.body': '{name} hat nur noch {hp} von {max} HP.',
+  'notifications.characterDied.title': 'Charakter gefallen',
+  'notifications.characterDied.body': '{name} ist gefallen.',
   'notifications.test.title': 'TableTrack',
   'notifications.test.body': 'Benachrichtigungen funktionieren.',
 } as const;
@@ -285,7 +285,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.appearance': 'Appearance',
   'settings.darkMode': 'Dark mode',
   'settings.notifications': 'Notifications',
-  'settings.notifications.hp': 'HP warning',
+  'settings.notifications.death': 'Death notification',
   'settings.notifications.test': 'Test notification',
   'settings.notifications.denied': 'Notifications are not allowed.',
   'settings.notifications.unsupported': 'Notifications are only available in the Android app.',
@@ -498,8 +498,8 @@ export const en: Record<TranslationKey, string> = {
   'dice.error.invalid': 'Invalid expression. Example: 1d20+3.',
   'dice.error.save': 'Roll not saved to history.',
 
-  'notifications.lowHp.title': 'Low HP',
-  'notifications.lowHp.body': '{name} has only {hp} of {max} HP left.',
+  'notifications.characterDied.title': 'Character down',
+  'notifications.characterDied.body': '{name} has fallen.',
   'notifications.test.title': 'TableTrack',
   'notifications.test.body': 'Notifications are working.',
 };

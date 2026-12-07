@@ -24,7 +24,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 |---|---|---|---|
 | DI-01 | Verbindungseigenschaften | `@capacitor/network` | Online-/Offline-Status, Sync auslösen |
 | DI-02 | Lokale Speicherung / Offline | `@capacitor/preferences` | Cache und Sync-Queue |
-| DI-03 | Benachrichtigungen | `@capacitor/local-notifications` | Warnung bei tiefen HP |
+| DI-03 | Benachrichtigungen | `@capacitor/local-notifications` | Todesmeldung bei 0 HP |
 | DI-04 | Kamera | `@capacitor/camera` | Charakterporträt |
 
 ## 3. MoSCoW
@@ -47,7 +47,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 ### Should have
 
 - Würfelroller mit Modifikator und Historie.
-- Lokale Benachrichtigung bei tiefen HP.
+- Lokale Benachrichtigung, wenn ein Charakter der Party auf 0 HP fällt.
 - Sync-Status / Zeitpunkt der letzten Synchronisierung.
 - Charakterporträt per Kamera.
 - Oberfläche auf Deutsch/Englisch umschaltbar.
@@ -115,10 +115,11 @@ Historie sehen, damit Würfe nachvollziehbar bleiben.*
 
 ### US-07 · Benachrichtigung
 
-*Als Spieler möchte ich benachrichtigt werden, wenn meine HP kritisch tief sind,
-damit ich im Spiel rechtzeitig reagiere.*
+*Als Spieler möchte ich benachrichtigt werden, wenn ein Charakter meiner Party auf
+0 HP fällt, damit wir im Spiel reagieren können.*
 
-**Akzeptanz:** Lokale Notification beim Unterschreiten der Schwelle.
+**Akzeptanz:** Lokale Notification, wenn ein Party-Charakter von über 0 auf 0 HP
+fällt; genau eine Meldung pro Tod.
 
 ### US-08 · Darstellung
 

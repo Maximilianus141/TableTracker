@@ -3,7 +3,7 @@
 > Instructions for AI coding agents working in this repository.
 >
 > **Status: M5 implemented (device interfaces), awaiting acceptance.**
-> Network, Preferences, low-HP notifications and a persisted dark/light theme
+> Network, Preferences, death notifications and a persisted dark/light theme
 > are in place. Camera/portraits and final theming/deployment remain.
 
 ## 1. What this project is
@@ -51,7 +51,7 @@ the theme on a real Android device, and invite the lecturer.
 - Party create/join via invite code.
 - Character CRUD (name, class, level, HP, stats, notes).
 - Inventory CRUD with **custom items** (name, category, quantity, description).
-- HP quick controls and low-HP notification.
+- HP quick controls and death notification.
 - Dice roller with expression and history.
 - Live party state via Supabase Realtime, with polling fallback.
 - Offline-first: local read/write, queued writes, sync on reconnect.

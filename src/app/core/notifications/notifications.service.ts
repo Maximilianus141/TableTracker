@@ -28,10 +28,6 @@ export class NotificationsService {
     } catch {
       // Keep the default (enabled).
     }
-
-    if (this.enabled() && this.isSupported) {
-      await this.ensurePermission();
-    }
   }
 
   async setEnabled(enabled: boolean): Promise<boolean> {
@@ -54,21 +50,16 @@ export class NotificationsService {
       return;
     }
 
-    const threshold = Math.max(1, Math.ceil(current.max_hp * 0.25));
-    const wasLow = previous.current_hp <= threshold;
-    const isLow = current.current_hp <= threshold;
-
-    if (wasLow || !isLow) {
+    // Notify once when a character crosses from alive into 0 HP.
+    if (previous.current_hp <= 0 || current.current_hp > 0) {
       return;
     }
 
     await this.notify(
       this.hash(current.id),
-      this.i18n.t('notifications.lowHp.title'),
-      this.i18n.t('notifications.lowHp.body', {
+      this.i18n.t('notifications.characterDied.title'),
+      this.i18n.t('notifications.characterDied.body', {
         name: current.name,
-        hp: current.current_hp,
-        max: current.max_hp,
       }),
     );
   }
@@ -95,7 +86,7 @@ export class NotificationsService {
       if (!this.channelReady) {
         await LocalNotifications.createChannel({
           id: CHANNEL_ID,
-          name: 'HP warnings',
+          name: 'TableTrack',
           importance: 4,
           vibration: true,
         });

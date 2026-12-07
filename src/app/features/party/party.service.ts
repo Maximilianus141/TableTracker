@@ -241,10 +241,6 @@ export class PartyService {
   }
 
   private notifyHpChange(previous: Character | null, current: Character): void {
-    if (current.owner_id !== this.currentUserId()) {
-      return;
-    }
-
     void this.notifications.handleCharacterChange(previous, current);
   }
 

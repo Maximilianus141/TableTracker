@@ -141,10 +141,10 @@ export class SwipeTabsDirective {
     }
 
     await this.router.navigateByUrl(`/tabs/${nextPath}`);
-    this.animate(direction);
+    this.animate(nextPath, direction);
   }
 
-  private animate(direction: 1 | -1): void {
+  private animate(path: string, direction: 1 | -1): void {
     if (typeof document === 'undefined') {
       return;
     }
@@ -153,18 +153,24 @@ export class SwipeTabsDirective {
       return;
     }
 
-    const page = document.querySelector('ion-router-outlet > .ion-page:not(.ion-page-hidden)');
+    const page = document.querySelector(`ion-tabs ion-router-outlet > app-${path}-page`);
 
     if (!(page instanceof HTMLElement) || typeof page.animate !== 'function') {
       return;
     }
 
-    page.animate(
-      [
-        { transform: `translateX(${direction * 28}px)`, opacity: 0.5 },
-        { transform: 'translateX(0)', opacity: 1 },
-      ],
-      { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
-    );
+    // Ionic marks the entering page invisible for one frame. Start after that
+    // so the small slide-in is actually visible.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        page.animate(
+          [
+            { transform: `translateX(${direction * 18}px)`, opacity: 0.65 },
+            { transform: 'translateX(0)', opacity: 1 },
+          ],
+          { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        );
+      });
+    });
   }
 }

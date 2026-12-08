@@ -41,6 +41,33 @@ test('swipes between tabs', async ({ page }) => {
   await expect(page).toHaveURL(/\/tabs\/party$/);
 });
 
+test('animates the tab page but not the tab bar', async ({ page }) => {
+  await page.addInitScript(() => {
+    const targets: string[] = [];
+    (window as unknown as { __animationTargets: string[] }).__animationTargets = targets;
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (...args: Parameters<Element['animate']>) {
+      targets.push(this.tagName);
+      return original.apply(this, args);
+    };
+  });
+
+  await page.goto('/tabs/party');
+  await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+
+  await page.mouse.move(320, 300);
+  await page.mouse.down();
+  await page.mouse.move(80, 300, { steps: 12 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/tabs\/character$/);
+
+  await page.waitForFunction(() =>
+    (window as unknown as { __animationTargets: string[] }).__animationTargets.includes('APP-CHARACTER-PAGE'),
+  );
+  const targets = await page.evaluate(() => (window as unknown as { __animationTargets: string[] }).__animationTargets);
+  expect(targets).not.toContain('APP-TABS');
+});
+
 test('swipes between tabs with touch', async ({ page, context }) => {
   await page.goto('/tabs/party');
   await expect(page.getByText('Noch keine Gruppe')).toBeVisible();

@@ -134,7 +134,7 @@ Beschreibung, Setup/Secrets, Testübersicht und KI-Deklaration. Die
 mit Sprechleitfaden in [`07-presentation.md`](07-presentation.md). Echte
 Screenshots liegen in `docs/assets/screens/`.
 
-Frischer Klon von Commit `c664bf7`: `npm ci`, Lint, 44 Unit-Tests, 8 E2E-Tests,
+Frischer Klon von Commit `ad75e59`: `npm ci`, Lint, 44 Unit-Tests, 8 E2E-Tests,
 Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
 `../maximilian-kenner-m335.zip` (ca. 52 MB) enthält den Klon, die APK, die
 Dokumentation, den PWA-Build und die ursprünglichen Storyboard-Dateien. Die

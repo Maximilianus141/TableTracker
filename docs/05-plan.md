@@ -156,8 +156,9 @@ dem Gerät gecacht.
   service_role/Admin. Umgesetzt in `20261210130000_icon_store.sql`.
 - [x] Zusatz-Icons in einen Supabase-Storage-Bucket (`item-icons`, public read)
   auslagern; Dateinamen/IDs kompatibel zu `item-icons.generated.ts` halten,
-  damit bestehende Items ihr Icon behalten. Zwei Packs mit 35 Icons
-  (`legacy-runes`, `legacy-weapons-extra`) sind geseedet.
+  damit bestehende Items ihr Icon behalten. 17 kuratierte Packs mit 1.264 Icons
+  sind geseedet (u. a. Runen, Waffen, Schwerter, Werkzeug, Bücher, Edelsteine,
+  Schätze, Ringe); massenhafte Ring-/Trank-Farbvarianten wurden reduziert.
 - [x] Client-Sync: Pack-Metadaten (Version/`updated_at`) beim Öffnen des Pickers
   abrufen und Bilder erst on demand laden (`IconStoreService`).
 - [x] Geräte-Cache: Bilder via Capacitor Filesystem (Cache) speichern, auf Web
@@ -179,13 +180,16 @@ Supabase, werden beim ersten Öffnen geladen und auf dem Gerät gecacht;
 offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 
 **Umsetzung:** Die 106 gebündelten Icons bleiben das Offline-Basis-Pack. Die
-zwei Remote-Packs werden beim ersten Öffnen von „Weitere Icons ansehen“ geladen
-und pro Icon im Geräte-Cache abgelegt (Capacitor Filesystem auf Android, Cache
-API im Browser). Die Metadaten kommen aus `item_icon_packs`/`item_icons` und
-liegen zusätzlich in Preferences. Ein Versionswechsel eines Packs invalidiert
-den Bild-Cache. Verifiziert wurde der Ablauf im Browser (online, Cache-Write,
-Offline-Neustart) und per Unit-/Lint-/Build-Lauf; das Android-Paket enthält
-weiterhin nur das Basis-Pack.
+17 Remote-Packs mit 1.264 Icons werden über eine Pack-Liste ausgewählt; jeweils
+nur das gewählte Pack wird geladen (60 Icons sichtbar, „Mehr anzeigen“ für den
+Rest) und pro Icon im Geräte-Cache abgelegt (Capacitor Filesystem auf Android,
+Cache API im Browser). Die Metadaten kommen aus `item_icon_packs`/`item_icons`
+und liegen zusätzlich in Preferences; die Client-Abfrage paginiert über die
+Supabase-1000er-Grenze. 80 Remote-Icons, die bereits im Basis-Pack vorhanden
+sind, werden im Picker nicht doppelt angezeigt. Ein Versionswechsel eines Packs
+invalidiert den Bild-Cache. Verifiziert wurde der Ablauf im Browser (online,
+Pack-Wechsel, Suche, „Mehr anzeigen“, Cache-Write, Offline-Zugriff) und per
+Unit-/Lint-/Build-Lauf; das Android-Paket enthält weiterhin nur das Basis-Pack.
 
 **Hinweis:** Could-have — erst nach M5/M6 umsetzen, wenn Must-haves stehen.
 

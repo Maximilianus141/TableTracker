@@ -44,9 +44,10 @@ Screenshots, 5-Minuten-Präsentation und Abgabe-Checkliste. Einstieg:
 [`docs/06-submission.md`](docs/06-submission.md).
 
 M8 — Icon-Store: Die 106 gebündelten Icons bleiben das Offline-Basis-Pack.
-Über „Weitere Icons ansehen“ lassen sich zusätzliche Packs aus Supabase Storage
-nachladen (aktuell 35 Icons in zwei Packs), nach Suche/Pack/Gruppe filtern und
-auf dem Gerät cachen (Capacitor Filesystem bzw. Cache API). Credits:
+Über „Weitere Icons ansehen“ lassen sich 17 zusätzliche Packs aus Supabase
+Storage nachladen (1.264 kuratierte Icons, davon 1.184 zusätzlich zum Basis-Pack),
+pro Pack seitenweise anzeigen, nach Suche/Gruppe filtern und auf dem Gerät cachen
+(Capacitor Filesystem bzw. Cache API). Credits:
 [`supabase/seed/item-icons/CREDITS.md`](supabase/seed/item-icons/CREDITS.md).
 
 ## Stack

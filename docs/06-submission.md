@@ -161,10 +161,12 @@ Owner die Gruppe, geht die Leitung an ein verbleibendes Mitglied über.
 
 Vier Spalten mit Gegenstands-Slots, Kategorie-Filter, Detailpanel und
 Icon-Picker. 106 Icons aus 15 Gruppen liegen als Basis-Pack offline in der App.
-Über **„Weitere Icons ansehen“** lassen sich zusätzliche Packs aus Supabase
-Storage nachladen (aktuell 35 Icons in zwei Packs, z. B. Runen und weitere
-Waffen). Der Picker filtert nach Suche, Pack und Gruppe; geladene Bilder werden
-auf dem Gerät gecacht und bleiben offline verfügbar. Credits:
+Über **„Weitere Icons ansehen“** lassen sich 17 zusätzliche Packs aus Supabase
+Storage nachladen (1.264 kuratierte Icons, davon 1.184 zusätzlich zum Basis-Pack).
+Der Picker lädt jeweils nur das gewählte Pack, zeigt zunächst 60 Icons pro Pack
+und lädt weitere per „Mehr anzeigen“ nach; Suche und Gruppenfilter grenzen die
+Auswahl ein. Geladene Bilder werden auf dem Gerät gecacht und bleiben offline
+verfügbar. Credits:
 [`../src/assets/item-icons/CREDITS.md`](../src/assets/item-icons/CREDITS.md) und
 [`../supabase/seed/item-icons/CREDITS.md`](../supabase/seed/item-icons/CREDITS.md).
 
@@ -358,8 +360,9 @@ Tab-Bar animiert wird.
   fremden Charakter, Verlassen überträgt die Leitung, letztes Mitglied löscht
   die Gruppe.
 - Todesmeldung erscheint auf dem Android-Gerät inklusive Berechtigungsdialog.
-- Icon-Store im Browser geprüft: Remote-Pack laden, Icon wählen, Item speichern,
-  Cache-Write und Offline-Zugriff auf das geladene Icon.
+- Icon-Store im Browser geprüft: 17 Packs sichtbar, Pack-Wechsel, Suche,
+  „Mehr anzeigen“, Icon wählen, Item speichern, Cache-Write und Offline-Zugriff
+  auf das geladene Icon.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
 - APK auf dem eigenen Android-Gerät installiert und getestet.
 

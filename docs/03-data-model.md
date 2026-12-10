@@ -122,9 +122,10 @@ oder aus `item_icons` (Remote-Pack) gespeichert. Die Migration
 
 Beide Tabellen sind für authentifizierte Nutzer lesbar; Schreibzugriffe sind auf
 `service_role`/Admin beschränkt. Die Bilder liegen im öffentlich lesbaren
-Storage-Bucket `item-icons`. Der Client lädt Metadaten und Bilder erst beim
-Öffnen des erweiterten Pickers und cached sie lokal (Preferences + Filesystem
-bzw. Cache API).
+Storage-Bucket `item-icons`. Aktuell sind 17 kuratierte Packs mit 1.264 Icons
+geseedet. Der Client lädt die Metadaten beim Öffnen des erweiterten Pickers
+(paginiert über die Supabase-1000er-Grenze), Bilder erst für das ausgewählte
+Pack und cached sie lokal (Preferences + Filesystem bzw. Cache API).
 
 ### `dice_rolls` (Should)
 

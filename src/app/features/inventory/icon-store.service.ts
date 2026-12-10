@@ -93,21 +93,12 @@ export class IconStoreService {
         return;
       }
 
-      const [packsResult, iconsResult] = await Promise.all([
-        this.supabase.from('item_icon_packs').select('*').order('sort_order'),
-        this.supabase.from('item_icons').select('*').order('sort_order'),
+      const [packs, icons] = await Promise.all([
+        this.fetchAll<RemoteIconPack>('item_icon_packs', ['sort_order']),
+        this.fetchAll<RemoteItemIcon>('item_icons', ['pack_id', 'sort_order']),
       ]);
 
-      if (packsResult.error) {
-        throw packsResult.error;
-      }
-      if (iconsResult.error) {
-        throw iconsResult.error;
-      }
-
       const previousMeta = await this.readMeta();
-      const packs = (packsResult.data ?? []) as RemoteIconPack[];
-      const icons = (iconsResult.data ?? []) as RemoteItemIcon[];
 
       if (previousMeta && this.versionsChanged(previousMeta.packs, packs)) {
         await this.clearCache();
@@ -176,6 +167,31 @@ export class IconStoreService {
     } finally {
       this.pending.delete(icon.id);
     }
+  }
+
+  private async fetchAll<T>(table: string, order: string[]): Promise<T[]> {
+    const pageSize = 1000;
+    const rows: T[] = [];
+
+    for (let from = 0; ; from += pageSize) {
+      let query = this.supabase.from(table).select('*');
+      for (const column of order) {
+        query = query.order(column);
+      }
+
+      const { data, error } = await query.range(from, from + pageSize - 1);
+      if (error) {
+        throw error;
+      }
+
+      const page = (data ?? []) as T[];
+      rows.push(...page);
+      if (page.length < pageSize) {
+        break;
+      }
+    }
+
+    return rows;
   }
 
   private async loadIcon(icon: RemoteItemIcon): Promise<void> {

@@ -62,6 +62,9 @@ export class InventoryFormComponent {
 
   readonly categories = INVENTORY_CATEGORIES;
   readonly iconGroups = ITEM_ICON_GROUPS;
+  private readonly baseIconLabels = new Set(
+    this.iconGroups.flatMap((group) => group.icons.map((icon) => icon.label.trim().toLowerCase())),
+  );
   readonly isOpen = computed(() => this.form.mode() !== null);
   readonly isEdit = computed(() => this.form.mode() === 'edit');
   readonly title = computed(() => this.i18n.t(this.isEdit() ? 'item.edit.title' : 'item.create.title'));
@@ -77,16 +80,19 @@ export class InventoryFormComponent {
   readonly error = signal<string | null>(null);
 
   readonly iconSearch = signal('');
-  readonly iconPackFilter = signal('all');
   readonly iconGroupFilter = signal('all');
   readonly downloadedOnly = signal(false);
   readonly remoteOpen = signal(false);
   readonly remoteBusy = signal(false);
+  readonly activePack = signal<string | null>(null);
+  readonly iconLimit = signal(60);
 
-  readonly packOptions = computed(() => [
-    { id: 'base', label: this.i18n.t('item.iconPackBase') },
-    ...this.iconStore.packs().map((pack) => ({ id: pack.id, label: pack.label })),
-  ]);
+  readonly packCatalog = computed(() =>
+    this.iconStore.packs().map((pack) => ({
+      ...pack,
+      count: this.iconStore.iconsForPack(pack.id).filter((icon) => this.isRemoteVisible(icon)).length,
+    })),
+  );
 
   readonly groupOptions = computed(() => {
     const ids = new Set<string>(this.iconGroups.map((group) => group.id));
@@ -97,41 +103,56 @@ export class InventoryFormComponent {
     return [...ids].sort((left, right) => left.localeCompare(right)).map((id) => ({ id, label: this.groupLabel(id) }));
   });
 
-  readonly localGroups = computed(() => {
-    const pack = this.iconPackFilter();
-    if (pack !== 'all' && pack !== 'base') {
-      return [];
-    }
-
-    return this.iconGroups
+  readonly localGroups = computed(() =>
+    this.iconGroups
       .filter((group) => this.iconGroupFilter() === 'all' || group.id === this.iconGroupFilter())
       .map((group) => ({
         id: group.id,
         icons: group.icons.filter((icon) => this.matches(icon.label, group.id)),
       }))
-      .filter((group) => group.icons.length > 0);
-  });
+      .filter((group) => group.icons.length > 0),
+  );
 
-  readonly remotePacks = computed(() => {
-    if (!this.remoteOpen()) {
-      return [];
+  readonly remotePack = computed(() => {
+    const packId = this.activePack();
+    if (!this.remoteOpen() || !packId) {
+      return null;
     }
 
-    const packFilter = this.iconPackFilter();
-    const groupFilter = this.iconGroupFilter();
+    const pack = this.iconStore.packs().find((entry) => entry.id === packId);
+    if (!pack) {
+      return null;
+    }
 
-    return this.iconStore
-      .packs()
-      .filter((pack) => packFilter === 'all' || packFilter === pack.id)
-      .map((pack) => ({
-        pack,
-        groups: this.groupRemoteIcons(this.iconStore.iconsForPack(pack.id), groupFilter),
-      }))
-      .filter((entry) => entry.groups.length > 0);
+    const matching = this.iconStore
+      .iconsForPack(packId)
+      .filter(
+        (icon) =>
+          this.isRemoteVisible(icon) &&
+          (this.iconGroupFilter() === 'all' || icon.group_id === this.iconGroupFilter()) &&
+          (!this.downloadedOnly() || this.iconStore.isCached(icon.id)) &&
+          this.matches(icon.label, icon.group_id, icon.tags),
+      );
+    const shown = matching.slice(0, this.iconLimit());
+
+    return {
+      pack,
+      total: matching.length,
+      shown: shown.length,
+      groups: this.groupIcons(shown),
+    };
   });
 
   constructor() {
     addIcons({ closeOutline });
+
+    effect(() => {
+      this.activePack();
+      this.iconSearch();
+      this.iconGroupFilter();
+      this.downloadedOnly();
+      this.iconLimit.set(60);
+    });
 
     effect(() => {
       const mode = this.form.mode();
@@ -183,10 +204,10 @@ export class InventoryFormComponent {
 
   openPicker(): void {
     this.iconSearch.set('');
-    this.iconPackFilter.set('all');
     this.iconGroupFilter.set('all');
     this.downloadedOnly.set(false);
     this.remoteOpen.set(false);
+    this.activePack.set(null);
     this.pickerOpen.set(true);
     void this.iconStore.load(true);
   }
@@ -194,16 +215,44 @@ export class InventoryFormComponent {
   async openRemote(): Promise<void> {
     this.remoteOpen.set(true);
     this.remoteBusy.set(true);
+    let packId: string | null = null;
+
     try {
       await this.iconStore.load(true);
-      await Promise.all(this.iconStore.packs().map((pack) => this.iconStore.loadPack(pack.id)));
+      packId = this.activePack() ?? this.iconStore.packs()[0]?.id ?? null;
+      if (packId) {
+        this.activePack.set(packId);
+        await this.iconStore.loadPack(packId);
+      }
     } finally {
-      this.remoteBusy.set(false);
+      if (this.activePack() === packId) {
+        this.remoteBusy.set(false);
+      }
     }
+  }
+
+  async selectPack(packId: string): Promise<void> {
+    this.activePack.set(packId);
+    this.remoteBusy.set(true);
+    try {
+      await this.iconStore.loadPack(packId);
+    } finally {
+      if (this.activePack() === packId) {
+        this.remoteBusy.set(false);
+      }
+    }
+  }
+
+  showMore(): void {
+    this.iconLimit.update((limit) => limit + 60);
   }
 
   remoteSource(icon: RemoteItemIcon): string | null {
     return this.iconStore.sourceFor(icon.id);
+  }
+
+  private isRemoteVisible(icon: RemoteItemIcon): boolean {
+    return !this.baseIconLabels.has(icon.label.trim().toLowerCase());
   }
 
   private matches(label: string, group: string, tags: string[] = []): boolean {
@@ -215,20 +264,10 @@ export class InventoryFormComponent {
     return [label, group, ...tags].join(' ').toLowerCase().includes(query);
   }
 
-  private groupRemoteIcons(icons: RemoteItemIcon[], groupFilter: string): { id: string; icons: RemoteItemIcon[] }[] {
+  private groupIcons(icons: RemoteItemIcon[]): { id: string; icons: RemoteItemIcon[] }[] {
     const groups = new Map<string, RemoteItemIcon[]>();
 
     for (const icon of icons) {
-      if (groupFilter !== 'all' && icon.group_id !== groupFilter) {
-        continue;
-      }
-      if (this.downloadedOnly() && !this.iconStore.isCached(icon.id)) {
-        continue;
-      }
-      if (!this.matches(icon.label, icon.group_id, icon.tags)) {
-        continue;
-      }
-
       const group = groups.get(icon.group_id) ?? [];
       group.push(icon);
       groups.set(icon.group_id, group);

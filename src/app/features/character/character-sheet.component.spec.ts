@@ -36,6 +36,7 @@ describe('CharacterSheetComponent', () => {
     component = fixture.componentInstance;
     fixture.componentRef.setInput('character', character);
     fixture.componentRef.setInput('isSelf', true);
+    fixture.componentRef.setInput('canDelete', true);
     fixture.detectChanges();
   });
 
@@ -47,17 +48,18 @@ describe('CharacterSheetComponent', () => {
     expect(component.hpPercent()).toBe(50);
   });
 
-  it('should emit a transfer event from the actions', () => {
-    let transferred = false;
-    component.transfer.subscribe(() => {
-      transferred = true;
+  it('should emit a delete event from the actions', () => {
+    let removed = false;
+    component.remove.subscribe(() => {
+      removed = true;
     });
 
+    const deleteLabel = component.i18n.t('character.delete');
     const button = fixture.debugElement
       .queryAll(By.css('.sheet__actions ion-button'))
-      .find((element) => element.nativeElement.textContent.includes('Übertragen'));
+      .find((element) => element.nativeElement.textContent.includes(deleteLabel));
 
     button?.triggerEventHandler('click', null);
-    expect(transferred).toBe(true);
+    expect(removed).toBe(true);
   });
 });

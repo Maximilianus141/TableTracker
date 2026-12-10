@@ -33,7 +33,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 ### Must have
 
 - Party erstellen und über Invite-Code beitreten.
-- Charakter-CRUD inkl. Übertragung an ein anderes Mitglied.
+- Charakter-CRUD; die Party-Leitung darf jeden Charakter der Gruppe löschen.
 - HP: aktuell, maximal, temporär; Schnellbuttons ±1/±5 und Heilen.
 - Inventar-CRUD mit eigenen Gegenständen (Name, Kategorie, Menge, Beschreibung).
 - Live-Abgleich über Supabase Realtime mit Polling-Fallback.
@@ -137,15 +137,15 @@ selbst anlegen, damit ich improvisierte Loot-Items sofort erfassen kann.*
 **Akzeptanz:** „+“ im Inventar öffnet ein Formular; der neue Eintrag erscheint als
 Slot, wird ausgewählt und im Detailpanel angezeigt.
 
-### US-10 · Charakter übertragen
+### US-10 · Charaktere als Leitung löschen
 
-*Als Spieler möchte ich meinen Charakter an ein anderes Mitglied der Gruppe
-übergeben, damit die Gruppe ihn weiterführen kann, wenn ich aussteige.*
+*Als Party-Leitung möchte ich Charaktere von Mitgliedern löschen können, damit
+verwaiste oder nicht mehr gebrauchte Charaktere nicht in der Gruppe bleiben.*
 
-**Akzeptanz:** Der Besitzer wählt ein anderes Mitglied; Charakter und Inventar
-wechseln den Besitzer. Beim Verlassen der Gruppe werden alle eigenen Charaktere
-automatisch übertragen; beim Verlassen des Owners geht auch die Gruppenleitung
-über. Das letzte Mitglied löscht die Gruppe.
+**Akzeptanz:** Der Owner sieht in der Charakter-Detailansicht die Löschen-Aktion
+für jeden Charakter der Party und kann ihn inklusive Inventar entfernen.
+Verlässt ein Mitglied die Gruppe, bleiben seine Charaktere erhalten und können
+von der Leitung gelöscht werden.
 
 ## 5. Non-Functional Requirements
 

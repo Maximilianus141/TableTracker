@@ -8,9 +8,9 @@ Dies ist die ÜK-335-Projektarbeit von Maximilian Kenner.
 ## Status
 
 M1 — Party und Charaktere: Gruppe erstellen/beitreten, Charaktere anlegen,
-bearbeiten, löschen und an andere Mitglieder übertragen, HP-Steuerung
-(±1/±5/Heilen), Temp-HP und RLS-Isolation. Beim Verlassen werden Charaktere
-automatisch übergeben; beim Owner geht auch die Gruppenleitung über.
+bearbeiten und löschen, HP-Steuerung (±1/±5/Heilen), Temp-HP und RLS-Isolation.
+Die Party-Leitung kann jeden Charakter löschen; beim Verlassen bleibt die
+Leitung erhalten bzw. geht an ein anderes Mitglied über.
 Neue Mitglieder und Charakteränderungen erscheinen live (Supabase Realtime, mit
 Polling-Fallback). Zwischen den vier Tabs lässt sich wischen; die Tab-Bar bleibt
 synchron. Die Oberfläche ist auf Deutsch und Englisch umschaltbar.

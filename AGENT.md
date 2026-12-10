@@ -51,7 +51,7 @@ optional/open.
 
 - Party create/join via invite code.
 - Character CRUD (name, class, level, HP, stats, notes).
-- Character ownership transfer and automatic handover on leaving a party.
+- Party owner may delete any character in the party.
 - Inventory CRUD with **custom items** (name, category, quantity, description).
 - HP quick controls and death notification.
 - Dice roller with expression and history.

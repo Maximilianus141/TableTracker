@@ -1,8 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 
 import type { Character, CharacterInput } from '../../core/models';
-import { NetworkService } from '../../core/network/network.service';
-import { SupabaseService } from '../../core/supabase/supabase.service';
 import { SyncService } from '../../core/sync/sync.service';
 import { PartyService } from '../party/party.service';
 
@@ -14,8 +12,6 @@ import { PartyService } from '../party/party.service';
 export class CharacterService {
   private readonly party = inject(PartyService);
   private readonly sync = inject(SyncService);
-  private readonly network = inject(NetworkService);
-  private readonly supabase = inject(SupabaseService).client;
   private writeChain: Promise<void> = Promise.resolve();
 
   async create(input: CharacterInput): Promise<Character> {
@@ -114,23 +110,6 @@ export class CharacterService {
 
   async heal(id: string): Promise<void> {
     await this.update(id, { current_hp: this.find(id)?.max_hp ?? 0 });
-  }
-
-  async transfer(id: string, newOwnerId: string): Promise<void> {
-    if (!this.network.connected()) {
-      throw new Error('errors.offlineAction');
-    }
-
-    const { error } = await this.supabase.rpc('transfer_character', {
-      p_character: id,
-      p_new_owner: newOwnerId,
-    });
-
-    if (error) {
-      throw error;
-    }
-
-    await this.party.load(true);
   }
 
   private queueWrite(work: () => Promise<void>): Promise<void> {

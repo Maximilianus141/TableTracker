@@ -79,14 +79,6 @@ export function characterErrorMessage(error: unknown, t: Translator): string {
     return t('errors.characterName');
   }
 
-  if (message.includes('not character owner')) {
-    return t('errors.notCharacterOwner');
-  }
-
-  if (message.includes('new owner not a party member') || message.includes('invalid transfer target')) {
-    return t('errors.transferTarget');
-  }
-
   if (message === 'errors.noParty') {
     return t('errors.noParty');
   }

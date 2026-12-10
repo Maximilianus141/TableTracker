@@ -47,7 +47,7 @@ Zahnrad im Header
 - Zustand und temporäre HP.
 - Links: Inventar (mit Anzahl) und Notizen.
 - Bearbeiten-Modus für Name, Klasse, Stufe, HP, RK, Notizen.
-- „Übertragen“ gibt den Charakter inkl. Inventar an ein anderes Mitglied.
+- Die Party-Leitung kann jeden Charakter der Gruppe löschen.
 - HP-Grenzen: 0 … Maximum; Heilen setzt nicht über das Maximum.
 
 ### 2.3 Inventar
@@ -85,8 +85,8 @@ Zahnrad im Header
 - Sprachumschaltung Deutsch/Englisch (persistiert).
 - Benachrichtigungen: Todesmeldung ein/aus + Test-Benachrichtigung.
 - Sync-Status und „Jetzt synchronisieren“.
-- „Party verlassen“ mit Bestätigung. Eigene Charaktere werden dabei an ein
-  verbleibendes Mitglied übertragen; beim Owner geht auch die Leitung über.
+- „Party verlassen“ mit Bestätigung. Eigene Charaktere bleiben in der Gruppe und
+  können von der Leitung gelöscht werden; beim Owner geht die Leitung über.
 - App-Version.
 
 ## 3. Add-Item-Flow

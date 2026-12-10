@@ -144,22 +144,22 @@ $$;
 RPCs, damit der Invite-Code nicht alle Partys offenlegt und Party + Membership
 atomar entstehen. Keine `service_role`-Keys im Client.
 
-### 4.1 Besitz und Verlassen der Gruppe
+### 4.1 Verlassen der Gruppe und Leitung
 
-Zwei `security definer`-RPCs kapseln Besitzwechsel und Mitgliedschaft:
+`leave_party(p_party)` kapselt das Verlassen als `security definer`-RPC:
 
-- `transfer_character(p_character, p_new_owner)` — nur der aktuelle Besitzer
-  darf übertragen; das Ziel muss Mitglied derselben Party sein.
-- `leave_party(p_party)` — entfernt die Mitgliedschaft und verteilt die
-  Charaktere des Gehenden an ein verbleibendes Mitglied. Verlässt der Owner die
-  Gruppe, geht die Gruppenleitung an das am längsten dabei seiende Mitglied über.
-  Ist der Gehende das letzte Mitglied, wird die Party inklusive Charakteren,
+- Die eigene Mitgliedschaft wird entfernt.
+- Verlässt der Owner die Gruppe, geht die Gruppenleitung an das am längsten
+  dabei seiende Mitglied über.
+- Charaktere werden **nicht** übertragen; sie bleiben in der Party. Die
+  Parteileitung darf jeden Charakter der Party löschen (zusätzliche
+  DELETE-Policy über `is_party_owner(party_id)`).
+- Ist der Gehende das letzte Mitglied, wird die Party inklusive Charakteren,
   Inventar und Würfen gelöscht.
 
-Die RPCs umgehen RLS kontrolliert auf der Serverseite; der Client kann
-`characters.owner_id` nicht direkt auf eine fremde Person setzen. `characters`
-und `parties` sind in der Realtime-Publication, damit verbleibende Geräte den
-Besitzerwechsel sofort sehen.
+Der Client kann `characters.owner_id` nicht auf eine fremde Person setzen;
+Eigentum wechselt nicht. `characters` und `parties` sind in der
+Realtime-Publication, damit verbleibende Geräte Änderungen sofort sehen.
 
 ## 5. Realtime und Polling
 

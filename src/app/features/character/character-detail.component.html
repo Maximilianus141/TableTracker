@@ -22,6 +22,7 @@
         <app-character-sheet
           [character]="character"
           [isSelf]="character.owner_id === party.currentUserId()"
+          [canDelete]="character.owner_id === party.currentUserId() || party.isOwner()"
           (edit)="edit(character)"
           (remove)="confirmDelete(character)"
         />

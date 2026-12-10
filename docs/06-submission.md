@@ -149,10 +149,9 @@ greift Polling.
 
 Eigene Charaktere mit HP-Panel, Rüstung, Temp-HP, Schnellbuttons (±1/±5),
 vollständigem Heilen sowie Bearbeiten/Löschen. HP bleibt zwischen 0 und Maximum.
-Über **Übertragen** kann der Besitzer den Charakter inklusive Inventar an ein
-anderes Mitglied geben. Beim Verlassen der Gruppe werden alle eigenen Charaktere
-automatisch übertragen; verlässt der Owner die Gruppe, geht die Leitung an ein
-verbleibendes Mitglied über.
+Die Party-Leitung kann in der Detailansicht **jeden** Charakter der Gruppe
+löschen. Beim Verlassen der Gruppe bleiben Charaktere in der Party; verlässt der
+Owner die Gruppe, geht die Leitung an ein verbleibendes Mitglied über.
 
 <img src="assets/screens/character.png" alt="Charakteransicht" width="320" />
 
@@ -345,9 +344,9 @@ Tab-Bar animiert wird.
 - Zwei Geräte sehen dieselbe HP-Änderung (Realtime + Polling).
 - Offline-Änderungen überstehen einen App-Neustart und synchronisieren nach
   Reconnect.
-- Besitzwechsel/Verlassen mit zwei Testnutzern per REST geprüft: manuelle
-  Übertragung, automatische Übertragung beim Verlassen, Owner-Wechsel und
-  Löschen der Gruppe durch das letzte Mitglied.
+- Besitz-/Löschrechte mit zwei Testnutzern per REST geprüft: Party-Owner löscht
+  fremden Charakter, Verlassen überträgt die Leitung, letztes Mitglied löscht
+  die Gruppe.
 - Todesmeldung erscheint auf dem Android-Gerät inklusive Berechtigungsdialog.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
 - APK auf dem eigenen Android-Gerät installiert und getestet.

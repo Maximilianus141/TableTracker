@@ -210,7 +210,7 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 | T14 | Würfel | `1d20+3` korrekt; Historie; ungültig → Fehler |
 | T15 | Icon-Store online | „Weitere Icons ansehen“ lädt Zusatz-Packs; Filter/Suche Grenzen ein |
 | T16 | Icon-Store offline | Gecachte Packs nutzbar; nicht gecachte Packs mit Hinweis, kein Crash |
-| T17 | Besitzwechsel | Charakter an Mitglied übertragen; Verlassen überträgt automatisch; letztes Mitglied löscht die Party |
+| T17 | Owner-Löschung | Party-Owner löscht fremden Charakter; Verlassen überträgt nur die Leitung; letztes Mitglied löscht die Party |
 
 ## 4. Entscheidungen
 

@@ -41,8 +41,8 @@
   <app-character-sheet
     [character]="character"
     [isSelf]="true"
+    [canDelete]="true"
     (edit)="form.openEdit(character)"
-    (transfer)="confirmTransfer(character)"
     (remove)="confirmDelete(character)"
   />
   } }

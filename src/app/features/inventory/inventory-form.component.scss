@@ -52,6 +52,10 @@ ion-toggle {
   font-size: 1.9rem;
 }
 
+.icon-field__preview app-item-icon {
+  --tt-icon-size: 30px;
+}
+
 .icon-field__control ion-button {
   margin: 0;
 }

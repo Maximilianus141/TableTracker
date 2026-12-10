@@ -149,32 +149,43 @@ Der aktuelle Icon-Satz bleibt als Basis-Pack offline in der App; alle weiteren
 Icons liegen in der Datenbank/Storage und werden nur bei Bedarf geladen und auf
 dem Gerät gecacht.
 
-- [ ] Supabase-Tabellen für den Icon-Katalog anlegen, z. B. `item_icon_packs`
+- [x] Supabase-Tabellen für den Icon-Katalog anlegen, z. B. `item_icon_packs`
   (`id`, `label`, `version`, `sort_order`, `is_default`) und `item_icons`
-  (`id`, `pack_id`, `group`, `label`, `tags`, `storage_path`, `credit`,
+  (`id`, `pack_id`, `group_id`, `label`, `tags`, `storage_path`, `credit`,
   `sort_order`); RLS: `select` für authentifizierte Nutzer, Schreiben nur
-  service_role/Admin.
-- [ ] Zusatz-Icons in einen Supabase-Storage-Bucket (`item-icons`, public read)
+  service_role/Admin. Umgesetzt in `20261210130000_icon_store.sql`.
+- [x] Zusatz-Icons in einen Supabase-Storage-Bucket (`item-icons`, public read)
   auslagern; Dateinamen/IDs kompatibel zu `item-icons.generated.ts` halten,
-  damit bestehende Items ihr Icon behalten.
-- [ ] Client-Sync: Pack-Metadaten (Version/`updated_at`) beim Öffnen des Pickers
-  abrufen und Bilder erst on demand laden.
-- [ ] Geräte-Cache: Bilder via Capacitor Filesystem (Cache/Data) speichern,
-  Pack-Versionen + letzter Sync in Preferences; Cache über Version
-  invalidieren und veraltete Dateien aufräumen.
-- [ ] Picker-UI: Button „Weitere Icons ansehen“ am Ende der Icon-Liste; öffnet
+  damit bestehende Items ihr Icon behalten. Zwei Packs mit 35 Icons
+  (`legacy-runes`, `legacy-weapons-extra`) sind geseedet.
+- [x] Client-Sync: Pack-Metadaten (Version/`updated_at`) beim Öffnen des Pickers
+  abrufen und Bilder erst on demand laden (`IconStoreService`).
+- [x] Geräte-Cache: Bilder via Capacitor Filesystem (Cache) speichern, auf Web
+  über die Cache API; Pack-Versionen + letzter Sync in Preferences; Cache über
+  Version invalidieren und veraltete Dateien aufräumen.
+- [x] Picker-UI: Button „Weitere Icons ansehen“ am Ende der Icon-Liste; öffnet
   die Zusatz-Packs, zeigt Ladezustand und lädt fehlende Packs nach.
-- [ ] Erweiterter Filter im Picker: Suche über Label/Tags, Filter nach Pack und
+- [x] Erweiterter Filter im Picker: Suche über Label/Tags, Filter nach Pack und
   Gruppe, optional „Nur heruntergeladene“; Kategorie-Vorschlag beibehalten.
-- [ ] Offline-Verhalten: gecachte Packs bleiben nutzbar; nicht gecachte Packs
-  sind ausgegraut mit Hinweis („Online verfügbar“), kein harter Fehler.
-- [ ] Doku/Testplan aktualisieren: Datenmodell, Credits/Lizenzen der Icon-Packs,
+- [x] Offline-Verhalten: gecachte Packs bleiben nutzbar; nicht gecachte Icons
+  sind ausgegraut, kein harter Fehler. Genutzte Item-Icons werden ebenfalls
+  automatisch nachgeladen und gecacht.
+- [x] Doku/Testplan aktualisieren: Datenmodell, Credits/Lizenzen der Icon-Packs,
   Bundle-Grösse vorher/nachher prüfen.
 
 **Akzeptanz:** Das App-Paket enthält nur das Basis-Pack; Zusatz-Icons kommen aus
 Supabase, werden beim ersten Öffnen geladen und auf dem Gerät gecacht;
 „Weitere Icons ansehen“ und der erweiterte Filter funktionieren online sowie
 offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
+
+**Umsetzung:** Die 106 gebündelten Icons bleiben das Offline-Basis-Pack. Die
+zwei Remote-Packs werden beim ersten Öffnen von „Weitere Icons ansehen“ geladen
+und pro Icon im Geräte-Cache abgelegt (Capacitor Filesystem auf Android, Cache
+API im Browser). Die Metadaten kommen aus `item_icon_packs`/`item_icons` und
+liegen zusätzlich in Preferences. Ein Versionswechsel eines Packs invalidiert
+den Bild-Cache. Verifiziert wurde der Ablauf im Browser (online, Cache-Write,
+Offline-Neustart) und per Unit-/Lint-/Build-Lauf; das Android-Paket enthält
+weiterhin nur das Basis-Pack.
 
 **Hinweis:** Could-have — erst nach M5/M6 umsetzen, wenn Must-haves stehen.
 

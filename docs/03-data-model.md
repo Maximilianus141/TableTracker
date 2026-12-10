@@ -1,6 +1,6 @@
 # 03 · Datenmodell
 
-**Status:** Umgesetzt (M0–M6)
+**Status:** Umgesetzt (M0–M8)
 **Datenbank:** Supabase Postgres
 **Auth:** anonyme Anmeldung (Entscheidung D01)
 
@@ -15,6 +15,8 @@ parties ──1:n── party_members ──n:1── profiles
    │
    ├──1:n── characters ──1:n── inventory_items
    └──1:n── dice_rolls
+
+item_icon_packs ──1:n── item_icons
 ```
 
 Eine Party ist der gemeinsame Spielstand. Charaktere gehören zu einer Party und
@@ -89,8 +91,40 @@ Unique: `(party_id, user_id)`.
 | `created_at` | `timestamptz` | Default `now()` |
 
 Das Icon ist optional. Ohne Auswahl bestimmt die Kategorie das Standard-Icon;
-mit Auswahl wird die ID aus `item-icons.generated.ts` gespeichert. Die Migration
+mit Auswahl wird die ID eines Eintrags aus `item-icons.generated.ts` (Basis-Pack)
+oder aus `item_icons` (Remote-Pack) gespeichert. Die Migration
 `20261207150000_inventory_icons.sql` ergänzt das Feld idempotent.
+
+### `item_icon_packs` (M8, Could)
+
+| Feld | Typ | Hinweis |
+|---|---|---|
+| `id` | `text` | PK, z. B. `legacy-runes` |
+| `label` | `text` | Anzeigename im Picker |
+| `version` | `int` | ≥ 1; Versionswechsel invalidiert den Geräte-Cache |
+| `sort_order` | `int` | Reihenfolge im Picker |
+| `is_default` | `boolean` | reserviert für künftige Standard-Packs |
+| `updated_at` | `timestamptz` | Default `now()` |
+
+### `item_icons` (M8, Could)
+
+| Feld | Typ | Hinweis |
+|---|---|---|
+| `id` | `text` | PK, z. B. `runes/viking_runes_ansuz` |
+| `pack_id` | `text` | FK → `item_icon_packs.id`, `on delete cascade` |
+| `group_id` | `text` | Gruppe im Picker, z. B. `runes` |
+| `label` | `text` | Such-/Anzeigename |
+| `tags` | `text[]` | zusätzliche Suchbegriffe |
+| `storage_path` | `text` | Pfad im Bucket `item-icons`, unique |
+| `credit` | `text` | Urheberrechtshinweis |
+| `sort_order` | `int` | Reihenfolge in der Gruppe |
+| `created_at` | `timestamptz` | Default `now()` |
+
+Beide Tabellen sind für authentifizierte Nutzer lesbar; Schreibzugriffe sind auf
+`service_role`/Admin beschränkt. Die Bilder liegen im öffentlich lesbaren
+Storage-Bucket `item-icons`. Der Client lädt Metadaten und Bilder erst beim
+Öffnen des erweiterten Pickers und cached sie lokal (Preferences + Filesystem
+bzw. Cache API).
 
 ### `dice_rolls` (Should)
 

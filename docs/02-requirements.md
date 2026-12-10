@@ -58,6 +58,8 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 - Zustände / Statuseffekte.
 - Session-Notizen und Ereignis-Log.
 - Mehrere Kampagnen pro Benutzer.
+- Zusätzliche Icon-Packs aus Supabase Storage, on demand geladen und auf dem
+  Gerät gecacht (umgesetzt als M8).
 
 ### Won't have (diese Iteration)
 
@@ -149,6 +151,17 @@ für jeden Charakter der Party und kann ihn inklusive Inventar entfernen.
 Verlässt ein Mitglied die Gruppe, bleiben seine Charaktere erhalten und können
 von der Leitung gelöscht werden.
 
+### US-11 · Zusätzliche Icon-Packs
+
+*Als Spieler möchte ich weitere Icons aus der App nachladen können, ohne eine
+neue App-Version zu installieren, damit ich mein Inventar vielfältiger gestalten
+kann.*
+
+**Akzeptanz:** „Weitere Icons ansehen“ lädt die Remote-Packs aus Supabase
+Storage, zeigt sie nach Pack und Gruppe filterbar an und cached die Bilder auf
+dem Gerät. Bereits geladene Icons bleiben offline verfügbar; nicht geladene
+Icons sind offline ausgegraut.
+
 ## 5. Non-Functional Requirements
 
 | ID | Bereich | Anforderung |
@@ -173,11 +186,11 @@ Zuverlässigkeit im Offline-Betrieb.
 | Modul-Anforderung | Umsetzung |
 |---|---|
 | Mindestens 4 Ansichten | Gruppe, Charakter, Inventar, Würfel + Einstellungen-Sheet |
-| Supabase-CRUD | `characters`, `inventory_items`, `parties`, `dice_rolls` |
-| Mindestens 3 Geräteschnittstellen | Network, Preferences, Notifications; Status Bar als vierte |
+| Supabase-CRUD | `characters`, `inventory_items`, `parties`, `dice_rolls`, Icon-Store |
+| Mindestens 3 Geräteschnittstellen | Network, Preferences, Filesystem, Notifications; Status Bar als weitere |
 | Theming | Design-Tokens, Icon, Splash, PWA-Manifest |
 | Manueller Dark Mode | Toggle in Einstellungen, persistiert |
-| 5+ User Stories | US-01 bis US-10 |
+| 5+ User Stories | US-01 bis US-11 |
 | Storyboard | [`04-screens-and-navigation.md`](04-screens-and-navigation.md), echte Screenshots + `../../Storyboard.html` |
 | Datenmodell | [`03-data-model.md`](03-data-model.md), [`03a-erm.md`](03a-erm.md) |
 | KI-Deklaration | [`06-submission.md`](06-submission.md#8-ki-deklaration) |

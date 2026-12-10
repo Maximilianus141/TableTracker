@@ -53,6 +53,7 @@ optional/open.
 - Character CRUD (name, class, level, HP, stats, notes).
 - Party owner may delete any character in the party.
 - Inventory CRUD with **custom items** (name, category, quantity, description).
+- Icon picker: 106 bundled icons plus remote packs from Supabase Storage, cached on device.
 - HP quick controls and death notification.
 - Dice roller with expression and history.
 - Live party state via Supabase Realtime, with polling fallback.

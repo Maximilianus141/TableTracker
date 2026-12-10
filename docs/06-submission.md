@@ -40,7 +40,7 @@ Stände. Sobald jemand offline ist, fehlen Informationen ganz.
 TableTrack bündelt den gemeinsamen Spielstand in einer mobilen App:
 
 - Charaktere mit HP, Rüstung, Stufe und Notizen
-- Inventar mit eigenen Gegenständen und auswählbaren Icons
+- Inventar mit eigenen Gegenständen, auswählbaren Icons und nachladbaren Icon-Packs
 - Würfelroller mit Ausdruck und gemeinsamer Historie
 - Party per Einladungscode, live über Supabase synchronisiert
 - Offline nutzbar, mit lokaler Warteschlange und Sync bei Reconnect
@@ -60,7 +60,8 @@ optionales Feature vorbereitet, aber nicht umgesetzt.
 ### 1.4 Umsetzungsstand
 
 Die Milestones M0–M6 sind umgesetzt, auf einem Android-Gerät getestet und
-dokumentiert. M7 fasst die Abgabe zusammen.
+dokumentiert. M7 fasst die Abgabe zusammen; M8 ergänzt den Icon-Store als
+Could-have.
 
 | Meilenstein | Inhalt | Status |
 |---|---|---|
@@ -72,6 +73,7 @@ dokumentiert. M7 fasst die Abgabe zusammen.
 | M5 | Network, Preferences, Notifications, Theme | erledigt |
 | M6 | Icon/Splash/PWA/APK, Dark/Light | erledigt |
 | M7 | Dokumentation, Präsentation, Abgabe | erledigt |
+| M8 | Remote-Icon-Packs, Geräte-Cache, erweiterter Picker | erledigt |
 
 ---
 
@@ -158,9 +160,13 @@ Owner die Gruppe, geht die Leitung an ein verbleibendes Mitglied über.
 ### 3.3 Inventar
 
 Vier Spalten mit Gegenstands-Slots, Kategorie-Filter, Detailpanel und
-Icon-Picker. 106 Icons aus 15 Gruppen stehen offline zur Verfügung; pro Item kann
-ein Icon gewählt werden. Die Credits liegen in
-[`../src/assets/item-icons/CREDITS.md`](../src/assets/item-icons/CREDITS.md).
+Icon-Picker. 106 Icons aus 15 Gruppen liegen als Basis-Pack offline in der App.
+Über **„Weitere Icons ansehen“** lassen sich zusätzliche Packs aus Supabase
+Storage nachladen (aktuell 35 Icons in zwei Packs, z. B. Runen und weitere
+Waffen). Der Picker filtert nach Suche, Pack und Gruppe; geladene Bilder werden
+auf dem Gerät gecacht und bleiben offline verfügbar. Credits:
+[`../src/assets/item-icons/CREDITS.md`](../src/assets/item-icons/CREDITS.md) und
+[`../supabase/seed/item-icons/CREDITS.md`](../supabase/seed/item-icons/CREDITS.md).
 
 <img src="assets/screens/inventory.png" alt="Inventar" width="320" />
 
@@ -218,6 +224,8 @@ grafische ERM in [`03a-erm.md`](03a-erm.md).
 | `characters` | Charakterbogen inkl. HP und `updated_at` |
 | `inventory_items` | Gegenstände inkl. `icon` und `equipped` |
 | `dice_rolls` | gemeinsame Wurf-Historie |
+| `item_icon_packs` | Metadaten der Remote-Icon-Packs inkl. Version |
+| `item_icons` | Icon-Katalog mit Gruppe, Tags und Storage-Pfad |
 
 Wichtige Regeln:
 
@@ -237,13 +245,14 @@ Wichtige Regeln:
 | Schnittstelle | Plugin | Einsatz |
 |---|---|---|
 | Netzwerk | `@capacitor/network` | Online-/Offline-Status, Sync-Trigger |
-| Lokale Speicherung | `@capacitor/preferences` | Cache, Queue, Theme, Sprache |
+| Lokale Speicherung | `@capacitor/preferences` | Cache, Queue, Theme, Sprache, Icon-Metadaten |
+| Dateien | `@capacitor/filesystem` | Bild-Cache der Remote-Icon-Packs |
 | Benachrichtigungen | `@capacitor/local-notifications` | Todesmeldung bei 0 HP |
 | Status Bar | `@capacitor/status-bar` | Lesbare Icons im Dark/Light-Modus |
 | Kamera | `@capacitor/camera` | optional, **nicht umgesetzt** |
 
 Damit sind die geforderten **drei** Geräteschnittstellen (Network, Preferences,
-Notifications) erfüllt; Status Bar kommt als vierte hinzu.
+Notifications) erfüllt; Filesystem und Status Bar kommen als weitere hinzu.
 
 ### 5.2 Offline-Flow
 
@@ -349,6 +358,8 @@ Tab-Bar animiert wird.
   fremden Charakter, Verlassen überträgt die Leitung, letztes Mitglied löscht
   die Gruppe.
 - Todesmeldung erscheint auf dem Android-Gerät inklusive Berechtigungsdialog.
+- Icon-Store im Browser geprüft: Remote-Pack laden, Icon wählen, Item speichern,
+  Cache-Write und Offline-Zugriff auf das geladene Icon.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
 - APK auf dem eigenen Android-Gerät installiert und getestet.
 

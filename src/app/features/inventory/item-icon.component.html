@@ -1,5 +1,5 @@
-@if (customIcon(); as custom) {
-  <img [src]="custom.src" alt="" />
+@if (displaySrc(); as src) {
+  <img [src]="src" alt="" />
 } @else if (categoryIcon().src) {
   <ion-icon [src]="categoryIcon().src" aria-hidden="true"></ion-icon>
 } @else {

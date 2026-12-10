@@ -43,6 +43,12 @@ M7 — Doku & Präsentation: Abschlussdokumentation, KI-Deklaration, echte
 Screenshots, 5-Minuten-Präsentation und Abgabe-Checkliste. Einstieg:
 [`docs/06-submission.md`](docs/06-submission.md).
 
+M8 — Icon-Store: Die 106 gebündelten Icons bleiben das Offline-Basis-Pack.
+Über „Weitere Icons ansehen“ lassen sich zusätzliche Packs aus Supabase Storage
+nachladen (aktuell 35 Icons in zwei Packs), nach Suche/Pack/Gruppe filtern und
+auf dem Gerät cachen (Capacitor Filesystem bzw. Cache API). Credits:
+[`supabase/seed/item-icons/CREDITS.md`](supabase/seed/item-icons/CREDITS.md).
+
 ## Stack
 
 - Ionic 9 + Angular 22 (Standalone Components, Signals)
@@ -154,7 +160,7 @@ src/app/
   features/   party, character, inventory, dice, settings
   shared/ui/  Header und Empty-State
   tabs/       Tab-Shell und Routing
-supabase/     Config und Migrationen
+supabase/     Config, Migrationen und Icon-Seed
 public/       Manifest, Service Worker, App-Icons
 scripts/      Env-, Icon-, Branding- und PWA-Skripte
 docs/         Produkt-, Requirements- und Designdokumente

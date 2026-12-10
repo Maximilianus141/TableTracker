@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { fastFoodOutline, flaskOutline, linkOutline, shieldOutline } from 'ionicons/icons';
 
 import type { InventoryCategory } from '../../core/models';
 
+import { IconStoreService } from './icon-store.service';
 import { findItemIcon } from './item-icons.generated';
 
 interface IconSource {
@@ -23,7 +24,14 @@ export class ItemIconComponent {
   readonly category = input.required<InventoryCategory>();
   readonly icon = input<string | null>(null);
 
+  private readonly iconStore = inject(IconStoreService);
+
   readonly customIcon = computed(() => findItemIcon(this.icon()));
+  readonly remoteSrc = computed(() => {
+    const id = this.icon();
+    return id && !findItemIcon(id) ? this.iconStore.sourceFor(id) : null;
+  });
+  readonly displaySrc = computed(() => this.customIcon()?.src ?? this.remoteSrc());
 
   readonly categoryIcon = computed<IconSource>(() => {
     switch (this.category()) {
@@ -44,5 +52,12 @@ export class ItemIconComponent {
 
   constructor() {
     addIcons({ shieldOutline, flaskOutline, linkOutline, fastFoodOutline });
+
+    effect(() => {
+      const id = this.icon();
+      if (id && !findItemIcon(id)) {
+        void this.iconStore.ensureById(id);
+      }
+    });
   }
 }

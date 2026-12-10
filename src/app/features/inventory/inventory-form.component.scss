@@ -87,6 +87,64 @@ ion-toggle {
   margin-top: 12px;
 }
 
+.icon-subgroup {
+  margin: 8px 0 5px;
+  color: var(--tt-muted);
+  font-family: var(--tt-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.icon-filters {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: 3px;
+  background: var(--tt-surface);
+}
+
+.icon-filters ion-input,
+.icon-filters ion-select {
+  margin-bottom: 8px;
+}
+
+.icon-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.icon-filter-row ion-select {
+  min-width: 0;
+}
+
+.icon-offline {
+  color: var(--tt-muted);
+  font-family: var(--tt-font-display);
+  font-size: 1.1rem;
+}
+
+.store-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0;
+  color: var(--tt-muted);
+  font-size: 0.85rem;
+}
+
+.store-note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: 3px;
+  color: var(--tt-muted);
+  font-size: 0.8rem;
+}
+
 .icon-group h3 {
   margin: 0 0 6px;
   color: var(--tt-gold);
@@ -116,6 +174,11 @@ ion-toggle {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.icon-option[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .error {

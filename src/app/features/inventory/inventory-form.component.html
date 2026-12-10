@@ -49,7 +49,7 @@
           <span class="icon-field__preview">
             <app-item-icon [category]="category()" [icon]="icon()" />
           </span>
-          <ion-button fill="outline" size="small" (click)="pickerOpen.set(true)">
+          <ion-button fill="outline" size="small" (click)="openPicker()">
             {{ i18n.t('item.iconChoose') }}
           </ion-button>
         </div>
@@ -106,12 +106,50 @@
         </ion-header>
 
         <ion-content class="ion-padding">
+          <div class="icon-filters">
+            <ion-input
+              [label]="i18n.t('item.iconSearch')"
+              labelPlacement="stacked"
+              [placeholder]="i18n.t('item.iconSearch.placeholder')"
+              [value]="iconSearch()"
+              (ionInput)="iconSearch.set($event.detail.value ?? '')"
+            />
+            <div class="icon-filter-row">
+              <ion-select
+                [label]="i18n.t('item.iconPack')"
+                labelPlacement="stacked"
+                interface="popover"
+                [value]="iconPackFilter()"
+                (ionChange)="iconPackFilter.set($event.detail.value)"
+              >
+                @for (option of packOptions(); track option.id) {
+                  <ion-select-option [value]="option.id">{{ option.label }}</ion-select-option>
+                }
+              </ion-select>
+              <ion-select
+                [label]="i18n.t('item.iconGroup')"
+                labelPlacement="stacked"
+                interface="popover"
+                [value]="iconGroupFilter()"
+                (ionChange)="iconGroupFilter.set($event.detail.value)"
+              >
+                <ion-select-option value="all">{{ i18n.t('item.iconGroupAll') }}</ion-select-option>
+                @for (option of groupOptions(); track option.id) {
+                  <ion-select-option [value]="option.id">{{ option.label }}</ion-select-option>
+                }
+              </ion-select>
+            </div>
+            <ion-toggle [checked]="downloadedOnly()" (ionChange)="downloadedOnly.set($event.detail.checked)">
+              {{ i18n.t('item.iconDownloadedOnly') }}
+            </ion-toggle>
+          </div>
+
           <button type="button" class="icon-default" [class.selected]="icon() === null" (click)="chooseIcon(null)">
             <app-item-icon [category]="category()" />
             <span>{{ i18n.t('item.iconDefault') }}</span>
           </button>
 
-          @for (group of iconGroups; track group.id) {
+          @for (group of localGroups(); track group.id) {
             <div class="icon-group">
               <h3>{{ groupLabel(group.id) }}</h3>
               <div class="icon-grid">
@@ -130,6 +168,61 @@
                 }
               </div>
             </div>
+          }
+
+          @if (!remoteOpen()) {
+            <ion-button expand="block" fill="outline" [disabled]="remoteBusy()" (click)="openRemote()">
+              @if (remoteBusy()) {
+                <ion-spinner name="crescent" slot="start"></ion-spinner>
+              }
+              {{ i18n.t(remoteBusy() ? 'item.iconStoreLoading' : 'item.iconStoreMore') }}
+            </ion-button>
+          }
+
+          @if (remoteOpen()) {
+            @if (!iconStore.online()) {
+              <p class="store-note">{{ i18n.t('item.iconStoreOfflineHint') }}</p>
+            }
+            @if (iconStore.loading() || remoteBusy()) {
+              <div class="store-state">
+                <ion-spinner name="crescent"></ion-spinner>
+                <span>{{ i18n.t('item.iconStoreLoading') }}</span>
+              </div>
+            } @else if (iconStore.error()) {
+              <p class="error">{{ i18n.t('item.iconStoreError') }}</p>
+              <ion-button expand="block" fill="outline" (click)="openRemote()">
+                {{ i18n.t('common.retry') }}
+              </ion-button>
+            } @else {
+              @for (entry of remotePacks(); track entry.pack.id) {
+                <div class="icon-group">
+                  <h3>{{ entry.pack.label }}</h3>
+                  @for (group of entry.groups; track group.id) {
+                    <h4 class="icon-subgroup">{{ groupLabel(group.id) }}</h4>
+                    <div class="icon-grid">
+                      @for (option of group.icons; track option.id) {
+                        <button
+                          type="button"
+                          class="icon-option"
+                          [class.selected]="icon() === option.id"
+                          [disabled]="!remoteSource(option)"
+                          [attr.data-icon-id]="option.id"
+                          [attr.aria-label]="option.label"
+                          [title]="option.label"
+                          (click)="chooseIcon(option.id)"
+                        >
+                          @if (remoteSource(option); as src) {
+                            <img [src]="src" alt="" loading="lazy" />
+                          } @else {
+                            <span class="icon-offline" aria-hidden="true">!</span>
+                          }
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            }
           }
         </ion-content>
       </ng-template>

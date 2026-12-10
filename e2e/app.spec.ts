@@ -27,6 +27,10 @@ test('switches the language to English', async ({ page }) => {
 test('swipes between tabs', async ({ page }) => {
   await page.goto('/tabs/party');
   await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+  await page
+    .locator('#tt-splash')
+    .waitFor({ state: 'detached', timeout: 8000 })
+    .catch(() => {});
 
   await page.mouse.move(320, 300);
   await page.mouse.down();
@@ -54,6 +58,10 @@ test('animates the tab page but not the tab bar', async ({ page }) => {
 
   await page.goto('/tabs/party');
   await expect(page.getByText('Noch keine Gruppe')).toBeVisible();
+  await page
+    .locator('#tt-splash')
+    .waitFor({ state: 'detached', timeout: 8000 })
+    .catch(() => {});
 
   await page.mouse.move(320, 300);
   await page.mouse.down();

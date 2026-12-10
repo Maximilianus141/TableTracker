@@ -1,0 +1,338 @@
+/**
+ * Builds the submission PDF from docs/06-submission.md and a handout PDF from
+ * docs/presentation.html. Run `npm run docs:pdf`.
+ */
+import { readFile } from 'node:fs/promises';
+import { extname, resolve } from 'node:path';
+import { chromium } from '@playwright/test';
+
+const docsDir = resolve('docs');
+
+function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function slug(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function inline(value) {
+  const code = [];
+  let text = value.replace(/`([^`]+)`/g, (_, content) => {
+    code.push(`<code>${escapeHtml(content)}</code>`);
+    return `\u0000${code.length - 1}\u0000`;
+  });
+
+  text = escapeHtml(text);
+  text = text.replace(
+    /!\[([^\]]*)\]\(([^)]+)\)/g,
+    (_, alt, src) => `<img src="${src}" alt="${alt}" />`,
+  );
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  text = text.replace(/\u0000(\d+)\u0000/g, (_, index) => code[Number(index)]);
+  return text;
+}
+
+function isBlockStart(line) {
+  return (
+    /^#{1,6}\s/.test(line) ||
+    /^```/.test(line) ||
+    /^---+$/.test(line) ||
+    /^>\s/.test(line) ||
+    /^[-*]\s/.test(line) ||
+    /^\d+\.\s/.test(line) ||
+    /^<img\b/.test(line) ||
+    isTableStart(line)
+  );
+}
+
+function isTableStart(line) {
+  return /^\|.+\|\s*$/.test(line);
+}
+
+function isTableDivider(line) {
+  return /^\|?[\s:|-]+\|?\s*$/.test(line) && /-/.test(line);
+}
+
+function splitRow(line) {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function markdownToHtml(markdown) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const output = [];
+  let index = 0;
+  let firstH1 = true;
+  let firstRule = true;
+
+  while (index < lines.length) {
+    const line = lines[index];
+
+    if (!line.trim()) {
+      index += 1;
+      continue;
+    }
+
+    if (line.startsWith('```')) {
+      const language = line.slice(3).trim();
+      const code = [];
+      index += 1;
+      while (index < lines.length && !lines[index].startsWith('```')) {
+        code.push(lines[index]);
+        index += 1;
+      }
+      index += 1;
+      output.push(
+        `<pre><code${language ? ` class="language-${language}"` : ''}>${escapeHtml(code.join('\n'))}</code></pre>`,
+      );
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      const level = heading[1].length;
+      const text = heading[2];
+      const className = level === 1 && firstH1 ? ' class="cover-title"' : '';
+      if (level === 1) firstH1 = false;
+      output.push(`<h${level} id="${slug(text)}"${className}>${inline(text)}</h${level}>`);
+      index += 1;
+      continue;
+    }
+
+    if (/^---+$/.test(line)) {
+      output.push(firstRule ? '<hr class="cover-break" />' : '<hr />');
+      firstRule = false;
+      index += 1;
+      continue;
+    }
+
+    if (line.startsWith('> ')) {
+      const quote = [];
+      while (index < lines.length && lines[index].startsWith('> ')) {
+        quote.push(lines[index].slice(2));
+        index += 1;
+      }
+      output.push(`<blockquote>${inline(quote.join(' '))}</blockquote>`);
+      continue;
+    }
+
+    if (isTableStart(line) && isTableDivider(lines[index + 1] ?? '')) {
+      const header = splitRow(line);
+      index += 2;
+      const rows = [];
+      while (index < lines.length && isTableStart(lines[index])) {
+        rows.push(splitRow(lines[index]));
+        index += 1;
+      }
+      output.push('<table><thead><tr>');
+      output.push(header.map((cell) => `<th>${inline(cell)}</th>`).join(''));
+      output.push('</tr></thead><tbody>');
+      for (const row of rows) {
+        output.push('<tr>');
+        output.push(row.map((cell) => `<td>${inline(cell)}</td>`).join(''));
+        output.push('</tr>');
+      }
+      output.push('</tbody></table>');
+      continue;
+    }
+
+    if (/^[-*]\s/.test(line)) {
+      const items = [];
+      while (index < lines.length && /^[-*]\s/.test(lines[index])) {
+        let item = lines[index].replace(/^[-*]\s+/, '');
+        index += 1;
+        const continuation = [];
+        while (
+          index < lines.length &&
+          lines[index].trim() &&
+          !/^[-*]\s/.test(lines[index]) &&
+          !/^\d+\.\s/.test(lines[index]) &&
+          !isBlockStart(lines[index])
+        ) {
+          continuation.push(lines[index].trim());
+          index += 1;
+        }
+        if (continuation.length) {
+          item += ` ${continuation.join(' ')}`;
+        }
+        const check = item.match(/^\[([ x])\]\s+(.*)$/);
+        if (check) {
+          items.push(
+            `<li><span class="check">${check[1] === 'x' ? '✓' : '○'}</span> ${inline(check[2])}</li>`,
+          );
+        } else {
+          items.push(`<li>${inline(item)}</li>`);
+        }
+      }
+      output.push(`<ul>${items.join('')}</ul>`);
+      continue;
+    }
+
+    if (/^\d+\.\s/.test(line)) {
+      const items = [];
+      while (index < lines.length && /^\d+\.\s/.test(lines[index])) {
+        let item = lines[index].replace(/^\d+\.\s+/, '');
+        index += 1;
+        const continuation = [];
+        while (
+          index < lines.length &&
+          lines[index].trim() &&
+          !/^\d+\.\s/.test(lines[index]) &&
+          !/^[-*]\s/.test(lines[index]) &&
+          !isBlockStart(lines[index])
+        ) {
+          continuation.push(lines[index].trim());
+          index += 1;
+        }
+        if (continuation.length) {
+          item += ` ${continuation.join(' ')}`;
+        }
+        items.push(`<li>${inline(item)}</li>`);
+      }
+      output.push(`<ol>${items.join('')}</ol>`);
+      continue;
+    }
+
+    if (/^<img\b/.test(line)) {
+      output.push(`<div class="shot">${line}</div>`);
+      index += 1;
+      continue;
+    }
+
+    const paragraph = [];
+    while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+      paragraph.push(lines[index].trim());
+      index += 1;
+    }
+    output.push(`<p>${inline(paragraph.join(' '))}</p>`);
+  }
+
+  return output.join('\n');
+}
+
+const CSS = `
+  @page { size: A4; margin: 20mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #201c14;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.48;
+  }
+  h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: #5d4512; break-after: avoid; }
+  h1 { margin: 0 0 7mm; padding-bottom: 4mm; border-bottom: 2px solid #c9a24a; font-size: 27pt; line-height: 1.12; }
+  h1.cover-title { font-size: 32pt; }
+  h2 { margin: 9mm 0 3.5mm; padding-bottom: 1.5mm; border-bottom: 1px solid #ddceb0; font-size: 17pt; }
+  h3 { margin: 6mm 0 2mm; font-size: 12.5pt; }
+  p { margin: 0 0 3.2mm; }
+  strong { color: #3e2f10; }
+  a { color: #7a5a12; text-decoration: none; }
+  ul, ol { margin: 0 0 4mm 5mm; padding-left: 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: #a37b24; }
+  code { padding: 0.3mm 1mm; border-radius: 1mm; background: #f2ecdf; font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; }
+  pre { margin: 3mm 0 5mm; padding: 3mm 4mm; border-left: 3px solid #c9a24a; background: #f7f3ea; white-space: pre-wrap; font-size: 8.5pt; line-height: 1.4; }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table { width: 100%; margin: 3mm 0 6mm; border-collapse: collapse; font-size: 8.4pt; break-inside: auto; }
+  th, td { padding: 1.6mm 2mm; border: 0.3mm solid #ddd4c1; vertical-align: top; text-align: left; }
+  th { background: #f0e6d0; color: #4e3a0f; }
+  tr { break-inside: avoid; }
+  img { display: block; width: auto; max-width: 50mm; height: auto; margin: 2mm auto 5mm; border: 0.4mm solid #c9a24a; border-radius: 1.5mm; }
+  .shot { text-align: center; break-inside: avoid; }
+  hr { margin: 5mm 0; border: 0; border-top: 0.3mm solid #ddd4c1; }
+  hr.cover-break { height: 0; margin: 0; border: 0; break-after: page; }
+  blockquote { margin: 3mm 0 5mm; padding: 2mm 4mm; border-left: 3px solid #c9a24a; background: #faf7ef; color: #4e493e; }
+  .check { color: #8a681a; font-weight: 700; }
+  .cover-title { page-break-before: avoid; }
+  h2 { page-break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+`;
+
+async function embedImages(html) {
+  const sources = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map((match) => match[1]);
+  const unique = [...new Set(sources)];
+  for (const source of unique) {
+    if (source.startsWith('data:')) continue;
+    const path = resolve(docsDir, source);
+    const data = await readFile(path);
+    const mime =
+      extname(path).toLowerCase() === '.png'
+        ? 'image/png'
+        : extname(path).toLowerCase() === '.jpg' || extname(path).toLowerCase() === '.jpeg'
+          ? 'image/jpeg'
+          : 'application/octet-stream';
+    html = html.replaceAll(source, `data:${mime};base64,${data.toString('base64')}`);
+  }
+  return html;
+}
+
+const markdown = (await readFile(resolve(docsDir, '06-submission.md'), 'utf8')).replace(/^\uFEFF/, '');
+const body = markdownToHtml(markdown);
+const html = await embedImages(`<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>TableTrack — Abschlussdokumentation</title>
+<style>${CSS}</style></head><body>${body}</body></html>`);
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage();
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.pdf({
+    path: resolve(docsDir, '06-submission.pdf'),
+    format: 'A4',
+    printBackground: true,
+    displayHeaderFooter: true,
+    headerTemplate: '<div></div>',
+    footerTemplate:
+      '<div style="width:100%;padding:0 18mm;color:#8a7a58;font-family:Arial,sans-serif;font-size:8px;display:flex;justify-content:space-between;"><span>TableTrack — Abschlussdokumentation</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+    margin: { top: '20mm', bottom: '18mm', left: '18mm', right: '18mm' },
+  });
+  console.log('docs/06-submission.pdf');
+
+  const deck = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  await deck.goto(new URL(`file:///${resolve(docsDir, 'presentation.html').replaceAll('\\', '/')}`).href);
+  await deck.addStyleTag({ content: '.nav { display: none !important; }' });
+  await deck.evaluate(() => document.fonts.ready);
+
+  const slideCount = await deck.locator('.slide').count();
+  const screenshots = [];
+  for (let index = 0; index < slideCount; index += 1) {
+    await deck.evaluate((next) => window.show(next), index);
+    await deck.waitForTimeout(320);
+    screenshots.push((await deck.screenshot({ type: 'png' })).toString('base64'));
+  }
+
+  const deckHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+    @page { size: 338.67mm 190.5mm; margin: 0; }
+    html, body { margin: 0; }
+    img { display: block; width: 338.67mm; height: 190.5mm; object-fit: cover; break-after: page; }
+    img:last-child { break-after: auto; }
+  </style></head><body>${screenshots
+    .map((image) => `<img src="data:image/png;base64,${image}" alt="" />`)
+    .join('')}</body></html>`;
+
+  const deckPdf = await browser.newPage();
+  await deckPdf.setContent(deckHtml, { waitUntil: 'load' });
+  await deckPdf.pdf({
+    path: resolve(docsDir, '07-presentation.pdf'),
+    width: '338.67mm',
+    height: '190.5mm',
+    printBackground: true,
+    margin: { top: '0', right: '0', bottom: '0', left: '0' },
+    preferCSSPageSize: true,
+  });
+  console.log('docs/07-presentation.pdf');
+} finally {
+  await browser.close();
+}

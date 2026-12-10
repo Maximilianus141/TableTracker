@@ -11,6 +11,7 @@
     "prebuild": "node scripts/ensure-env.mjs && node scripts/generate-item-icons.mjs",
     "icons:generate": "node scripts/generate-item-icons.mjs",
     "assets:generate": "node scripts/generate-brand-assets.mjs",
+    "docs:pdf": "node scripts/build-docs-pdf.mjs",
     "watch": "ng build --watch --configuration development",
     "lint": "npm run eslint && npm run typecheck:e2e && npm run prettier -- --check",
     "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",

@@ -9,7 +9,9 @@
 | Dokument | Inhalt |
 |---|---|
 | [`06-submission.md`](06-submission.md) | **Abschlussdokumentation:** Titel, Beschreibung, Architektur, Setup/Secrets, Tests, KI-Deklaration, Abgabe-Checkliste |
+| [`06-submission.pdf`](06-submission.pdf) | Druckfertige Abschlussdokumentation (A4) |
 | [`presentation.html`](presentation.html) | 5-Minuten-Präsentation (Pfeiltasten/Leertaste, `F` für Vollbild) |
+| [`07-presentation.pdf`](07-presentation.pdf) | Präsentation als PDF-Handout |
 | [`07-presentation.md`](07-presentation.md) | Sprechleitfaden, Zeitplan und Demo-Checkliste |
 
 ## Planung und Umsetzung

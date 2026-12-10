@@ -1,4 +1,4 @@
-# TableTrack — Abschlussdokumentation
+﻿# TableTrack — Abschlussdokumentation
 
 **Projekt:** TableTrack — Charakter- und Gruppen-Tracker für Pen-and-Paper-Runden  
 **Modul:** ÜK 335 — Mobile Applikation mit dem Ionic-Framework realisieren  
@@ -6,7 +6,9 @@
 **Version:** 1.0.0  
 **Stand:** 10.12.2026  
 **Repository:** <https://github.com/Maximilianus141/TableTracker>  
-**Abgabe:** PWA-Build, Android-Debug-APK und diese Dokumentation
+**Abgabe:** PWA-Build, Android-Debug-APK und diese Dokumentation  
+**PDF:** [`06-submission.pdf`](06-submission.pdf)  
+**Präsentation:** [`presentation.html`](presentation.html) · [`07-presentation.pdf`](07-presentation.pdf)
 
 ---
 
@@ -141,14 +143,14 @@ Party-Code, Mitgliederzahl, Charakterliste mit HP-Balken und „Du“-Markierung
 Neue Charaktere und HP-Änderungen erscheinen live über Realtime; bei Problemen
 greift Polling.
 
-![Gruppenübersicht](assets/screens/party.png)
+<img src="assets/screens/party.png" alt="Gruppenübersicht" width="320" />
 
 ### 3.2 Charakter
 
 Eigene Charaktere mit HP-Panel, Rüstung, Temp-HP, Schnellbuttons (±1/±5),
 vollständigem Heilen sowie Bearbeiten/Löschen. HP bleibt zwischen 0 und Maximum.
 
-![Charakteransicht](assets/screens/character.png)
+<img src="assets/screens/character.png" alt="Charakteransicht" width="320" />
 
 ### 3.3 Inventar
 
@@ -157,28 +159,28 @@ Icon-Picker. 106 Icons aus 15 Gruppen stehen offline zur Verfügung; pro Item ka
 ein Icon gewählt werden. Die Credits liegen in
 [`../src/assets/item-icons/CREDITS.md`](../src/assets/item-icons/CREDITS.md).
 
-![Inventar](assets/screens/inventory.png)
+<img src="assets/screens/inventory.png" alt="Inventar" width="320" />
 
 ### 3.4 Würfel
 
 Schnellwürfel (d4–d100, Adv.), eigener Ausdruck wie `1d20+3`, Validierung und
 gemeinsame Historie mit Resultat, Charakter und Zeitpunkt.
 
-![Würfel](assets/screens/dice.png)
+<img src="assets/screens/dice.png" alt="Würfel" width="320" />
 
 ### 3.5 Einstellungen
 
 Bottom-Sheet mit Party, Sprache, Darstellung, Benachrichtigungen, Verbindung,
 Synchronisation und App-Version. Einstellungen sind kein fünfter Tab.
 
-![Einstellungen](assets/screens/settings.png)
+<img src="assets/screens/settings.png" alt="Einstellungen" width="320" />
 
 ### 3.6 Darstellung
 
 Manueller Dark/Light-Modus, persistiert über Preferences. Die Tokens liegen in
 `src/theme/variables.scss`; die Auswahl bleibt nach einem Neustart erhalten.
 
-![Light Mode](assets/screens/party-light.png)
+<img src="assets/screens/party-light.png" alt="Light Mode" width="320" />
 
 ### 3.7 Benachrichtigungen
 
@@ -392,5 +394,7 @@ Unterschrift: _________________________
 - [x] 5-Minuten-Präsentation
 - [x] Frischer Git-Klon gemäss README geprüft
 - [x] Abgabe-ZIP mit Klon, APK und Doku erstellt
+- [x] PDF-Versionen von Dokumentation und Präsentation
 - [ ] Dozent*in als Supabase-Developer eingeladen (extern)
 - [ ] PWA dauerhaft gehostet (optional)
+

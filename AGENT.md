@@ -122,6 +122,9 @@ npm run test:pwa
 # regenerate app icon, favicon and Android splash screens
 npm run assets:generate
 
+# rebuild the submission PDFs from Markdown/HTML
+npm run docs:pdf
+
 # Android (debug APK)
 npx cap sync android
 npx cap open android

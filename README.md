@@ -141,6 +141,7 @@ npx playwright install chromium
 | `npm run test:e2e` | Nur Playwright-Tests |
 | `npm run test:pwa` | Produktionsbuild + Manifest-/Offline-Smoke-Test |
 | `npm run assets:generate` | App-Icon, Favicon und Android-Splashes neu erzeugen |
+| `npm run docs:pdf` | Abschlussdokumentation und Präsentation als PDF erzeugen |
 
 ## Struktur
 
@@ -166,7 +167,9 @@ gehört niemals in die App oder ins Repository.
 
 - [docs/06-submission.md](docs/06-submission.md) — Abschlussdokumentation,
   Setup/Secrets, Tests und KI-Deklaration
+- [docs/06-submission.pdf](docs/06-submission.pdf) — Abschlussdokumentation als PDF
 - [docs/presentation.html](docs/presentation.html) — 5-Minuten-Präsentation
+- [docs/07-presentation.pdf](docs/07-presentation.pdf) — Präsentation als PDF
 - [docs/07-presentation.md](docs/07-presentation.md) — Sprechleitfaden und Demo-Checkliste
 - [AGENT.md](AGENT.md) — Arbeitsanweisungen und Architektur
 - [docs/01-product-brief.md](docs/01-product-brief.md)

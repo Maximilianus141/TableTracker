@@ -391,5 +391,6 @@ Unterschrift: _________________________
 - [x] KI-Deklaration
 - [x] 5-Minuten-Präsentation
 - [x] Frischer Git-Klon gemäss README geprüft
+- [x] Abgabe-ZIP mit Klon, APK und Doku erstellt
 - [ ] Dozent*in als Supabase-Developer eingeladen (extern)
 - [ ] PWA dauerhaft gehostet (optional)

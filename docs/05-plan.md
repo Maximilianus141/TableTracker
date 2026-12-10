@@ -132,8 +132,12 @@ Service Worker; `npm run test:pwa` bestätigt den Offline-Start der App-Shell.
 Beschreibung, Setup/Secrets, Testübersicht und KI-Deklaration. Die
 [`presentation.html`](presentation.html) ist eine lauffähige 9-Folien-Präsentation
 mit Sprechleitfaden in [`07-presentation.md`](07-presentation.md). Echte
-Screenshots liegen in `docs/assets/screens/`. Der frische Klon wurde nach README
-gebaut; ZIP und APK liegen ausserhalb des Repositories.
+Screenshots liegen in `docs/assets/screens/`.
+
+Frischer Klon von Commit `c664bf7`: `npm ci`, Lint, 43 Unit-Tests, 8 E2E-Tests,
+Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
+`../maximilian-kenner-m335.zip` (ca. 46 MB) enthält den Klon, die APK, die
+Dokumentation, den PWA-Build und die ursprünglichen Storyboard-Dateien.
 
 ### M8 — Icon-Store & Zusatzinhalte (Could-have)
 

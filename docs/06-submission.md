@@ -7,8 +7,8 @@
 **Stand:** 10.12.2026  
 **Repository:** <https://github.com/Maximilianus141/TableTracker>  
 **Abgabe:** PWA-Build, Android-Debug-APK und diese Dokumentation  
-**PDF:** [`06-submission.pdf`](06-submission.pdf)  
-**Präsentation:** [`presentation.html`](presentation.html) · [`07-presentation.pdf`](07-presentation.pdf)
+**PDF:** [06-submission.pdf](06-submission.pdf)  
+**Präsentation:** [presentation.html](presentation.html) · [07-presentation.pdf](07-presentation.pdf)
 
 ---
 
@@ -112,7 +112,7 @@ Feature-Service ──► Offline-Cache (Preferences)
   │                      │ Snapshot beim Start
   ▼                      │
 Sync-Queue (Preferences) │
-  │ flush bei Online      │
+  │ flush bei Online     │
   ▼                      │
 Supabase (Postgres/RLS) ─┘
   │ Realtime / Polling

@@ -73,7 +73,7 @@ function markdownToHtml(markdown) {
   const output = [];
   let index = 0;
   let firstH1 = true;
-  let firstRule = true;
+  let firstRule = false;
 
   while (index < lines.length) {
     const line = lines[index];
@@ -258,6 +258,102 @@ const CSS = `
   .cover-title { page-break-before: avoid; }
   h2 { page-break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
+
+  .cover {
+    position: relative;
+    min-height: 250mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before,
+  .cover::after {
+    content: '';
+    position: absolute;
+    border: 0.5mm solid rgba(201, 162, 74, 0.22);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .cover::before { top: -55mm; right: -45mm; width: 135mm; height: 135mm; }
+  .cover::after { top: -35mm; right: -25mm; width: 105mm; height: 105mm; border-color: rgba(201, 162, 74, 0.13); }
+  .cover__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cover__brand { display: flex; align-items: center; gap: 5mm; }
+  .cover__monogram svg { display: block; width: 17mm; height: auto; }
+  .cover__wordmark {
+    color: #5d4512;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .cover__module {
+    color: #8a7a58;
+    font-size: 8.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .cover__main { position: relative; z-index: 1; margin-top: 58mm; }
+  .cover__eyebrow {
+    margin: 0 0 7mm;
+    color: #a37b24;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .cover__title {
+    margin: 0 0 6mm;
+    padding: 0;
+    border: 0;
+    color: #211d16;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 50pt;
+    line-height: 0.98;
+  }
+  .cover__subtitle {
+    max-width: 135mm;
+    margin: 0 0 10mm;
+    color: #5d4512;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17pt;
+    line-height: 1.28;
+  }
+  .cover__lead {
+    max-width: 108mm;
+    margin: 0;
+    color: #6f685b;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  .cover__rule { width: 38mm; height: 1.2mm; margin: 0 0 8mm; background: #c9a24a; }
+  .cover__footer {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 7mm;
+    border-top: 0.3mm solid #d8c9a6;
+  }
+  .cover__meta {
+    display: grid;
+    grid-template-columns: 35mm 1fr;
+    gap: 2.4mm 6mm;
+    margin: 0;
+    font-size: 9.2pt;
+  }
+  .cover__meta dt {
+    color: #8a7a58;
+    font-size: 7.6pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .cover__meta dd { margin: 0; color: #2a251b; }
 `;
 
 async function embedImages(html) {
@@ -279,10 +375,64 @@ async function embedImages(html) {
 }
 
 const markdown = (await readFile(resolve(docsDir, '06-submission.md'), 'utf8')).replace(/^\uFEFF/, '');
-const body = markdownToHtml(markdown);
+const contentStart = markdown.indexOf('\n---\n');
+const contentMarkdown = contentStart >= 0 ? markdown.slice(contentStart + 5) : markdown;
+const body = markdownToHtml(contentMarkdown);
+
+const cover = `
+<section class="cover">
+  <header class="cover__header">
+    <div class="cover__brand">
+      <span class="cover__monogram" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+          <defs>
+            <linearGradient id="coverGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0d99a" />
+              <stop offset="0.45" stop-color="#c9a24a" />
+              <stop offset="1" stop-color="#86651f" />
+            </linearGradient>
+            <linearGradient id="coverGoldSoft" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#86651f" />
+              <stop offset="1" stop-color="#e6c87a" />
+            </linearGradient>
+          </defs>
+          <g transform="rotate(45 512 512)">
+            <rect x="235" y="235" width="554" height="554" rx="20" fill="none" stroke="url(#coverGold)" stroke-width="34" />
+            <rect x="292" y="292" width="440" height="440" rx="12" fill="none" stroke="url(#coverGoldSoft)" stroke-opacity="0.55" stroke-width="9" />
+          </g>
+          <text x="512" y="694" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="466" font-weight="700" fill="url(#coverGold)">T</text>
+        </svg>
+      </span>
+      <span class="cover__wordmark">TableTrack</span>
+    </div>
+    <span class="cover__module">ÜK 335 · Abschlussdokumentation</span>
+  </header>
+
+  <main class="cover__main">
+    <p class="cover__eyebrow">Mobile Applikation mit Ionic</p>
+    <p class="cover__title">TableTrack</p>
+    <div class="cover__rule"></div>
+    <p class="cover__subtitle">Charakter- und Gruppen-Tracker für Pen-and-Paper-Runden</p>
+    <p class="cover__lead">
+      HP, Inventar und gemeinsamer Spielstand — live zwischen den Geräten
+      geteilt und offline weiter nutzbar.
+    </p>
+  </main>
+
+  <footer class="cover__footer">
+    <dl class="cover__meta">
+      <dt>Autor</dt><dd>Maximilian Kenner</dd>
+      <dt>Modul</dt><dd>ÜK 335 — Mobile Applikation mit dem Ionic-Framework realisieren</dd>
+      <dt>Version / Stand</dt><dd>1.0.0 · 10.12.2026</dd>
+      <dt>Repository</dt><dd>github.com/Maximilianus141/TableTracker</dd>
+      <dt>Abgabe</dt><dd>PWA-Build · Android-Debug-APK · Dokumentation</dd>
+    </dl>
+  </footer>
+</section>`;
+
 const html = await embedImages(`<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>TableTrack — Abschlussdokumentation</title>
-<style>${CSS}</style></head><body>${body}</body></html>`);
+<style>${CSS}</style></head><body>${cover}${body}</body></html>`);
 
 const browser = await chromium.launch();
 try {

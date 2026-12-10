@@ -28,9 +28,26 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('assets/fonts/inter-latin-var.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'Lora';
+        src: url('assets/fonts/lora-latin-var.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+      }
+
       html,
       body {
         background: #06070a;
+        font-family: 'Inter';
       }
 
       #tt-splash {
@@ -86,7 +103,7 @@
         margin-top: clamp(16px, 3.2vh, 34px);
         padding-left: 0.3em;
         color: #d8b665;
-        font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+        font-family: 'Lora';
         font-size: clamp(20px, 5.4vw, 42px);
         letter-spacing: 0.3em;
         text-transform: uppercase;
@@ -97,11 +114,7 @@
         margin-top: clamp(8px, 1.4vh, 14px);
         padding-left: 0.24em;
         color: #7f8792;
-        font-family:
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          sans-serif;
+        font-family: 'Inter';
         font-size: clamp(8px, 1.6vw, 12px);
         font-weight: 600;
         letter-spacing: 0.24em;

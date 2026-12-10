@@ -165,10 +165,13 @@ Jeder Screen braucht:
 
 ### Typografie
 
-- Display (Titel, grosse Zahlen, Wortmarke): Palatino/Book Antiqua/Georgia.
-- UI (Fliesstext, Labels, Buttons): Segoe UI / System Sans.
+- **UI (alles):** Inter, lokal gebündelt (variable, 400–700).
+- **Display (Titel, Wortmarke, grosse Zahlen):** Lora, lokal gebündelt
+  (variable, 400–700).
+- Maximal diese **zwei** Familien; keine System-Font-Stacks in der App.
 - Labels: 8–9 pt, uppercase, letter-spacing.
 - Grosse Zahlen: tabular-nums.
+- Assets und Lizenzen: `src/assets/fonts/` (SIL OFL 1.1).
 
 ### Branding
 

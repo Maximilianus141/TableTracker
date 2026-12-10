@@ -2,6 +2,22 @@
 // Source: docs/04-screens-and-navigation.md, section 5.
 // Dark is the default; ThemeService switches the data-theme attribute.
 
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin-var.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora';
+  src: url('../assets/fonts/lora-latin-var.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --tt-bg: #0a0c0f;
   --tt-surface: #111419;
@@ -15,8 +31,9 @@
   --tt-hp: #b0453b;
   --tt-good: #6fae83;
 
-  --tt-font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  --tt-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  // Exactly two families: Lora for display, Inter for everything else.
+  --tt-font-display: 'Lora';
+  --tt-font-ui: 'Inter';
 
   --ion-background-color: var(--tt-bg);
   --ion-background-color-rgb: 10, 12, 15;

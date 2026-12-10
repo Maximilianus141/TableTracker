@@ -179,6 +179,8 @@ Synchronisation und App-Version. Einstellungen sind kein fünfter Tab.
 
 Manueller Dark/Light-Modus, persistiert über Preferences. Die Tokens liegen in
 `src/theme/variables.scss`; die Auswahl bleibt nach einem Neustart erhalten.
+Die App nutzt genau zwei lokal gebündelte Familien: **Inter** für UI/Text und
+**Lora** für Titel, Wortmarke und grosse Zahlen.
 
 <img src="assets/screens/party-light.png" alt="Light Mode" width="320" />
 

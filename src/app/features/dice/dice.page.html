@@ -49,6 +49,8 @@
       <ion-button (click)="rollCustom()">{{ i18n.t('dice.roll') }}</ion-button>
     </div>
 
+    <p class="hint">{{ i18n.t('dice.syntaxHint') }}</p>
+
     @if (error()) {
     <p class="error">{{ error() }}</p>
     }

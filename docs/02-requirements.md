@@ -113,6 +113,8 @@ Fehlermeldung.
 Historie sehen, damit Würfe nachvollziehbar bleiben.*
 
 **Akzeptanz:** Ausdrücke wie `1d20+3` werden berechnet, angezeigt und gespeichert.
+`1d20 adv`/`2d20kh1` rollt zwei d20 und behält den höheren Wert; `1d20 dis`/
+`2d20kl1` behält den niedrigeren.
 
 ### US-07 · Benachrichtigung
 

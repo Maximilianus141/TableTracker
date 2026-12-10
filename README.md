@@ -20,8 +20,9 @@ Kategorie-Icons, 4-spaltigem Slot-Grid, Filtern und Detailpanel. Pro Gegenstand
 lässt sich ein eigenes Icon aus den TTRPG-Legacy-Packs auswählen; Credits stehen
 in [`src/assets/item-icons/CREDITS.md`](src/assets/item-icons/CREDITS.md).
 
-M3 — Würfel: Schnellwürfel, eigener Ausdruck (`1d20+3`), Vorteil, Validierung
-und gemeinsame, live aktualisierte Wurf-Historie über Supabase.
+M3 — Würfel: Schnellwürfel, eigener Ausdruck (`1d20+3`), Vorteil/Nachteil
+(`1d20 adv`/`1d20 dis` oder `2d20kh1`/`2d20kl1`), Validierung und gemeinsame,
+live aktualisierte Wurf-Historie über Supabase.
 
 M4 — Live & Offline: Charaktere, Inventar und Würfe werden lokal gecacht.
 Änderungen landen in einer persistenten Queue (Capacitor Preferences) und werden

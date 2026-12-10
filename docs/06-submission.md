@@ -167,7 +167,8 @@ ein Icon gewählt werden. Die Credits liegen in
 ### 3.4 Würfel
 
 Schnellwürfel (d4–d100, Adv.), eigener Ausdruck wie `1d20+3`, Validierung und
-gemeinsame Historie mit Resultat, Charakter und Zeitpunkt.
+gemeinsame Historie mit Resultat, Charakter und Zeitpunkt. Vorteil/Nachteil
+lässt sich als `1d20 adv` / `1d20 dis` oder `2d20kh1` / `2d20kl1` eingeben.
 
 <img src="assets/screens/dice.png" alt="Würfel" width="320" />
 
@@ -329,7 +330,7 @@ prüft Manifest, Service Worker und Offline-Start.
 | Prüfung | Ergebnis |
 |---|---|
 | Lint (ESLint, e2e-Typecheck, Prettier) | grün |
-| Unit-Tests (Vitest) | 44 Tests, 18 Dateien |
+| Unit-Tests (Vitest) | 47 Tests, 18 Dateien |
 | E2E-Tests (Playwright, Mobile Chrome) | 8 Tests |
 | PWA-Smoke-Test | Manifest, SW, Offline-Shell: grün |
 | Produktionsbuild | erfolgreich |

@@ -48,4 +48,34 @@ describe('dice engine', () => {
     expect(result.total).toBe(20);
     expect(result.detail).toBe('d20: 2, 20');
   });
+
+  it('parses keep-highest and keep-lowest notation', () => {
+    const high = parseDiceExpression('2d20kh1');
+    expect(high?.terms).toEqual([{ count: 2, sides: 20, sign: 1, keep: { mode: 'high', count: 1 } }]);
+
+    const low = parseDiceExpression('2d20kl1');
+    expect(low?.terms).toEqual([{ count: 2, sides: 20, sign: 1, keep: { mode: 'low', count: 1 } }]);
+  });
+
+  it('parses advantage and disadvantage suffixes', () => {
+    expect(parseDiceExpression('1d20 adv')?.terms).toEqual([
+      { count: 2, sides: 20, sign: 1, keep: { mode: 'high', count: 1 } },
+    ]);
+    expect(parseDiceExpression('1d20+3dis')?.terms).toEqual([
+      { count: 2, sides: 20, sign: 1, keep: { mode: 'low', count: 1 } },
+    ]);
+    expect(parseDiceExpression('2d6 adv')).toBeNull();
+  });
+
+  it('rolls keep-highest with modifier', () => {
+    const parsed = parseDiceExpression('1d20+3 adv');
+    if (!parsed) {
+      throw new Error('expected a parsed expression');
+    }
+
+    const values = [0.05, 0.95];
+    const result = rollDice(parsed, () => values.shift() ?? 0);
+    expect(result.total).toBe(23);
+    expect(result.detail).toBe('2d20kh1: 2, 20 → 20 + 3');
+  });
 });

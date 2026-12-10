@@ -73,7 +73,14 @@ export class DicePage {
   }
 
   expressionLabel(expression: string): string {
-    return expression === '2d20kh1' ? this.i18n.t('dice.advantageExpression') : expression;
+    const compact = expression.replace(/\s+/g, '').toLowerCase();
+    if (compact === '2d20kh1' || compact === '1d20adv' || compact === '1d20advantage') {
+      return this.i18n.t('dice.advantageExpression');
+    }
+    if (compact === '2d20kl1' || compact === '1d20dis' || compact === '1d20disadvantage') {
+      return this.i18n.t('dice.disadvantageExpression');
+    }
+    return expression;
   }
 
   formatTime(createdAt: string): string {

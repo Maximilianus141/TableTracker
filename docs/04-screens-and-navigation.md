@@ -73,6 +73,7 @@ Zahnrad im Header
 
 - Schnellwürfel: d4, d6, d8, d10, d12, d20, d100, Adv.
 - Eigener Ausdruck (`1d20 + 3`), Validierung und Roll-Button.
+- Vorteil/Nachteil als `1d20 adv` / `1d20 dis` oder `2d20kh1` / `2d20kl1`.
 - Grosses Ergebnis + Detail (z. B. `d20 14 + 3`).
 - Verlauf mit Ergebnis, Ausdruck und Zeit.
 - Ungültiger Ausdruck zeigt eine verständliche Fehlermeldung, keinen Crash.

@@ -33,7 +33,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 ### Must have
 
 - Party erstellen und über Invite-Code beitreten.
-- Charakter-CRUD.
+- Charakter-CRUD inkl. Übertragung an ein anderes Mitglied.
 - HP: aktuell, maximal, temporär; Schnellbuttons ±1/±5 und Heilen.
 - Inventar-CRUD mit eigenen Gegenständen (Name, Kategorie, Menge, Beschreibung).
 - Live-Abgleich über Supabase Realtime mit Polling-Fallback.
@@ -137,6 +137,16 @@ selbst anlegen, damit ich improvisierte Loot-Items sofort erfassen kann.*
 **Akzeptanz:** „+“ im Inventar öffnet ein Formular; der neue Eintrag erscheint als
 Slot, wird ausgewählt und im Detailpanel angezeigt.
 
+### US-10 · Charakter übertragen
+
+*Als Spieler möchte ich meinen Charakter an ein anderes Mitglied der Gruppe
+übergeben, damit die Gruppe ihn weiterführen kann, wenn ich aussteige.*
+
+**Akzeptanz:** Der Besitzer wählt ein anderes Mitglied; Charakter und Inventar
+wechseln den Besitzer. Beim Verlassen der Gruppe werden alle eigenen Charaktere
+automatisch übertragen; beim Verlassen des Owners geht auch die Gruppenleitung
+über. Das letzte Mitglied löscht die Gruppe.
+
 ## 5. Non-Functional Requirements
 
 | ID | Bereich | Anforderung |
@@ -165,7 +175,7 @@ Zuverlässigkeit im Offline-Betrieb.
 | Mindestens 3 Geräteschnittstellen | Network, Preferences, Notifications; Status Bar als vierte |
 | Theming | Design-Tokens, Icon, Splash, PWA-Manifest |
 | Manueller Dark Mode | Toggle in Einstellungen, persistiert |
-| 5+ User Stories | US-01 bis US-09 |
+| 5+ User Stories | US-01 bis US-10 |
 | Storyboard | [`04-screens-and-navigation.md`](04-screens-and-navigation.md), echte Screenshots + `../../Storyboard.html` |
 | Datenmodell | [`03-data-model.md`](03-data-model.md), [`03a-erm.md`](03a-erm.md) |
 | KI-Deklaration | [`06-submission.md`](06-submission.md#8-ki-deklaration) |

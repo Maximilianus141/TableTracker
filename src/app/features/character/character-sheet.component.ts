@@ -18,6 +18,7 @@ export class CharacterSheetComponent {
   readonly character = input.required<Character>();
   readonly isSelf = input(false);
   readonly edit = output<void>();
+  readonly transfer = output<void>();
   readonly remove = output<void>();
 
   private readonly characters = inject(CharacterService);

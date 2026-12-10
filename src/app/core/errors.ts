@@ -49,6 +49,10 @@ export function partyErrorMessage(error: unknown, t: Translator): string {
     return t('errors.notAuthenticated');
   }
 
+  if (message.includes('not a party member')) {
+    return t('errors.notPartyMember');
+  }
+
   if (message === 'errors.partyCreate') {
     return t('errors.partyCreate');
   }
@@ -61,6 +65,10 @@ export function partyErrorMessage(error: unknown, t: Translator): string {
 }
 
 export function characterErrorMessage(error: unknown, t: Translator): string {
+  if (isNetworkError(error)) {
+    return t('errors.offlineAction');
+  }
+
   const message = errorMessage(error);
 
   if (message.includes('characters_hp_bounds') || message.includes('current_hp')) {
@@ -69,6 +77,14 @@ export function characterErrorMessage(error: unknown, t: Translator): string {
 
   if (message.includes('characters_name_check')) {
     return t('errors.characterName');
+  }
+
+  if (message.includes('not character owner')) {
+    return t('errors.notCharacterOwner');
+  }
+
+  if (message.includes('new owner not a party member') || message.includes('invalid transfer target')) {
+    return t('errors.transferTarget');
   }
 
   if (message === 'errors.noParty') {

@@ -149,6 +149,10 @@ greift Polling.
 
 Eigene Charaktere mit HP-Panel, Rüstung, Temp-HP, Schnellbuttons (±1/±5),
 vollständigem Heilen sowie Bearbeiten/Löschen. HP bleibt zwischen 0 und Maximum.
+Über **Übertragen** kann der Besitzer den Charakter inklusive Inventar an ein
+anderes Mitglied geben. Beim Verlassen der Gruppe werden alle eigenen Charaktere
+automatisch übertragen; verlässt der Owner die Gruppe, geht die Leitung an ein
+verbleibendes Mitglied über.
 
 <img src="assets/screens/character.png" alt="Charakteransicht" width="320" />
 
@@ -326,7 +330,7 @@ prüft Manifest, Service Worker und Offline-Start.
 | Prüfung | Ergebnis |
 |---|---|
 | Lint (ESLint, e2e-Typecheck, Prettier) | grün |
-| Unit-Tests (Vitest) | 43 Tests, 18 Dateien |
+| Unit-Tests (Vitest) | 44 Tests, 18 Dateien |
 | E2E-Tests (Playwright, Mobile Chrome) | 8 Tests |
 | PWA-Smoke-Test | Manifest, SW, Offline-Shell: grün |
 | Produktionsbuild | erfolgreich |
@@ -341,6 +345,9 @@ Tab-Bar animiert wird.
 - Zwei Geräte sehen dieselbe HP-Änderung (Realtime + Polling).
 - Offline-Änderungen überstehen einen App-Neustart und synchronisieren nach
   Reconnect.
+- Besitzwechsel/Verlassen mit zwei Testnutzern per REST geprüft: manuelle
+  Übertragung, automatische Übertragung beim Verlassen, Owner-Wechsel und
+  Löschen der Gruppe durch das letzte Mitglied.
 - Todesmeldung erscheint auf dem Android-Gerät inklusive Berechtigungsdialog.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
 - APK auf dem eigenen Android-Gerät installiert und getestet.
@@ -388,7 +395,7 @@ Unterschrift: _________________________
 - [x] PWA-Build in `www/`
 - [x] Android-Debug-APK
 - [x] Projektbeschreibung und Titelblatt
-- [x] 5+ User Stories (US-01 bis US-09)
+- [x] 5+ User Stories (US-01 bis US-10)
 - [x] Storyboard/Skizzen und echte Screenshots
 - [x] Datenmodell und ERM
 - [x] Secrets-/Setup-Abschnitt

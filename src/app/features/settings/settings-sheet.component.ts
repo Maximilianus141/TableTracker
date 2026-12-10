@@ -19,7 +19,7 @@ import { closeOutline, copyOutline } from 'ionicons/icons';
 
 import { APP_NAME, APP_VERSION } from '../../core/app-info';
 import { AuthService } from '../../core/auth/auth.service';
-import { errorMessage } from '../../core/errors';
+import { partyErrorMessage } from '../../core/errors';
 import { I18nService, type Language } from '../../core/i18n/i18n.service';
 import { ConnectionService } from '../../core/network/connection.service';
 import { NotificationsService } from '../../core/notifications/notifications.service';
@@ -153,7 +153,14 @@ export class SettingsSheetComponent {
 
     const alert = await this.alert.create({
       header: this.i18n.t('settings.leave.title'),
-      message: this.i18n.t('settings.leave.message', { name: party.name }),
+      message: this.i18n.t(
+        this.party.members().length <= 1
+          ? 'settings.leave.lastMessage'
+          : this.party.isOwner()
+            ? 'settings.leave.ownerMessage'
+            : 'settings.leave.message',
+        { name: party.name },
+      ),
       buttons: [
         { text: this.i18n.t('common.cancel'), role: 'cancel' },
         {
@@ -203,7 +210,10 @@ export class SettingsSheetComponent {
       await this.party.leaveParty();
       await this.toast.show(this.i18n.t('toast.partyLeft'));
     } catch (error) {
-      await this.toast.show(errorMessage(error), 'danger');
+      await this.toast.show(
+        partyErrorMessage(error, (key) => this.i18n.t(key)),
+        'danger',
+      );
     }
   }
 }

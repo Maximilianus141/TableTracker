@@ -144,9 +144,10 @@
 
 .sheet__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.sheet__actions ion-button:first-child {
-  flex: 1;
+.sheet__actions ion-button {
+  flex: 1 1 auto;
 }

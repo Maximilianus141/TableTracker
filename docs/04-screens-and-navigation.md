@@ -47,6 +47,7 @@ Zahnrad im Header
 - Zustand und temporäre HP.
 - Links: Inventar (mit Anzahl) und Notizen.
 - Bearbeiten-Modus für Name, Klasse, Stufe, HP, RK, Notizen.
+- „Übertragen“ gibt den Charakter inkl. Inventar an ein anderes Mitglied.
 - HP-Grenzen: 0 … Maximum; Heilen setzt nicht über das Maximum.
 
 ### 2.3 Inventar
@@ -84,7 +85,8 @@ Zahnrad im Header
 - Sprachumschaltung Deutsch/Englisch (persistiert).
 - Benachrichtigungen: Todesmeldung ein/aus + Test-Benachrichtigung.
 - Sync-Status und „Jetzt synchronisieren“.
-- „Party verlassen“ mit Bestätigung.
+- „Party verlassen“ mit Bestätigung. Eigene Charaktere werden dabei an ein
+  verbleibendes Mitglied übertragen; beim Owner geht auch die Leitung über.
 - App-Version.
 
 ## 3. Add-Item-Flow

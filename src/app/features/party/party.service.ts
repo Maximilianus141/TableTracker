@@ -150,7 +150,9 @@ export class PartyService {
       return;
     }
 
-    const { error } = await this.supabase.from('party_members').delete().eq('party_id', party.id).eq('user_id', userId);
+    // The RPC reassigns characters (and party ownership) before removing the
+    // membership, so nobody is left with orphaned characters.
+    const { error } = await this.supabase.rpc('leave_party', { p_party: party.id });
 
     if (error) {
       throw error;
@@ -429,6 +431,22 @@ export class PartyService {
         },
         () => {
           void this.refreshMembers().catch(() => undefined);
+        },
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'parties',
+          filter: `id=eq.${partyId}`,
+        },
+        (payload) => {
+          const updated = payload.new as Party | null;
+          if (updated?.id) {
+            this.partySignal.set(updated);
+            void this.cacheCurrent();
+          }
         },
       )
       .subscribe();

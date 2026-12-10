@@ -119,7 +119,7 @@ Service Worker; `npm run test:pwa` bestätigt den Offline-Start der App-Shell.
 ### M7 — Doku & Präsentation
 
 - [x] Titelblatt, Projektbeschreibung, Secrets-Abschnitt.
-- [x] 5+ User Stories (US-01…US-09).
+- [x] 5+ User Stories (US-01…US-10).
 - [x] Storyboard/Skizzen (echte Screenshots + Mockups).
 - [x] Datenmodell.
 - [x] KI-Deklaration.
@@ -134,7 +134,7 @@ Beschreibung, Setup/Secrets, Testübersicht und KI-Deklaration. Die
 mit Sprechleitfaden in [`07-presentation.md`](07-presentation.md). Echte
 Screenshots liegen in `docs/assets/screens/`.
 
-Frischer Klon von Commit `c664bf7`: `npm ci`, Lint, 43 Unit-Tests, 8 E2E-Tests,
+Frischer Klon von Commit `c664bf7`: `npm ci`, Lint, 44 Unit-Tests, 8 E2E-Tests,
 Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
 `../maximilian-kenner-m335.zip` (ca. 52 MB) enthält den Klon, die APK, die
 Dokumentation, den PWA-Build und die ursprünglichen Storyboard-Dateien. Die
@@ -210,6 +210,7 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 | T14 | Würfel | `1d20+3` korrekt; Historie; ungültig → Fehler |
 | T15 | Icon-Store online | „Weitere Icons ansehen“ lädt Zusatz-Packs; Filter/Suche Grenzen ein |
 | T16 | Icon-Store offline | Gecachte Packs nutzbar; nicht gecachte Packs mit Hinweis, kein Crash |
+| T17 | Besitzwechsel | Charakter an Mitglied übertragen; Verlassen überträgt automatisch; letztes Mitglied löscht die Party |
 
 ## 4. Entscheidungen
 

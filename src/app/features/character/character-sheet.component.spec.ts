@@ -1,5 +1,6 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
 import type { Character } from '../../core/models';
 
@@ -44,5 +45,19 @@ describe('CharacterSheetComponent', () => {
 
   it('should calculate the HP percentage', () => {
     expect(component.hpPercent()).toBe(50);
+  });
+
+  it('should emit a transfer event from the actions', () => {
+    let transferred = false;
+    component.transfer.subscribe(() => {
+      transferred = true;
+    });
+
+    const button = fixture.debugElement
+      .queryAll(By.css('.sheet__actions ion-button'))
+      .find((element) => element.nativeElement.textContent.includes('Übertragen'));
+
+    button?.triggerEventHandler('click', null);
+    expect(transferred).toBe(true);
   });
 });

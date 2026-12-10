@@ -81,8 +81,8 @@ export class CharacterPage {
         { text: this.i18n.t('common.cancel'), role: 'cancel' },
         {
           text: this.i18n.t('character.transfer.confirm'),
-          handler: (data) => {
-            const target = (data as { owner?: string }).owner;
+          handler: (value) => {
+            const target = typeof value === 'string' ? value : ((value as { owner?: string } | null)?.owner ?? null);
             if (!target) {
               return false;
             }

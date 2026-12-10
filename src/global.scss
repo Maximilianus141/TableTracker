@@ -79,3 +79,23 @@ ion-button[disabled] {
 ion-note {
   color: var(--tt-muted);
 }
+
+ion-alert {
+  --background: var(--tt-surface);
+  --color: var(--tt-ink);
+  --backdrop-opacity: 0.62;
+}
+
+ion-alert .alert-message,
+ion-alert .alert-radio-label,
+ion-alert .alert-input {
+  color: var(--tt-ink);
+}
+
+ion-alert .alert-radio-icon {
+  border-color: var(--tt-gold);
+}
+
+ion-alert .alert-radio-inner {
+  background: var(--tt-gold);
+}

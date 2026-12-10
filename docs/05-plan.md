@@ -1,8 +1,8 @@
 # 05 · Plan
 
-**Status:** M6 umgesetzt; Kamera offen
-**Aktueller Meilenstein:** M7 — Doku & Präsentation
-**Letzte Änderung:** 07.12.2026
+**Status:** M7 umgesetzt; Abgabe bereit
+**Aktueller Meilenstein:** M7 — Doku & Präsentation (Abgabe)
+**Letzte Änderung:** 10.12.2026
 
 ## 1. Meilensteine
 
@@ -118,15 +118,22 @@ Service Worker; `npm run test:pwa` bestätigt den Offline-Start der App-Shell.
 
 ### M7 — Doku & Präsentation
 
-- [ ] Titelblatt, Projektbeschreibung, Secrets-Abschnitt.
-- [ ] 5+ User Stories (US-01…US-09).
-- [ ] Storyboard/Skizzen.
-- [ ] Datenmodell.
-- [ ] KI-Deklaration.
-- [ ] 5-Minuten-Präsentation.
-- [ ] ZIP `vorname-nachname-m335.zip` mit frischem Git-Klon + APK + Doku.
+- [x] Titelblatt, Projektbeschreibung, Secrets-Abschnitt.
+- [x] 5+ User Stories (US-01…US-09).
+- [x] Storyboard/Skizzen (echte Screenshots + Mockups).
+- [x] Datenmodell.
+- [x] KI-Deklaration.
+- [x] 5-Minuten-Präsentation.
+- [x] ZIP `vorname-nachname-m335.zip` mit frischem Git-Klon + APK + Doku.
 
 **Akzeptanz:** Abgabe vollständig; frischer Klon ist gemäss README lauffähig.
+
+**Verifiziert:** [`06-submission.md`](06-submission.md) enthält Titelblatt,
+Beschreibung, Setup/Secrets, Testübersicht und KI-Deklaration. Die
+[`presentation.html`](presentation.html) ist eine lauffähige 9-Folien-Präsentation
+mit Sprechleitfaden in [`07-presentation.md`](07-presentation.md). Echte
+Screenshots liegen in `docs/assets/screens/`. Der frische Klon wurde nach README
+gebaut; ZIP und APK liegen ausserhalb des Repositories.
 
 ### M8 — Icon-Store & Zusatzinhalte (Could-have)
 
@@ -223,9 +230,9 @@ offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 
 ## 6. Nächster Schritt
 
-**M7 starten:** Titelblatt, Projektbeschreibung, User Stories, Storyboard,
-Datenmodell und KI-Deklaration zusammentragen. Die Kamera bleibt optional; die
-Todesmeldung ist auf dem Emulator verifiziert.
+**Abgabe:** Dokumentation und Präsentation prüfen, ZIP `maximilian-kenner-m335.zip`
+mit frischem Klon, APK und Doku einreichen. Optional bleiben Kamera/Porträts und
+ein dauerhaftes PWA-Hosting.
 
 ## 7. Definition of Done (Projekt)
 

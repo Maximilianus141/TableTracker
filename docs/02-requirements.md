@@ -1,7 +1,8 @@
 # 02 · Requirements
 
-**Status:** Planung / Pre-Scaffold
+**Status:** Umgesetzt (M0–M6)
 **Quelle:** [`../../Projektarbeit.md`](../../Projektarbeit.md), [`01-product-brief.md`](01-product-brief.md)
+**Abnahme:** [`06-submission.md`](06-submission.md)
 
 ## 1. Modul-Rahmenbedingungen
 
@@ -25,7 +26,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 | DI-01 | Verbindungseigenschaften | `@capacitor/network` | Online-/Offline-Status, Sync auslösen |
 | DI-02 | Lokale Speicherung / Offline | `@capacitor/preferences` | Cache und Sync-Queue |
 | DI-03 | Benachrichtigungen | `@capacitor/local-notifications` | Todesmeldung bei 0 HP |
-| DI-04 | Kamera | `@capacitor/camera` | Charakterporträt |
+| DI-04 | Kamera | `@capacitor/camera` | Charakterporträt (optional, nicht umgesetzt) |
 
 ## 3. MoSCoW
 
@@ -49,7 +50,7 @@ Vier Schnittstellen sind eingeplant; drei sind Pflicht.
 - Würfelroller mit Modifikator und Historie.
 - Lokale Benachrichtigung, wenn ein Charakter der Party auf 0 HP fällt.
 - Sync-Status / Zeitpunkt der letzten Synchronisierung.
-- Charakterporträt per Kamera.
+- Charakterporträt per Kamera (optional, nicht umgesetzt).
 - Oberfläche auf Deutsch/Englisch umschaltbar.
 
 ### Could have
@@ -161,10 +162,10 @@ Zuverlässigkeit im Offline-Betrieb.
 |---|---|
 | Mindestens 4 Ansichten | Gruppe, Charakter, Inventar, Würfel + Einstellungen-Sheet |
 | Supabase-CRUD | `characters`, `inventory_items`, `parties`, `dice_rolls` |
-| Mindestens 3 Geräteschnittstellen | Network, Preferences, Notifications, Camera |
-| Theming | Design-Tokens, Icon, Splash |
+| Mindestens 3 Geräteschnittstellen | Network, Preferences, Notifications; Status Bar als vierte |
+| Theming | Design-Tokens, Icon, Splash, PWA-Manifest |
 | Manueller Dark Mode | Toggle in Einstellungen, persistiert |
 | 5+ User Stories | US-01 bis US-09 |
-| Storyboard | [`04-screens-and-navigation.md`](04-screens-and-navigation.md) + `../../Storyboard.html` |
-| Datenmodell | [`03-data-model.md`](03-data-model.md) |
-| KI-Deklaration | Abschlussdokumentation |
+| Storyboard | [`04-screens-and-navigation.md`](04-screens-and-navigation.md), echte Screenshots + `../../Storyboard.html` |
+| Datenmodell | [`03-data-model.md`](03-data-model.md), [`03a-erm.md`](03a-erm.md) |
+| KI-Deklaration | [`06-submission.md`](06-submission.md#8-ki-deklaration) |

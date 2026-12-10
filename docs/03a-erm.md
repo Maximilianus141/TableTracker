@@ -1,6 +1,6 @@
 # 03a · ERM (Entity-Relationship-Modell)
 
-**Status:** Planung / Pre-Scaffold
+**Status:** Umgesetzt (M0–M6)
 **Basis:** [`03-data-model.md`](03-data-model.md) · Supabase Postgres
 **Notation:** Crow's Foot (logisches ERM) + Kardinalitätstabelle
 
@@ -8,6 +8,8 @@
 
 > Rasterversion für Präsentationen: [`03a-erm.png`](03a-erm.png).
 > Der Mermaid-Quelltext steht in Abschnitt 2 und ist die editierbare Vorlage.
+> Seit M2 enthält `inventory_items` zusätzlich das optionale Feld `icon`; die
+> Grafik zeigt den ursprünglichen Planungsstand.
 
 ## 1. Zweck
 
@@ -75,6 +77,7 @@ erDiagram
         text category
         int quantity
         text description
+        text icon "optional"
         boolean equipped
         timestamptz updated_at
         timestamptz created_at

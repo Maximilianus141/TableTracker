@@ -1,6 +1,6 @@
 # 03 · Datenmodell
 
-**Status:** Planung / Pre-Scaffold
+**Status:** Umgesetzt (M0–M6)
 **Datenbank:** Supabase Postgres
 **Auth:** anonyme Anmeldung (Entscheidung D01)
 
@@ -83,11 +83,14 @@ Unique: `(party_id, user_id)`.
 | `category` | `text` | `Waffe`, `Rüstung`, `Trank`, `Ausrüstung`, `Verbrauch`, `Sonstiges` |
 | `quantity` | `int` | Default 1, ≥ 1 |
 | `description` | `text` | optional |
+| `icon` | `text` | optional; ID aus dem Icon-Katalog, sonst Kategorie-Default |
 | `equipped` | `boolean` | Default false |
 | `updated_at` | `timestamptz` | Trigger |
 | `created_at` | `timestamptz` | Default `now()` |
 
-Die Kategorie bestimmt das Icon im UI (kein separates Icon-Feld nötig).
+Das Icon ist optional. Ohne Auswahl bestimmt die Kategorie das Standard-Icon;
+mit Auswahl wird die ID aus `item-icons.generated.ts` gespeichert. Die Migration
+`20261207150000_inventory_icons.sql` ergänzt das Feld idempotent.
 
 ### `dice_rolls` (Should)
 
@@ -164,8 +167,8 @@ atomar entstehen. Keine `service_role`-Keys im Client.
 
 ## 7. Offene Punkte
 
-- Porträt: Supabase Storage (`portraits`-Bucket) oder lokaler Cache? Entscheidung
-  fällt in M5; `portrait_url` ist optional.
-- Anonyme Auth vs. simulierte Anmeldung: aktuelle Annahme anonym.
-- Wer darf Charaktere bearbeiten: Owner (aktuell) oder auch `gm`? DM-Tools sind
-  out of scope; `role` bleibt vorerst nur ein Anzeigefeld.
+- Porträt: Supabase Storage oder lokaler Cache? Kamera ist optional und in dieser
+  Iteration **nicht umgesetzt**; `portrait_url` bleibt ungenutzt.
+- Anonyme Auth ist umgesetzt und getestet.
+- Charaktere/Inventar werden nur vom Owner geschrieben; `role` ist derzeit ein
+  Anzeigefeld (keine DM-Schreibrechte).

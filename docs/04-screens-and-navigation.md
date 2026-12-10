@@ -1,7 +1,8 @@
 # 04 · Screens & Navigation
 
-**Status:** Planung / Pre-Scaffold
-**Visuelle Quelle:** [`../../Storyboard.html`](../../Storyboard.html) (interaktiv),
+**Status:** Umgesetzt (M0–M6)
+**Visuelle Quelle:** echte Screenshots in [`assets/screens/`](assets/screens/),
+[`../../Storyboard.html`](../../Storyboard.html) (interaktiv),
 [`../../Storyboard-Mockup.jpg`](../../Storyboard-Mockup.jpg)
 
 ## 1. Navigationsmodell
@@ -17,9 +18,11 @@ Zahnrad im Header
 └── Einstellungen (Bottom-Sheet, kein eigener Tab)
 ```
 
-- Die vier Tabs liegen in einem horizontalen Swipe-Pager (`scroll-snap` bzw.
-  Ionic-Swiper). Wischen und Tab-Tap führen zum gleichen Ziel.
-- Tab-Bar, Dots und Pfeile spiegeln die aktive Seite.
+- Die vier Tabs werden über die Ionic-Tabs und eine eigene Swipe-Directive
+  gewechselt. Wischen und Tab-Tap führen zum gleichen Ziel.
+- Nur der Seiteninhalt erhält eine kurze Einblend-Animation; die Tab-Bar bleibt
+  fest stehen.
+- Tab-Bar und aktive Seite bleiben synchron.
 - Die Einstellungen öffnen sich als Sheet über dem aktuellen Screen; sie sind
   kein fünfter Tab.
 - Beim Wechsel werden keine ungespeicherten Formulare still verworfen.
@@ -79,6 +82,7 @@ Zahnrad im Header
 - „Gruppe erstellen“ / „Gruppe beitreten“.
 - Dark-/Light-Mode-Toggle (persistiert).
 - Sprachumschaltung Deutsch/Englisch (persistiert).
+- Benachrichtigungen: Todesmeldung ein/aus + Test-Benachrichtigung.
 - Sync-Status und „Jetzt synchronisieren“.
 - „Party verlassen“ mit Bestätigung.
 - App-Version.
@@ -90,6 +94,7 @@ Zahnrad im Header
 3. Sheet „Gegenstand“ ausfüllen:
    - Name (Pflicht)
    - Kategorie (Select)
+   - Icon (optional; Kategorie-Default oder eigener Icon-Picker)
    - Menge (≥ 1)
    - Beschreibung (optional)
 4. „Hinzufügen“.
@@ -105,6 +110,27 @@ Jeder Screen braucht:
 - **Offline:** Banner/Status, Aktionen bleiben möglich.
 - **Error:** verständliche Meldung + Retry, keine stillen Fehler.
 - **Conflict:** Last-Write-Wins; kurze Info, welcher Stand gewonnen hat.
+
+### 4.1 Echte Screenshots (App-Stand)
+
+![Gruppenansicht](assets/screens/party.png)
+
+![Charakteransicht](assets/screens/character.png)
+
+![Inventar](assets/screens/inventory.png)
+
+![Würfel](assets/screens/dice.png)
+
+![Einstellungen](assets/screens/settings.png)
+
+![Light Mode](assets/screens/party-light.png)
+
+### 4.2 Benachrichtigungen und PWA
+
+- Todesmeldung bei 0 HP (lokal, pro Tod genau einmal); Berechtigung wird erst
+  bei Bedarf angefragt.
+- PWA: Manifest, Icons und Service Worker; App-Shell startet offline.
+- Android: eigener Splashscreen und Monogramm-Icon.
 
 ## 5. Design-Tokens
 

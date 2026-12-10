@@ -2,9 +2,9 @@
 
 > Instructions for AI coding agents working in this repository.
 >
-> **Status: M6 implemented (theming & deployment), awaiting acceptance.**
-> Branded icon/splash, PWA manifest + offline service worker, dark/light theme
-> and the Android build are in place. M7 documentation is next.
+> **Status: M7 implemented — submission ready.**
+> Documentation, AI declaration, screenshots and a 5-minute presentation are in
+> `docs/`. M0–M6 are complete; camera/portraits remain optional and unimplemented.
 
 ## 1. What this project is
 
@@ -38,12 +38,12 @@ implementation; update them when a decision changes.
 
 ## 3. Current milestone
 
-**M6 — Theming & Deployment is implemented, awaiting acceptance.** M0–M5 are
-done. The app has a branded icon/splash, a PWA manifest with an offline service
-worker, and a persisted manual dark/light theme. M7 (documentation and
-presentation) is the next milestone. The death notification and its icon were
-verified on the Pixel emulator. Still open: invite the lecturer, and decide on
-the optional camera portrait.
+**M7 — documentation & presentation is implemented.** All milestones M0–M6 are
+done and tested on a real Android device. The final report is
+`docs/06-submission.md`, the deck is `docs/presentation.html`, and the speaker
+notes are `docs/07-presentation.md`. Remaining external items: invite the
+lecturer to the Supabase project and submit the ZIP. The camera portrait remains
+optional/open.
 
 ## 4. Scope guardrails
 

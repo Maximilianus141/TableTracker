@@ -36,6 +36,10 @@ Splashscreen für Web und Android. Die PWA hat ein Manifest, Icons und einen
 Service Worker, der die App-Shell offline startet. Dark/Light bleibt manuell
 umschaltbar und wird gespeichert.
 
+M7 — Doku & Präsentation: Abschlussdokumentation, KI-Deklaration, echte
+Screenshots, 5-Minuten-Präsentation und Abgabe-Checkliste. Einstieg:
+[`docs/06-submission.md`](docs/06-submission.md).
+
 ## Stack
 
 - Ionic 9 + Angular 22 (Standalone Components, Signals)
@@ -160,6 +164,10 @@ gehört niemals in die App oder ins Repository.
 
 ## Dokumentation
 
+- [docs/06-submission.md](docs/06-submission.md) — Abschlussdokumentation,
+  Setup/Secrets, Tests und KI-Deklaration
+- [docs/presentation.html](docs/presentation.html) — 5-Minuten-Präsentation
+- [docs/07-presentation.md](docs/07-presentation.md) — Sprechleitfaden und Demo-Checkliste
 - [AGENT.md](AGENT.md) — Arbeitsanweisungen und Architektur
 - [docs/01-product-brief.md](docs/01-product-brief.md)
 - [docs/02-requirements.md](docs/02-requirements.md)

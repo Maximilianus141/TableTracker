@@ -3,8 +3,8 @@
 **Projekt:** TableTrack
 **Modul:** ÜK 335 – Mobile Applikation mit dem Ionic-Framework realisieren
 **Autor:** Maximilian Kenner
-**Status:** Planung / Pre-Scaffold
-**Stand:** 04.12.2026
+**Status:** Umgesetzt (M0–M6), Abgabe M7
+**Stand:** 10.12.2026
 
 ## Pitch
 
@@ -49,6 +49,8 @@ Informationen, sobald jemand offline ist.
 - Vier Tabs: **Gruppe, Charakter, Inventar, Würfel**; Einstellungen als Sheet.
 - Wischen zwischen den Tabs; Tab-Bar bleibt synchron.
 - Eigenes Theming (Name, Icon, Splash) und manueller Dark/Light Mode.
+- Todesmeldung, wenn ein Charakter der Party auf 0 HP fällt.
+- Auswählbare Item-Icons aus einem offline gebündelten Icon-Satz.
 
 ### Bewusst nicht in dieser Iteration
 
@@ -57,6 +59,7 @@ Informationen, sobald jemand offline ist.
 - Chat, Sprache, komplexe Mehrspieler-Funktionen.
 - Passwort-/OAuth-Login.
 - Komplexes Offline-Konflikt-Merge.
+- Kamera/Charakterporträts (optional; nicht umgesetzt).
 
 ## Erfolgskriterien
 

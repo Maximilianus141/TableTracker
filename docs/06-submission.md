@@ -22,7 +22,6 @@
 6. [Setup und Secrets](#6-setup-und-secrets)
 7. [Tests und Verifikation](#7-tests-und-verifikation)
 8. [KI-Deklaration](#8-ki-deklaration)
-9. [Abgabe-Checkliste](#9-abgabe-checkliste)
 
 ---
 
@@ -409,26 +408,4 @@ Tab-Bar animiert wird.
   Modell übergeben.
 - Der Autor trägt die Verantwortung für den gesamten eingereichten Code und die
   Dokumentation.
-
-Ort, Datum: __________________________  
-Unterschrift: _________________________
-
----
-
-## 9. Abgabe-Checkliste
-
-- [x] PWA-Build in `www/`
-- [x] Android-Debug-APK
-- [x] Projektbeschreibung und Titelblatt
-- [x] 5+ User Stories (US-01 bis US-10)
-- [x] Storyboard/Skizzen und echte Screenshots
-- [x] Datenmodell und ERM
-- [x] Secrets-/Setup-Abschnitt
-- [x] KI-Deklaration
-- [x] 5-Minuten-Präsentation
-- [x] Frischer Git-Klon gemäss README geprüft
-- [x] Abgabe-ZIP mit Klon, APK und Doku erstellt
-- [x] PDF-Versionen von Dokumentation und Präsentation
-- [ ] Dozent*in als Supabase-Developer eingeladen (extern)
-- [ ] PWA dauerhaft gehostet (optional)
 

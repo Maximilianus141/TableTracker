@@ -139,9 +139,10 @@ mit Sprechleitfaden in [`07-presentation.md`](07-presentation.md). Echte
 Screenshots liegen in `docs/assets/screens/`.
 
 Frischer Klon von Commit `ad75e59`: `npm ci`, Lint, 47 Unit-Tests, 8 E2E-Tests,
-Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
-`../maximilian-kenner-m335.zip` (ca. 49 MB) enthält den Klon, die APK, die
-Dokumentation und den PWA-Build. Die
+Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Die Abgabe
+besteht aus zwei ZIPs: `maximilian-kenner-m335.zip` (APK, Doku, PWA-Build) und
+`maximilian-kenner-m335-quellcode.zip` (Quellcode inkl. `.git`), je unter 30 MB.
+Die
 Abschlussdokumentation liegt zusätzlich als A4-PDF
 ([`06-submission.pdf`](06-submission.pdf)) bei.
 

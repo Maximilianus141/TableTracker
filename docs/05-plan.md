@@ -110,8 +110,8 @@ funktioniert.
 **Verifiziert:** TableTrack-Name, Gold-Monogramm-Icon, Splashscreen und
 Benachrichtigungssymbol sind in Web und Android eingebaut. Der Start-Splash
 nutzt das Konzept aus `docs/assets/splash-concept.svg` (TTRPG-Linienmuster) mit
-Monogramm und Wortmarke. Android 12+ erzwingt einen System-Splash; er zeigt
-dasselbe Artwork in verkleinerter Form. Danach übernimmt ein natives
+Monogramm und Wortmarke. Android 12+ erzwingt einen System-Splash; er zeigt das
+App-Icon. Danach übernimmt ein natives
 Vollbild-Splash-Overlay mit dem vollständigen Artwork, das bis zum App-Ready und
 mindestens 700 ms sichtbar bleibt. Der Web-Splash ist inline und lädt seine
 Bilder vor. Die APK wurde auf dem Pixel-Emulator installiert,

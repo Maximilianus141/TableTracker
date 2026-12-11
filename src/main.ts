@@ -34,7 +34,7 @@ function hideSplash(): void {
 // The static splash in index.html covers the first render. It disappears when
 // the initial data is loaded, with a safety timeout for failed connections.
 window.addEventListener('tabletrack:ready', hideSplash, { once: true });
-window.setTimeout(hideSplash, 3000);
+window.setTimeout(hideSplash, 6000);
 
 bootstrapApplication(AppComponent, {
   providers: [

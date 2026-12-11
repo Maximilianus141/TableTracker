@@ -210,7 +210,9 @@ nicht verwendet.
 - Android-Debug-APK mit eigenem Icon, Splashscreen und Todesmeldung.
 - Der Start-Splash nutzt das TTRPG-Linienmuster aus
   [`assets/splash-concept.svg`](assets/splash-concept.svg) mit Monogramm und
-  Wortmarke.
+  Wortmarke. Auf Android wird er über AndroidX `SplashScreen` ab dem ersten
+  Frame angezeigt; im Web ist die Splash-Markup inline und die Bilder werden
+  vorgeladen, damit kein leerer Zwischenzustand sichtbar ist.
 
 ---
 
@@ -365,6 +367,8 @@ Tab-Bar animiert wird.
   „Mehr anzeigen“, Icon wählen, Item speichern, Cache-Write und Offline-Zugriff
   auf das geladene Icon.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
+- Start-Splash bei blockiertem JavaScript geprüft: Marke und Hintergrund sind
+  bereits vor dem App-Boot vollständig sichtbar.
 - APK auf dem eigenen Android-Gerät installiert und getestet.
 
 ### 7.3 Bekannte Grenzen

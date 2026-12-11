@@ -188,6 +188,306 @@ export const ITEM_ICONS: readonly ItemIconOption[] = [
     "label": "Shield 23"
   },
   {
+    "id": "armor/belt_01",
+    "src": "assets/item-icons/armor/belt_01.png",
+    "group": "armor",
+    "label": "Belt 01"
+  },
+  {
+    "id": "armor/belt_02",
+    "src": "assets/item-icons/armor/belt_02.png",
+    "group": "armor",
+    "label": "Belt 02"
+  },
+  {
+    "id": "armor/belt_03",
+    "src": "assets/item-icons/armor/belt_03.png",
+    "group": "armor",
+    "label": "Belt 03"
+  },
+  {
+    "id": "armor/belt_04",
+    "src": "assets/item-icons/armor/belt_04.png",
+    "group": "armor",
+    "label": "Belt 04"
+  },
+  {
+    "id": "armor/belt_05",
+    "src": "assets/item-icons/armor/belt_05.png",
+    "group": "armor",
+    "label": "Belt 05"
+  },
+  {
+    "id": "armor/belt_06",
+    "src": "assets/item-icons/armor/belt_06.png",
+    "group": "armor",
+    "label": "Belt 06"
+  },
+  {
+    "id": "armor/belt_07",
+    "src": "assets/item-icons/armor/belt_07.png",
+    "group": "armor",
+    "label": "Belt 07"
+  },
+  {
+    "id": "armor/belt_08",
+    "src": "assets/item-icons/armor/belt_08.png",
+    "group": "armor",
+    "label": "Belt 08"
+  },
+  {
+    "id": "armor/belt_09",
+    "src": "assets/item-icons/armor/belt_09.png",
+    "group": "armor",
+    "label": "Belt 09"
+  },
+  {
+    "id": "armor/belt_10",
+    "src": "assets/item-icons/armor/belt_10.png",
+    "group": "armor",
+    "label": "Belt 10"
+  },
+  {
+    "id": "armor/chest_01",
+    "src": "assets/item-icons/armor/chest_01.png",
+    "group": "armor",
+    "label": "Chest 01"
+  },
+  {
+    "id": "armor/chest_02",
+    "src": "assets/item-icons/armor/chest_02.png",
+    "group": "armor",
+    "label": "Chest 02"
+  },
+  {
+    "id": "armor/chest_03",
+    "src": "assets/item-icons/armor/chest_03.png",
+    "group": "armor",
+    "label": "Chest 03"
+  },
+  {
+    "id": "armor/chest_04",
+    "src": "assets/item-icons/armor/chest_04.png",
+    "group": "armor",
+    "label": "Chest 04"
+  },
+  {
+    "id": "armor/chest_05",
+    "src": "assets/item-icons/armor/chest_05.png",
+    "group": "armor",
+    "label": "Chest 05"
+  },
+  {
+    "id": "armor/chest_06",
+    "src": "assets/item-icons/armor/chest_06.png",
+    "group": "armor",
+    "label": "Chest 06"
+  },
+  {
+    "id": "armor/chest_07",
+    "src": "assets/item-icons/armor/chest_07.png",
+    "group": "armor",
+    "label": "Chest 07"
+  },
+  {
+    "id": "armor/chest_08",
+    "src": "assets/item-icons/armor/chest_08.png",
+    "group": "armor",
+    "label": "Chest 08"
+  },
+  {
+    "id": "armor/chest_09",
+    "src": "assets/item-icons/armor/chest_09.png",
+    "group": "armor",
+    "label": "Chest 09"
+  },
+  {
+    "id": "armor/chest_10",
+    "src": "assets/item-icons/armor/chest_10.png",
+    "group": "armor",
+    "label": "Chest 10"
+  },
+  {
+    "id": "armor/foot_01",
+    "src": "assets/item-icons/armor/foot_01.png",
+    "group": "armor",
+    "label": "Foot 01"
+  },
+  {
+    "id": "armor/foot_02",
+    "src": "assets/item-icons/armor/foot_02.png",
+    "group": "armor",
+    "label": "Foot 02"
+  },
+  {
+    "id": "armor/foot_03",
+    "src": "assets/item-icons/armor/foot_03.png",
+    "group": "armor",
+    "label": "Foot 03"
+  },
+  {
+    "id": "armor/foot_04",
+    "src": "assets/item-icons/armor/foot_04.png",
+    "group": "armor",
+    "label": "Foot 04"
+  },
+  {
+    "id": "armor/foot_05",
+    "src": "assets/item-icons/armor/foot_05.png",
+    "group": "armor",
+    "label": "Foot 05"
+  },
+  {
+    "id": "armor/foot_06",
+    "src": "assets/item-icons/armor/foot_06.png",
+    "group": "armor",
+    "label": "Foot 06"
+  },
+  {
+    "id": "armor/foot_07",
+    "src": "assets/item-icons/armor/foot_07.png",
+    "group": "armor",
+    "label": "Foot 07"
+  },
+  {
+    "id": "armor/foot_08",
+    "src": "assets/item-icons/armor/foot_08.png",
+    "group": "armor",
+    "label": "Foot 08"
+  },
+  {
+    "id": "armor/foot_09",
+    "src": "assets/item-icons/armor/foot_09.png",
+    "group": "armor",
+    "label": "Foot 09"
+  },
+  {
+    "id": "armor/foot_10",
+    "src": "assets/item-icons/armor/foot_10.png",
+    "group": "armor",
+    "label": "Foot 10"
+  },
+  {
+    "id": "armor/head_01",
+    "src": "assets/item-icons/armor/head_01.png",
+    "group": "armor",
+    "label": "Head 01"
+  },
+  {
+    "id": "armor/head_02",
+    "src": "assets/item-icons/armor/head_02.png",
+    "group": "armor",
+    "label": "Head 02"
+  },
+  {
+    "id": "armor/head_03",
+    "src": "assets/item-icons/armor/head_03.png",
+    "group": "armor",
+    "label": "Head 03"
+  },
+  {
+    "id": "armor/head_04",
+    "src": "assets/item-icons/armor/head_04.png",
+    "group": "armor",
+    "label": "Head 04"
+  },
+  {
+    "id": "armor/head_05",
+    "src": "assets/item-icons/armor/head_05.png",
+    "group": "armor",
+    "label": "Head 05"
+  },
+  {
+    "id": "armor/head_06",
+    "src": "assets/item-icons/armor/head_06.png",
+    "group": "armor",
+    "label": "Head 06"
+  },
+  {
+    "id": "armor/head_07",
+    "src": "assets/item-icons/armor/head_07.png",
+    "group": "armor",
+    "label": "Head 07"
+  },
+  {
+    "id": "armor/head_08",
+    "src": "assets/item-icons/armor/head_08.png",
+    "group": "armor",
+    "label": "Head 08"
+  },
+  {
+    "id": "armor/head_09",
+    "src": "assets/item-icons/armor/head_09.png",
+    "group": "armor",
+    "label": "Head 09"
+  },
+  {
+    "id": "armor/head_10",
+    "src": "assets/item-icons/armor/head_10.png",
+    "group": "armor",
+    "label": "Head 10"
+  },
+  {
+    "id": "armor/wrist_01",
+    "src": "assets/item-icons/armor/wrist_01.png",
+    "group": "armor",
+    "label": "Wrist 01"
+  },
+  {
+    "id": "armor/wrist_02",
+    "src": "assets/item-icons/armor/wrist_02.png",
+    "group": "armor",
+    "label": "Wrist 02"
+  },
+  {
+    "id": "armor/wrist_03",
+    "src": "assets/item-icons/armor/wrist_03.png",
+    "group": "armor",
+    "label": "Wrist 03"
+  },
+  {
+    "id": "armor/wrist_04",
+    "src": "assets/item-icons/armor/wrist_04.png",
+    "group": "armor",
+    "label": "Wrist 04"
+  },
+  {
+    "id": "armor/wrist_05",
+    "src": "assets/item-icons/armor/wrist_05.png",
+    "group": "armor",
+    "label": "Wrist 05"
+  },
+  {
+    "id": "armor/wrist_06",
+    "src": "assets/item-icons/armor/wrist_06.png",
+    "group": "armor",
+    "label": "Wrist 06"
+  },
+  {
+    "id": "armor/wrist_07",
+    "src": "assets/item-icons/armor/wrist_07.png",
+    "group": "armor",
+    "label": "Wrist 07"
+  },
+  {
+    "id": "armor/wrist_08",
+    "src": "assets/item-icons/armor/wrist_08.png",
+    "group": "armor",
+    "label": "Wrist 08"
+  },
+  {
+    "id": "armor/wrist_09",
+    "src": "assets/item-icons/armor/wrist_09.png",
+    "group": "armor",
+    "label": "Wrist 09"
+  },
+  {
+    "id": "armor/wrist_10",
+    "src": "assets/item-icons/armor/wrist_10.png",
+    "group": "armor",
+    "label": "Wrist 10"
+  },
+  {
     "id": "weapons/damascus_sword",
     "src": "assets/item-icons/weapons/damascus_sword.png",
     "group": "weapons",
@@ -853,6 +1153,311 @@ export const ITEM_ICON_GROUPS: readonly { id: string; icons: readonly ItemIconOp
         "src": "assets/item-icons/shields/shield_23.png",
         "group": "shields",
         "label": "Shield 23"
+      }
+    ]
+  },
+  {
+    "id": "armor",
+    "icons": [
+      {
+        "id": "armor/belt_01",
+        "src": "assets/item-icons/armor/belt_01.png",
+        "group": "armor",
+        "label": "Belt 01"
+      },
+      {
+        "id": "armor/belt_02",
+        "src": "assets/item-icons/armor/belt_02.png",
+        "group": "armor",
+        "label": "Belt 02"
+      },
+      {
+        "id": "armor/belt_03",
+        "src": "assets/item-icons/armor/belt_03.png",
+        "group": "armor",
+        "label": "Belt 03"
+      },
+      {
+        "id": "armor/belt_04",
+        "src": "assets/item-icons/armor/belt_04.png",
+        "group": "armor",
+        "label": "Belt 04"
+      },
+      {
+        "id": "armor/belt_05",
+        "src": "assets/item-icons/armor/belt_05.png",
+        "group": "armor",
+        "label": "Belt 05"
+      },
+      {
+        "id": "armor/belt_06",
+        "src": "assets/item-icons/armor/belt_06.png",
+        "group": "armor",
+        "label": "Belt 06"
+      },
+      {
+        "id": "armor/belt_07",
+        "src": "assets/item-icons/armor/belt_07.png",
+        "group": "armor",
+        "label": "Belt 07"
+      },
+      {
+        "id": "armor/belt_08",
+        "src": "assets/item-icons/armor/belt_08.png",
+        "group": "armor",
+        "label": "Belt 08"
+      },
+      {
+        "id": "armor/belt_09",
+        "src": "assets/item-icons/armor/belt_09.png",
+        "group": "armor",
+        "label": "Belt 09"
+      },
+      {
+        "id": "armor/belt_10",
+        "src": "assets/item-icons/armor/belt_10.png",
+        "group": "armor",
+        "label": "Belt 10"
+      },
+      {
+        "id": "armor/chest_01",
+        "src": "assets/item-icons/armor/chest_01.png",
+        "group": "armor",
+        "label": "Chest 01"
+      },
+      {
+        "id": "armor/chest_02",
+        "src": "assets/item-icons/armor/chest_02.png",
+        "group": "armor",
+        "label": "Chest 02"
+      },
+      {
+        "id": "armor/chest_03",
+        "src": "assets/item-icons/armor/chest_03.png",
+        "group": "armor",
+        "label": "Chest 03"
+      },
+      {
+        "id": "armor/chest_04",
+        "src": "assets/item-icons/armor/chest_04.png",
+        "group": "armor",
+        "label": "Chest 04"
+      },
+      {
+        "id": "armor/chest_05",
+        "src": "assets/item-icons/armor/chest_05.png",
+        "group": "armor",
+        "label": "Chest 05"
+      },
+      {
+        "id": "armor/chest_06",
+        "src": "assets/item-icons/armor/chest_06.png",
+        "group": "armor",
+        "label": "Chest 06"
+      },
+      {
+        "id": "armor/chest_07",
+        "src": "assets/item-icons/armor/chest_07.png",
+        "group": "armor",
+        "label": "Chest 07"
+      },
+      {
+        "id": "armor/chest_08",
+        "src": "assets/item-icons/armor/chest_08.png",
+        "group": "armor",
+        "label": "Chest 08"
+      },
+      {
+        "id": "armor/chest_09",
+        "src": "assets/item-icons/armor/chest_09.png",
+        "group": "armor",
+        "label": "Chest 09"
+      },
+      {
+        "id": "armor/chest_10",
+        "src": "assets/item-icons/armor/chest_10.png",
+        "group": "armor",
+        "label": "Chest 10"
+      },
+      {
+        "id": "armor/foot_01",
+        "src": "assets/item-icons/armor/foot_01.png",
+        "group": "armor",
+        "label": "Foot 01"
+      },
+      {
+        "id": "armor/foot_02",
+        "src": "assets/item-icons/armor/foot_02.png",
+        "group": "armor",
+        "label": "Foot 02"
+      },
+      {
+        "id": "armor/foot_03",
+        "src": "assets/item-icons/armor/foot_03.png",
+        "group": "armor",
+        "label": "Foot 03"
+      },
+      {
+        "id": "armor/foot_04",
+        "src": "assets/item-icons/armor/foot_04.png",
+        "group": "armor",
+        "label": "Foot 04"
+      },
+      {
+        "id": "armor/foot_05",
+        "src": "assets/item-icons/armor/foot_05.png",
+        "group": "armor",
+        "label": "Foot 05"
+      },
+      {
+        "id": "armor/foot_06",
+        "src": "assets/item-icons/armor/foot_06.png",
+        "group": "armor",
+        "label": "Foot 06"
+      },
+      {
+        "id": "armor/foot_07",
+        "src": "assets/item-icons/armor/foot_07.png",
+        "group": "armor",
+        "label": "Foot 07"
+      },
+      {
+        "id": "armor/foot_08",
+        "src": "assets/item-icons/armor/foot_08.png",
+        "group": "armor",
+        "label": "Foot 08"
+      },
+      {
+        "id": "armor/foot_09",
+        "src": "assets/item-icons/armor/foot_09.png",
+        "group": "armor",
+        "label": "Foot 09"
+      },
+      {
+        "id": "armor/foot_10",
+        "src": "assets/item-icons/armor/foot_10.png",
+        "group": "armor",
+        "label": "Foot 10"
+      },
+      {
+        "id": "armor/head_01",
+        "src": "assets/item-icons/armor/head_01.png",
+        "group": "armor",
+        "label": "Head 01"
+      },
+      {
+        "id": "armor/head_02",
+        "src": "assets/item-icons/armor/head_02.png",
+        "group": "armor",
+        "label": "Head 02"
+      },
+      {
+        "id": "armor/head_03",
+        "src": "assets/item-icons/armor/head_03.png",
+        "group": "armor",
+        "label": "Head 03"
+      },
+      {
+        "id": "armor/head_04",
+        "src": "assets/item-icons/armor/head_04.png",
+        "group": "armor",
+        "label": "Head 04"
+      },
+      {
+        "id": "armor/head_05",
+        "src": "assets/item-icons/armor/head_05.png",
+        "group": "armor",
+        "label": "Head 05"
+      },
+      {
+        "id": "armor/head_06",
+        "src": "assets/item-icons/armor/head_06.png",
+        "group": "armor",
+        "label": "Head 06"
+      },
+      {
+        "id": "armor/head_07",
+        "src": "assets/item-icons/armor/head_07.png",
+        "group": "armor",
+        "label": "Head 07"
+      },
+      {
+        "id": "armor/head_08",
+        "src": "assets/item-icons/armor/head_08.png",
+        "group": "armor",
+        "label": "Head 08"
+      },
+      {
+        "id": "armor/head_09",
+        "src": "assets/item-icons/armor/head_09.png",
+        "group": "armor",
+        "label": "Head 09"
+      },
+      {
+        "id": "armor/head_10",
+        "src": "assets/item-icons/armor/head_10.png",
+        "group": "armor",
+        "label": "Head 10"
+      },
+      {
+        "id": "armor/wrist_01",
+        "src": "assets/item-icons/armor/wrist_01.png",
+        "group": "armor",
+        "label": "Wrist 01"
+      },
+      {
+        "id": "armor/wrist_02",
+        "src": "assets/item-icons/armor/wrist_02.png",
+        "group": "armor",
+        "label": "Wrist 02"
+      },
+      {
+        "id": "armor/wrist_03",
+        "src": "assets/item-icons/armor/wrist_03.png",
+        "group": "armor",
+        "label": "Wrist 03"
+      },
+      {
+        "id": "armor/wrist_04",
+        "src": "assets/item-icons/armor/wrist_04.png",
+        "group": "armor",
+        "label": "Wrist 04"
+      },
+      {
+        "id": "armor/wrist_05",
+        "src": "assets/item-icons/armor/wrist_05.png",
+        "group": "armor",
+        "label": "Wrist 05"
+      },
+      {
+        "id": "armor/wrist_06",
+        "src": "assets/item-icons/armor/wrist_06.png",
+        "group": "armor",
+        "label": "Wrist 06"
+      },
+      {
+        "id": "armor/wrist_07",
+        "src": "assets/item-icons/armor/wrist_07.png",
+        "group": "armor",
+        "label": "Wrist 07"
+      },
+      {
+        "id": "armor/wrist_08",
+        "src": "assets/item-icons/armor/wrist_08.png",
+        "group": "armor",
+        "label": "Wrist 08"
+      },
+      {
+        "id": "armor/wrist_09",
+        "src": "assets/item-icons/armor/wrist_09.png",
+        "group": "armor",
+        "label": "Wrist 09"
+      },
+      {
+        "id": "armor/wrist_10",
+        "src": "assets/item-icons/armor/wrist_10.png",
+        "group": "armor",
+        "label": "Wrist 10"
       }
     ]
   },
@@ -1539,6 +2144,306 @@ const ITEM_ICON_INDEX: Readonly<Record<string, ItemIconOption>> = {
     "src": "assets/item-icons/shields/shield_23.png",
     "group": "shields",
     "label": "Shield 23"
+  },
+  "armor/belt_01": {
+    "id": "armor/belt_01",
+    "src": "assets/item-icons/armor/belt_01.png",
+    "group": "armor",
+    "label": "Belt 01"
+  },
+  "armor/belt_02": {
+    "id": "armor/belt_02",
+    "src": "assets/item-icons/armor/belt_02.png",
+    "group": "armor",
+    "label": "Belt 02"
+  },
+  "armor/belt_03": {
+    "id": "armor/belt_03",
+    "src": "assets/item-icons/armor/belt_03.png",
+    "group": "armor",
+    "label": "Belt 03"
+  },
+  "armor/belt_04": {
+    "id": "armor/belt_04",
+    "src": "assets/item-icons/armor/belt_04.png",
+    "group": "armor",
+    "label": "Belt 04"
+  },
+  "armor/belt_05": {
+    "id": "armor/belt_05",
+    "src": "assets/item-icons/armor/belt_05.png",
+    "group": "armor",
+    "label": "Belt 05"
+  },
+  "armor/belt_06": {
+    "id": "armor/belt_06",
+    "src": "assets/item-icons/armor/belt_06.png",
+    "group": "armor",
+    "label": "Belt 06"
+  },
+  "armor/belt_07": {
+    "id": "armor/belt_07",
+    "src": "assets/item-icons/armor/belt_07.png",
+    "group": "armor",
+    "label": "Belt 07"
+  },
+  "armor/belt_08": {
+    "id": "armor/belt_08",
+    "src": "assets/item-icons/armor/belt_08.png",
+    "group": "armor",
+    "label": "Belt 08"
+  },
+  "armor/belt_09": {
+    "id": "armor/belt_09",
+    "src": "assets/item-icons/armor/belt_09.png",
+    "group": "armor",
+    "label": "Belt 09"
+  },
+  "armor/belt_10": {
+    "id": "armor/belt_10",
+    "src": "assets/item-icons/armor/belt_10.png",
+    "group": "armor",
+    "label": "Belt 10"
+  },
+  "armor/chest_01": {
+    "id": "armor/chest_01",
+    "src": "assets/item-icons/armor/chest_01.png",
+    "group": "armor",
+    "label": "Chest 01"
+  },
+  "armor/chest_02": {
+    "id": "armor/chest_02",
+    "src": "assets/item-icons/armor/chest_02.png",
+    "group": "armor",
+    "label": "Chest 02"
+  },
+  "armor/chest_03": {
+    "id": "armor/chest_03",
+    "src": "assets/item-icons/armor/chest_03.png",
+    "group": "armor",
+    "label": "Chest 03"
+  },
+  "armor/chest_04": {
+    "id": "armor/chest_04",
+    "src": "assets/item-icons/armor/chest_04.png",
+    "group": "armor",
+    "label": "Chest 04"
+  },
+  "armor/chest_05": {
+    "id": "armor/chest_05",
+    "src": "assets/item-icons/armor/chest_05.png",
+    "group": "armor",
+    "label": "Chest 05"
+  },
+  "armor/chest_06": {
+    "id": "armor/chest_06",
+    "src": "assets/item-icons/armor/chest_06.png",
+    "group": "armor",
+    "label": "Chest 06"
+  },
+  "armor/chest_07": {
+    "id": "armor/chest_07",
+    "src": "assets/item-icons/armor/chest_07.png",
+    "group": "armor",
+    "label": "Chest 07"
+  },
+  "armor/chest_08": {
+    "id": "armor/chest_08",
+    "src": "assets/item-icons/armor/chest_08.png",
+    "group": "armor",
+    "label": "Chest 08"
+  },
+  "armor/chest_09": {
+    "id": "armor/chest_09",
+    "src": "assets/item-icons/armor/chest_09.png",
+    "group": "armor",
+    "label": "Chest 09"
+  },
+  "armor/chest_10": {
+    "id": "armor/chest_10",
+    "src": "assets/item-icons/armor/chest_10.png",
+    "group": "armor",
+    "label": "Chest 10"
+  },
+  "armor/foot_01": {
+    "id": "armor/foot_01",
+    "src": "assets/item-icons/armor/foot_01.png",
+    "group": "armor",
+    "label": "Foot 01"
+  },
+  "armor/foot_02": {
+    "id": "armor/foot_02",
+    "src": "assets/item-icons/armor/foot_02.png",
+    "group": "armor",
+    "label": "Foot 02"
+  },
+  "armor/foot_03": {
+    "id": "armor/foot_03",
+    "src": "assets/item-icons/armor/foot_03.png",
+    "group": "armor",
+    "label": "Foot 03"
+  },
+  "armor/foot_04": {
+    "id": "armor/foot_04",
+    "src": "assets/item-icons/armor/foot_04.png",
+    "group": "armor",
+    "label": "Foot 04"
+  },
+  "armor/foot_05": {
+    "id": "armor/foot_05",
+    "src": "assets/item-icons/armor/foot_05.png",
+    "group": "armor",
+    "label": "Foot 05"
+  },
+  "armor/foot_06": {
+    "id": "armor/foot_06",
+    "src": "assets/item-icons/armor/foot_06.png",
+    "group": "armor",
+    "label": "Foot 06"
+  },
+  "armor/foot_07": {
+    "id": "armor/foot_07",
+    "src": "assets/item-icons/armor/foot_07.png",
+    "group": "armor",
+    "label": "Foot 07"
+  },
+  "armor/foot_08": {
+    "id": "armor/foot_08",
+    "src": "assets/item-icons/armor/foot_08.png",
+    "group": "armor",
+    "label": "Foot 08"
+  },
+  "armor/foot_09": {
+    "id": "armor/foot_09",
+    "src": "assets/item-icons/armor/foot_09.png",
+    "group": "armor",
+    "label": "Foot 09"
+  },
+  "armor/foot_10": {
+    "id": "armor/foot_10",
+    "src": "assets/item-icons/armor/foot_10.png",
+    "group": "armor",
+    "label": "Foot 10"
+  },
+  "armor/head_01": {
+    "id": "armor/head_01",
+    "src": "assets/item-icons/armor/head_01.png",
+    "group": "armor",
+    "label": "Head 01"
+  },
+  "armor/head_02": {
+    "id": "armor/head_02",
+    "src": "assets/item-icons/armor/head_02.png",
+    "group": "armor",
+    "label": "Head 02"
+  },
+  "armor/head_03": {
+    "id": "armor/head_03",
+    "src": "assets/item-icons/armor/head_03.png",
+    "group": "armor",
+    "label": "Head 03"
+  },
+  "armor/head_04": {
+    "id": "armor/head_04",
+    "src": "assets/item-icons/armor/head_04.png",
+    "group": "armor",
+    "label": "Head 04"
+  },
+  "armor/head_05": {
+    "id": "armor/head_05",
+    "src": "assets/item-icons/armor/head_05.png",
+    "group": "armor",
+    "label": "Head 05"
+  },
+  "armor/head_06": {
+    "id": "armor/head_06",
+    "src": "assets/item-icons/armor/head_06.png",
+    "group": "armor",
+    "label": "Head 06"
+  },
+  "armor/head_07": {
+    "id": "armor/head_07",
+    "src": "assets/item-icons/armor/head_07.png",
+    "group": "armor",
+    "label": "Head 07"
+  },
+  "armor/head_08": {
+    "id": "armor/head_08",
+    "src": "assets/item-icons/armor/head_08.png",
+    "group": "armor",
+    "label": "Head 08"
+  },
+  "armor/head_09": {
+    "id": "armor/head_09",
+    "src": "assets/item-icons/armor/head_09.png",
+    "group": "armor",
+    "label": "Head 09"
+  },
+  "armor/head_10": {
+    "id": "armor/head_10",
+    "src": "assets/item-icons/armor/head_10.png",
+    "group": "armor",
+    "label": "Head 10"
+  },
+  "armor/wrist_01": {
+    "id": "armor/wrist_01",
+    "src": "assets/item-icons/armor/wrist_01.png",
+    "group": "armor",
+    "label": "Wrist 01"
+  },
+  "armor/wrist_02": {
+    "id": "armor/wrist_02",
+    "src": "assets/item-icons/armor/wrist_02.png",
+    "group": "armor",
+    "label": "Wrist 02"
+  },
+  "armor/wrist_03": {
+    "id": "armor/wrist_03",
+    "src": "assets/item-icons/armor/wrist_03.png",
+    "group": "armor",
+    "label": "Wrist 03"
+  },
+  "armor/wrist_04": {
+    "id": "armor/wrist_04",
+    "src": "assets/item-icons/armor/wrist_04.png",
+    "group": "armor",
+    "label": "Wrist 04"
+  },
+  "armor/wrist_05": {
+    "id": "armor/wrist_05",
+    "src": "assets/item-icons/armor/wrist_05.png",
+    "group": "armor",
+    "label": "Wrist 05"
+  },
+  "armor/wrist_06": {
+    "id": "armor/wrist_06",
+    "src": "assets/item-icons/armor/wrist_06.png",
+    "group": "armor",
+    "label": "Wrist 06"
+  },
+  "armor/wrist_07": {
+    "id": "armor/wrist_07",
+    "src": "assets/item-icons/armor/wrist_07.png",
+    "group": "armor",
+    "label": "Wrist 07"
+  },
+  "armor/wrist_08": {
+    "id": "armor/wrist_08",
+    "src": "assets/item-icons/armor/wrist_08.png",
+    "group": "armor",
+    "label": "Wrist 08"
+  },
+  "armor/wrist_09": {
+    "id": "armor/wrist_09",
+    "src": "assets/item-icons/armor/wrist_09.png",
+    "group": "armor",
+    "label": "Wrist 09"
+  },
+  "armor/wrist_10": {
+    "id": "armor/wrist_10",
+    "src": "assets/item-icons/armor/wrist_10.png",
+    "group": "armor",
+    "label": "Wrist 10"
   },
   "weapons/damascus_sword": {
     "id": "weapons/damascus_sword",

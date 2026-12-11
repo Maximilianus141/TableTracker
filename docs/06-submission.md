@@ -160,9 +160,10 @@ Owner die Gruppe, geht die Leitung an ein verbleibendes Mitglied über.
 ### 3.3 Inventar
 
 Vier Spalten mit Gegenstands-Slots, Kategorie-Filter, Detailpanel und
-Icon-Picker. 106 Icons aus 15 Gruppen liegen als Basis-Pack offline in der App.
+Icon-Picker. 156 Icons aus 16 Gruppen liegen als Basis-Pack offline in der App.
 Über **„Weitere Icons ansehen“** lassen sich 17 zusätzliche Packs aus Supabase
-Storage nachladen (1.264 kuratierte Icons, davon 1.184 zusätzlich zum Basis-Pack).
+Storage nachladen (1.264 kuratierte Icons, davon 1.184 zusätzlich zum Basis-Pack;
+insgesamt 1.340 auswählbare Icons).
 Der Picker lädt jeweils nur das gewählte Pack, zeigt zunächst 60 Icons pro Pack
 und lädt weitere per „Mehr anzeigen“ nach; Suche und Gruppenfilter grenzen die
 Auswahl ein. Geladene Bilder werden auf dem Gerät gecacht und bleiben offline

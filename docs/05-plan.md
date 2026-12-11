@@ -179,7 +179,7 @@ Supabase, werden beim ersten Öffnen geladen und auf dem Gerät gecacht;
 „Weitere Icons ansehen“ und der erweiterte Filter funktionieren online sowie
 offline mit bereits gecachten Packs. Bestehende Item-Icons bleiben unverändert.
 
-**Umsetzung:** Die 106 gebündelten Icons bleiben das Offline-Basis-Pack. Die
+**Umsetzung:** Die 156 gebündelten Icons bleiben das Offline-Basis-Pack. Die
 17 Remote-Packs mit 1.264 Icons werden über eine Pack-Liste ausgewählt; jeweils
 nur das gewählte Pack wird geladen (60 Icons sichtbar, „Mehr anzeigen“ für den
 Rest) und pro Icon im Geräte-Cache abgelegt (Capacitor Filesystem auf Android,

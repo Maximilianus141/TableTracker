@@ -48,7 +48,7 @@ Vorbereitungs-Checkliste.
 ### Slide 5 — Inventar und Würfel
 
 - Eigene Gegenstände, Kategorien, Mengen, Icon-Picker.
-- 106 Icons offline verfügbar.
+- 156 Icons offline verfügbar.
 - Würfelausdruck `1d20+3`, Verlauf für die ganze Party.
 
 ### Slide 6 — Architektur

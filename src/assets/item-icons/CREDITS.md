@@ -9,9 +9,9 @@ Used with permission of the packs' licence:
 - Use in NFT projects or AI image-generator projects is not allowed.
 - Credit: **Ddant1100** — https://ddant1100.itch.io
 
-Packs included: axes, book and papers, bows, foods, gemstones, maces and clubs,
-magic staff, potions, rings, shields, swords, too many weapons, tools & craft,
-treasures & loots, gemstone & ores, and treasure loot.
+Packs included: armor, axes, book and papers, bows, foods, gemstones, maces and
+clubs, magic staff, potions, rings, shields, swords, too many weapons, tools &
+craft, treasures & loots, gemstone & ores, and treasure loot.
 
 The files here are downscaled to 192 × 192 px for use inside this app. Do not
 redistribute the icon files separately from the project. The picker catalogue is

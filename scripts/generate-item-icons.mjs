@@ -14,6 +14,7 @@ const groupOrder = [
   'maces',
   'staves',
   'shields',
+  'armor',
   'weapons',
   'tools',
   'potions',

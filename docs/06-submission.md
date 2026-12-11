@@ -210,12 +210,12 @@ nicht verwendet.
 - Android-Debug-APK mit eigenem Icon, Splashscreen und Todesmeldung.
 - Der Start-Splash nutzt das TTRPG-Linienmuster aus
   [`assets/splash-concept.svg`](assets/splash-concept.svg) mit Monogramm und
-  Wortmarke. Android 12+ erzwingt einen System-Splash; dieser wird mit einem
-  transparenten Icon und derselben Hintergrundfarbe unsichtbar gehalten, sodass
-  der gebrandete HTML-Splash als erstes sichtbar ist. Der frühere zusätzliche
-  native Vollbild-Splash wurde entfernt. Im Web ist die Splash-Markup inline
-  und die Bilder werden vorgeladen, damit kein leerer Zwischenzustand sichtbar
-  ist.
+  Wortmarke. Android 12+ erzwingt einen System-Splash; er zeigt eine
+  verkleinerte Version desselben Artworks. Direkt danach übernimmt ein natives
+  Vollbild-Splash-Overlay mit dem vollständigen Artwork, das bis zum App-Ready
+  sichtbar bleibt und mindestens 700 ms steht. Dadurch entstehen keine leeren
+  oder nur teilweise gerenderten Zwischenframes. Im Web ist die Splash-Markup
+  inline; der HTML-Splash ist auch im PWA-Build sofort vollständig sichtbar.
 
 ---
 
@@ -372,6 +372,9 @@ Tab-Bar animiert wird.
 - Icon, Splashscreen, Dark/Light-Modus und PWA-Installation geprüft.
 - Start-Splash bei blockiertem JavaScript geprüft: Marke und Hintergrund sind
   bereits vor dem App-Boot vollständig sichtbar.
+- Android-Splash-Ablauf auf dem Emulator geprüft: System-Splash mit
+  Mini-Artwork → natives Vollbild-Overlay → App, ohne leere oder teilweise
+  gerenderte Zwischenframes.
 - APK auf dem eigenen Android-Gerät installiert und getestet.
 
 ### 7.3 Bekannte Grenzen

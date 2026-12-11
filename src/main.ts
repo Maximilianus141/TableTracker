@@ -20,6 +20,12 @@ import { SyncService } from './app/core/sync/sync.service';
 import { ThemeService } from './app/core/ui/theme.service';
 import { PartyService } from './app/features/party/party.service';
 
+declare global {
+  interface Window {
+    TableTrackNative?: { ready: () => void };
+  }
+}
+
 const splash = document.getElementById('tt-splash');
 
 function hideSplash(): void {
@@ -29,6 +35,7 @@ function hideSplash(): void {
 
   splash.classList.add('is-hidden');
   window.setTimeout(() => splash.remove(), 420);
+  window.TableTrackNative?.ready();
 }
 
 // The static splash in index.html covers the first render. It disappears when

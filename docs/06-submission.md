@@ -6,7 +6,7 @@
 **Version:** 1.0.0  
 **Stand:** 10.12.2026  
 **Repository:** <https://github.com/Maximilianus141/TableTracker>  
-**Abgabe:** PWA-Build, Android-Debug-APK und diese Dokumentation  
+**Abgabe:** Android-Debug-APK und diese Dokumentation; der PWA-Build ist aus dem Quellcode reproduzierbar  
 **PDF:** [06-submission.pdf](06-submission.pdf)  
 
 ---

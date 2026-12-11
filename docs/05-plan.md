@@ -140,7 +140,7 @@ Screenshots liegen in `docs/assets/screens/`.
 
 Frischer Klon von Commit `ad75e59`: `npm ci`, Lint, 47 Unit-Tests, 8 E2E-Tests,
 Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
-`../maximilian-kenner-m335.zip` (ca. 38 MB) enthält den Klon, die APK, die
+`../maximilian-kenner-m335.zip` (ca. 49 MB) enthält den Klon, die APK, die
 Dokumentation und den PWA-Build. Die
 Abschlussdokumentation liegt zusätzlich als A4-PDF
 ([`06-submission.pdf`](06-submission.pdf)) bei.

@@ -143,8 +143,7 @@ Produktionsbuild, PWA-Smoke-Test und Android-Build sind grün. Das Abgabe-ZIP
 `../maximilian-kenner-m335.zip` (ca. 38 MB) enthält den Klon, die APK, die
 Dokumentation und den PWA-Build. Die
 Abschlussdokumentation liegt zusätzlich als A4-PDF
-([`06-submission.pdf`](06-submission.pdf)) und die Präsentation als
-[`07-presentation.pdf`](07-presentation.pdf) bei.
+([`06-submission.pdf`](06-submission.pdf)) bei.
 
 ### M8 — Icon-Store & Zusatzinhalte (Could-have)
 

@@ -210,9 +210,12 @@ nicht verwendet.
 - Android-Debug-APK mit eigenem Icon, Splashscreen und Todesmeldung.
 - Der Start-Splash nutzt das TTRPG-Linienmuster aus
   [`assets/splash-concept.svg`](assets/splash-concept.svg) mit Monogramm und
-  Wortmarke. Auf Android wird er über AndroidX `SplashScreen` ab dem ersten
-  Frame angezeigt; im Web ist die Splash-Markup inline und die Bilder werden
-  vorgeladen, damit kein leerer Zwischenzustand sichtbar ist.
+  Wortmarke. Android 12+ erzwingt einen System-Splash; dieser wird mit einem
+  transparenten Icon und derselben Hintergrundfarbe unsichtbar gehalten, sodass
+  der gebrandete HTML-Splash als erstes sichtbar ist. Der frühere zusätzliche
+  native Vollbild-Splash wurde entfernt. Im Web ist die Splash-Markup inline
+  und die Bilder werden vorgeladen, damit kein leerer Zwischenzustand sichtbar
+  ist.
 
 ---
 

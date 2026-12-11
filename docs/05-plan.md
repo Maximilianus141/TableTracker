@@ -110,9 +110,11 @@ funktioniert.
 **Verifiziert:** TableTrack-Name, Gold-Monogramm-Icon, Splashscreen und
 Benachrichtigungssymbol sind in Web und Android eingebaut. Der Start-Splash
 nutzt das Konzept aus `docs/assets/splash-concept.svg` (TTRPG-Linienmuster) mit
-Monogramm und Wortmarke. Der Android-Launch-Splash wird über AndroidX
-`SplashScreen` ab dem ersten Frame angezeigt; der Web-Splash ist inline und lädt
-seine Bilder vor. Die APK wurde auf dem Pixel-Emulator installiert,
+Monogramm und Wortmarke. Der von Android 12+ erzwungene System-Splash wird mit
+transparentem Icon und gleicher Hintergrundfarbe unsichtbar gehalten; der
+gebrandete HTML-Splash ist dadurch die erste sichtbare Ebene. Der zusätzliche
+native Vollbild-Splash wurde entfernt. Der Web-Splash ist inline und lädt seine
+Bilder vor. Die APK wurde auf dem Pixel-Emulator installiert,
 Launcher-Icon und Splashscreen geprüft, die App gestartet und eine Test- sowie
 Todesbenachrichtigung angezeigt. Der PWA-Build liefert Manifest, Icons und
 Service Worker; `npm run test:pwa` bestätigt den Offline-Start der App-Shell.

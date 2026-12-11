@@ -1,4 +1,4 @@
-﻿# TableTrack — Abschlussdokumentation
+# TableTrack — Abschlussdokumentation
 
 **Projekt:** TableTrack — Charakter- und Gruppen-Tracker für Pen-and-Paper-Runden  
 **Modul:** ÜK 335 — Mobile Applikation mit dem Ionic-Framework realisieren  
@@ -8,7 +8,6 @@
 **Repository:** <https://github.com/Maximilianus141/TableTracker>  
 **Abgabe:** PWA-Build, Android-Debug-APK und diese Dokumentation  
 **PDF:** [06-submission.pdf](06-submission.pdf)  
-**Präsentation:** [presentation.html](presentation.html) · [07-presentation.pdf](07-presentation.pdf)
 
 ---
 
